@@ -5,6 +5,9 @@
 - 中文名 **大福食刻**，英文名 **DAFU MOMENT**（DAFU＝大福拼音，取传统福气的「大福」；MOMENT＝食刻，记录美食瞬间）
 - 品牌口径：知食份子 · 大福食刻 DAFU MOMENT
 
+> **第一次接触项目 / AI Agent 从零阅读**：先看 [AI-START-HERE.md](AI-START-HERE.md)（10 分钟上手：全景 + 硬规则 + 继续工作流程），
+> 再看 [AGENTS.md](AGENTS.md)（全景手册：代码地图、请求流、数据模型、规范、启动/测试、交付清单）；本文继续保留功能、账号、部署等交付说明。
+
 ## 功能特性
 
 - **四类点位**：校内食堂 / 永嘉天地 / 学生街 / 周边其他（`canteen.type` 0-3），每点位带人均价 `avg_price`，地图选点校位后台拖拽即存
@@ -22,14 +25,14 @@
 
 | 层 | 选型 |
 |--|--|
-| 前端 | Vue 3 + Element Plus + ECharts（按需引入）+ Leaflet（高德 wprd 高清栅格底图） |
-| 后端 | Node.js（Express）单体分层 + JWT |
+| 前端 | Vue 3 + Element Plus + ECharts（按需引入）+ 自绘瓦片地图（`tile-map.vue`，高德栅格底图直连，无需 JS Key）+ Capacitor 6 安卓壳 |
+| 后端 | Go（`code/go-backend`，默认后端，监听 3000）+ Node.js（Express）原版完整保留，可一键回退 |
 | 存储 | mysql2 + MySQL 8（手写 SQL 唯一真相源）+ Redis（限流/缓存）+ MinIO（图床） |
-| 部署 | Docker Compose 六容器（mysql / redis / minio / matting / backend / frontend） |
+| 部署 | Docker Compose 六容器（mysql / redis / minio / matting / backend / frontend），`backend` 默认构建 Go 版；回退 Node 使用 `docker-compose.node.yml` |
 
 ## 数据库（两套结构并存）
 
-- **旧链路（默认，35 表）**：`backend/sql/init.sql` → 建库 `dafu`，供 `src/index.js` 使用；下表列其核心业务表。
+- **旧链路（默认运行链）**：`backend/sql/init.sql` 共 88 张表（旧链在用约 30 张 + 3.0 设计基线表）→ 建库 `dafu`，Go 默认后端与 Node 回退版共用；`src/index.js` 仅 Node 回退版入口。下表列其核心业务表。
 - **3.0 链路（78 表 / 545 列 / 106 外键）**：`backend/sql/db3_00_create_tables.sql`（由 `data/db3/source-ddl` 的 6 个模块 DDL 合并，逐表一致）＋ `db3_01_add_foreign_keys.sql`（106 外键）＋ `db3_02/03/06`（字典、公开点位、估算菜单种子）→ 建库 `dafu_shike`，供 `src/index3.js` 使用（`npm run start:db3`）。两库并存、脚本无 DROP 且可重复执行，互不影响。
 
 | 表 | 说明 |
@@ -80,7 +83,7 @@
 - **他人主页与关注**（r86）：`GET /users/:id/profile`（用户 + 公开点评分页 + 贡献统计 + 头衔进度 + 关注态）、`GET /users/:id/follow-status`、`POST|DELETE /users/:id/follow`（关注关系表未落库时降级返回 `available=false`，前端据此隐藏计数而不显示假 0）
 - **评价**：`GET /reviews?subjectType&subjectId&sort=hot|new|dim:<维度>`（sort 仅这三类，非法值 422）、`POST /reviews`（dimensionScores）、`PUT /reviews/:id`、`DELETE /reviews/:id`、`POST /reviews/:id/vote`、`POST /reviews/:id/appeal`、`POST /reviews/:id/reply`、`GET /me/reviews`
 - **收藏**：`POST /favorites`、`GET /favorites`、`GET /me/favorites`
-- **搜索与推荐**：`GET /search?q=`（点位/档口/菜品三分组）、`GET /recommendations`（top 高分口碑 / forYou 为你推荐）
+- **搜索与推荐**：`GET /search?q=`（点位/档口/菜品/用户四分组，综合列表菜品优先）、`GET /recommendations`（top 高分口碑 / forYou 为你推荐）、`GET /users/:id/follows`（任意用户关注/粉丝，游客可看）
 - **维度**：`GET /dimensions`、`GET /dimensions?type=`（按点位类型过滤）
 - **AI**：`POST /ai/ask`（回传 `degraded` / `degradedReason`，调用失败时降级规则推荐）、`GET /ai/history`、`DELETE /ai/history(/:id)`、`GET /ai/providers`（供应商注册表）、`GET|POST /ai/models`、`PUT|DELETE /ai/models/:id`、`PUT /ai/models/:id/select`、`POST /ai/models/test`（连通性测试，复用已保存密文或表单值，不落库）、`PUT /ai/platform-models/:id/select`、`DELETE /ai/platform-models/:id`
 - **点位提交**：`POST /points-submit`（submitType 3 为档口入驻申请）、`GET /me/point-submits`
@@ -96,9 +99,11 @@
 ## 快速开始
 
 ```bash
-cd 项目代码
+cd code
 docker compose up -d --build
 ```
+
+> 可选：在 `code/` 下新建 `.env` 覆盖默认弱口令（`DB_PASSWORD` / `MINIO_PASSWORD` / `JWT_SECRET` / `DEBUG=false`）。完整变量见 `开发文档/01-快速上手.md`。
 
 已有旧数据卷时，先执行增量迁移（不删用户数据）：
 
@@ -195,8 +200,9 @@ SSO 为**双模式自动切换**（r51）：`FZU_CAS_BASE_URL` + `FZU_CAS_SERVIC
 需容器在跑（`docker compose up -d --build` 且健康）：
 
 ```bash
-node tests/api-integration.test.mjs        # API 集成断言（IT 编号用例，node 直跑）
-node tests/e2e-verify.test.mjs             # E2E 验收 + 三视口回归（E2E 编号用例）
+node tests/full-smoke.mjs                 # 全量接口冒烟（当前 124 项）
+node tests/api-integration.test.mjs        # API 集成断言（37 项，node 直跑）
+node tests/e2e-verify.test.mjs             # E2E 验收 + 三视口回归（11 项）
 node tests/rounds-10-acceptance.test.mjs   # 十轮全量验收（静态/DB/真实数据/权限/任务/社交/点评/边界/逐条回归/浏览器）
 node tests/walkthrough-r80-fzu-initial-password.test.mjs   # 统一身份初始口令 / 本人改密 / 后台 SSO 账号管理（API 18 项）
 node tests/walkthrough-r80-fzu-password-ui.test.mjs        # 同一闭环的 UI 走查（授权页提示 / 三重输入 / 后台重置，15 项）
@@ -212,27 +218,43 @@ node tests/walkthrough-r81-qa-doc-edge.test.mjs            # 边界 / 移动端 
 ## 目录结构
 
 ```
-60-项目代码
+code/
 ├── docker-compose.yml        # 六容器编排（mysql/redis/minio/matting/backend/frontend），对外端口 8095
-├── backend
-│   ├── sql/init.sql          # 35 张表 DDL（含任务/宠物/社交 10 张 + r80 fzu_account 口令托管；r81 头部 SET NAMES utf8mb4）
-│   ├── Dockerfile
-│   └── src
-│       ├── config.js         # 环境变量 + 数值常量（AI 配置/限流/缓存）
-│       ├── db                # mysql2 池 / Redis（降级包装）/ MinIO
-│       ├── middleware        # JWT 鉴权 / 限流 / 错误码
-│       ├── services          # 内容/点评/维度/机审/聚合/AI/用户数据/档口/后台 九大服务
-│       └── seed              # 拟真种子：校内食堂 + 永嘉天地 + 学生街 + 周边商户
-├── frontend
+├── docker-compose.node.yml   # Node 回退编排
+├── .env.example              # 环境变量模板（复制为 .env）
+├── go-backend/               # 默认后端（Go，202 条路由；cmd + internal + api/openapi.yaml）
+├── backend/                  # Node 回退版（契约对照保留）
+│   ├── sql/init.sql          # 88 表 DDL（旧链在用约 30 张，默认运行库 dafu）
+│   └── src/                  # Express 路由 / 服务 / 中间件 / 种子
+├── frontend/
 │   ├── Dockerfile + nginx.conf   # 多阶段构建，/api 与 /img 反代
-│   └── src
-│       ├── views             # 前台页面 + /admin 后台四页（看板/审核/内容/治理）
-│       ├── components        # 自研组件（品牌 logo/封面上传/评价卡…）
-│       └── api               # axios 解包拦截器 + 按域 API（含 admin 专用）
-└── tests
-    ├── api-integration.test.mjs       # API 集成断言（IT 编号用例，node 直跑）
-    ├── e2e-verify.test.mjs            # E2E 验收（E2E 编号用例 + 三视口回归）
-    ├── rounds-10-acceptance.test.mjs  # 十轮全量验收（106 条用例，0 失败基线）
-    ├── sql/verify-real-data.sql       # 真实数据只读校验（与 Dafu-Moment 最新 PR 对齐）
-    └── report                         # run.log / rounds-10-report.json / 完整测试报告
+│   └── src/                  # 38 个前台页面 + 5 个后台页面（+ admin-layout）+ 20 个组件
+│       ├── views/            # 页面（文件名即路由）
+│       ├── components/       # 自研组件
+│       ├── api/              # axios 解包拦截器 + 按域 API
+│       ├── stores/           # Pinia：auth / coin / search
+│       └── styles/           # 全局设计 token
+├── tests/                    # full-smoke / api-integration / e2e-verify / rounds-10 + archive
+├── matting/                  # U2Net 抠图服务
+├── deploy/                   # 离线部署、隧道、防火墙与发布材料
+├── data/                     # 3.0 链路数据与 DDL（非默认运行链）
+├── backups/                  # UI 改造前快照（只读）
+└── tools/                    # 构建/检查辅助脚本
 ```
+
+> 更完整的代码地图、分层规则、AI 协作协议见 [AGENTS.md](AGENTS.md)。
+
+
+## 仓库文档索引
+
+- **从 0 阅读 / AI Agent 入口**：[AI-START-HERE.md](AI-START-HERE.md)（10 分钟快速上手 + 硬规则 + 继续工作流程）→ [AGENTS.md](AGENTS.md)（项目全景、代码地图、规范、启动/测试、交付清单）
+- **团队成员与分工**：[TEAM.md](TEAM.md)（成员 GitHub/邮箱、模块归属、本地 git 署名配置）
+- **开发文档总目录**：[开发文档/README.md](开发文档/README.md)（01–15 通用规范与基线 + `变更记录/` 单次功能落地记录）
+- **规范来源摘要**：[规范参考/README.md](规范参考/README.md)（Ant Design / Airbnb JS / Feature-Sliced / Go）
+- **Go 后端说明**：[code/go-backend/README.md](code/go-backend/README.md)（202 路由、分层、差分测试、OpenAPI）
+- **前端源码分层**：[code/frontend/src/README.md](code/frontend/src/README.md)（依赖方向、token、审计命令）
+- **发布/演示/回滚材料**：`code/docs/release/`（发布检查单、演示 runbook、回滚计划、证据索引）
+- **安卓打包**：[code/docs/Capacitor打包APK说明.md](code/docs/Capacitor打包APK说明.md)
+
+> 原型/答辩 PDF（界面原型、需求规格、系统设计、数据库设计、Alpha 冲刺）不在当前交付包内；
+> 如课程归档需要，请从原始资料补充到 `docs/` 后再加入本索引，避免出现打不开的链接。
