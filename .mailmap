@@ -1,0 +1,19 @@
+# 团队成员邮箱归一（git log / git shortlog 显示规范姓名）
+# 格式：规范姓名 <规范邮箱> <历史提交邮箱>
+
+# 张伟林（队长，GitHub: Zviolin / 缩写 zwl）
+张伟林 <164321595@qq.com> <164321595@qq.com>
+张伟林 <164321595@qq.com> <149905780+Zviolin@users.noreply.github.com>
+张伟林 <164321595@qq.com> <85609bc7add440cb87a97e2e11009f21@example.com>
+
+# 方韵希（fyx，GitHub: cccccci888）
+方韵希 <2898795253@qq.com> <2898795253@qq.com>
+
+# 林彩华（lch，GitHub: lchleee）
+林彩华 <2393834188@qq.com> <2393834188@qq.com>
+
+# 王一帆（wyf，GitHub: wangyifan855）
+王一帆 <3431049716@qq.com> <3431049716@qq.com>
+
+# 林青妍（lqy，GitHub: Forest-salt）
+林青妍 <2606086308@qq.com> <2606086308@qq.com>

@@ -1,0 +1,50 @@
+# 大福食刻 · 代码归属（GitHub CODEOWNERS）
+# 规则：后面的 GitHub 用户名 = 该路径的负责人（PR 修改这些路径时自动请求评审）。
+# 与根目录 TEAM.md「团队成员与分工」保持一致；成员变动时两处同步修改。
+# 默认负责人：队长 张伟林（@Zviolin）
+
+*                       @Zviolin
+
+# —— 后端 + 部署（张伟林 @Zviolin）——
+/code/go-backend/       @Zviolin
+/code/backend/          @Zviolin
+/code/deploy/           @Zviolin
+/code/docker-compose.yml       @Zviolin
+/code/docker-compose.node.yml  @Zviolin
+/code/frontend/android/ @Zviolin
+/code/app/              @Zviolin
+/code/matting/          @Zviolin
+
+# —— 管理后台（方韵希 @ccccci888）——
+/code/frontend/src/views/admin/  @ccccci888
+/code/frontend/src/api/admin.js  @ccccci888
+
+# —— 数据收集（林彩华 @lchleee）——
+/code/data/             @lchleee
+/code/backend/sql/      @lchleee
+/code/deploy/sql/       @lchleee
+
+# —— 首页 / 社区 / 整体布局 + 前端汇总（王一帆 @wangyifan855）——
+/code/frontend/src/App.vue              @wangyifan855
+/code/frontend/src/styles/              @wangyifan855
+/code/frontend/src/components/          @wangyifan855
+/code/frontend/src/views/home-view.vue  @wangyifan855
+/code/frontend/src/views/search-view.vue @wangyifan855
+/code/frontend/src/views/circle-view.vue @wangyifan855
+/code/frontend/src/views/post-detail-view.vue @wangyifan855
+/code/frontend/src/views/post-publish-view.vue @wangyifan855
+/code/frontend/src/views/list-view.vue  @wangyifan855
+/code/frontend/src/views/compare-view.vue @wangyifan855
+
+# —— 宠物 + AI 组合 + 玩法（林青妍 @Forest-salt）——
+/code/frontend/src/views/ai-view.vue             @Forest-salt
+/code/frontend/src/views/pet-view.vue           @Forest-salt
+/code/frontend/src/views/pet-community-view.vue @Forest-salt
+/code/frontend/src/views/wheel-view.vue         @Forest-salt
+/code/frontend/src/views/mbti-view.vue          @Forest-salt
+/code/frontend/src/views/diet-plan-view.vue     @Forest-salt
+/code/frontend/src/views/diet-profile-view.vue  @Forest-salt
+/code/frontend/src/components/floating-ai-button.vue @Forest-salt
+/code/frontend/src/utils/pet-face.js            @Forest-salt
+/code/frontend/src/utils/pet-look.js            @Forest-salt
+/code/frontend/src/utils/pet-dress-unlock.js    @Forest-salt

@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# 大福食刻 · 提交前守卫（pre-commit）
+# 拦截：密钥/环境变量、签名密钥库、安装包、离线镜像、超大文件；并提醒提交署名是否已配置。
+# 启用：git config --local core.hooksPath .githooks（tools/git-setup.ps1 已自动设置）
+
+set -euo pipefail
+
+fail=0
+
+# 1) 文件名红线
+while IFS= read -r f; do
+    case "$f" in
+        *.env.example|.env.example|*/.env.example) continue ;;
+        .env|*/.env|*.env.*|*/.env.*|*.env)
+            echo "[pre-commit] 拒绝提交环境变量文件：$f（只允许 .env.example）" >&2
+            fail=1 ;;
+        *.keystore|*.jks|*/keystore.properties|keystore.properties|*/local.properties|local.properties)
+            echo "[pre-commit] 拒绝提交密钥/本机配置：$f" >&2
+            fail=1 ;;
+        *.apk|*.aab|*.tar|code/deploy/images/*)
+            echo "[pre-commit] 拒绝提交安装包/离线镜像：$f" >&2
+            fail=1 ;;
+    esac
+done < <(git diff --cached --name-only --diff-filter=ACMR)
+
+# 2) 超大文件（> 30 MB）
+while IFS= read -r f; do
+    [ -f "$f" ] || continue
+    size=$(wc -c < "$f" | tr -d ' ')
+    if [ "${size:-0}" -gt 31457280 ]; then
+        echo "[pre-commit] 文件过大（$((size / 1024 / 1024)) MB）：$f（请改为外部存储或加入 .gitignore）" >&2
+        fail=1
+    fi
+done < <(git diff --cached --name-only --diff-filter=ACMR)
+
+# 3) 署名提醒（不阻断，仅提示）
+email="$(git config --local user.email || true)"
+case "$email" in
+    164321595@qq.com|2898795253@qq.com|2393834188@qq.com|3431049716@qq.com|2606086308@qq.com) ;;
+    *)
+        echo "[pre-commit] 提示：本仓库未配置团队成员邮箱（当前：${email:-未设置}）。" >&2
+        echo "             先执行：powershell -ExecutionPolicy Bypass -File tools\\git-setup.ps1 -Member <zwl|fyx|lch|wyf|lqy>" >&2
+        ;;
+esac
+
+exit "$fail"

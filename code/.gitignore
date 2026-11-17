@@ -1,0 +1,47 @@
+# 依赖目录
+node_modules/
+
+# 构建产物
+dist/
+# 校验用旁路构建目录（npm run build 清理 dist 被本机安全垫片拦截时，改用 --outDir dist-verify 复验）
+dist-verify/
+*.log
+
+# Vite 加载配置时生成的临时文件（进程没正常退出会残留在 frontend/ 下，每次启动会重新生成）
+vite.config.js.timestamp-*.mjs
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 环境变量（含真实密钥，仅本地保留；参考 .env.example 配置）
+.env
+.env.local
+.env.*.local
+
+# 空壳目录（无代码文件，不上传）；加前导斜杠限定仅根目录，避免误伤 frontend/src/views/admin/
+/admin/
+/client/
+
+# 系统与编辑器文件
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 采集留档的公开网页/地图前端，仅保留本地；提交结构化事实、来源与许可。
+data/db3/collection/round2/*.html
+data/db3/collection/round2/*.html.txt
+data/db3/collection/round2/fzu-map-*.js
+.cloudflared.log
+
+# 运行期上传产物（评价封面等，由服务写入 backend/assets，随数据卷变化，不入库）
+# 注意：backend/assets/covers/ 是种子内置封面（165 张），Docker 构建 dafu-seed 需要，必须入库
+backend/assets/uploads/
+backend/assets/upload/
+
+# 部署目录里的本地临时截图（打包/走查用，非交付物）
+deploy/image/
+
+# D7 改造前数据库备份（含数据，仅本地保留）
+backend/sql/backup/

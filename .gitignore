@@ -1,40 +1,42 @@
-# 依赖目录
-node_modules/
+# 大福食刻 · 本地/远程 git 忽略规则（仓库根目录）
+# 说明：code/ 下另有 code/.gitignore、code/deploy/.gitignore、code/frontend/android/.gitignore，
+#       本文件只放跨目录的通用规则与安全红线（密钥、安装包、离线镜像、构建产物）。
 
-# 构建产物
-dist/
-*.log
-
-# Vite 加载配置时生成的临时文件（进程没正常退出会残留在 frontend/ 下，每次启动会重新生成）
-vite.config.js.timestamp-*.mjs
-
-# Python 缓存
-__pycache__/
-*.pyc
-
-# 环境变量（含真实密钥，仅本地保留；参考 .env.example 配置）
-.env
-.env.local
-.env.*.local
-
-# 空壳目录（无代码文件，不上传；根目录限定，避免误伤 frontend/src/views/admin）
-/admin/
-/client/
-
-# 系统与编辑器文件
+# —— 工具 / 会话产物 ——
+.omc/
+.claude/
+.vscode/
+.idea/
 .DS_Store
 Thumbs.db
-.idea/
-.vscode/
 
-# 采集留档的公开网页/地图前端，仅保留本地；提交结构化事实、来源与许可。
-data/db3/collection/round2/*.html
-data/db3/collection/round2/*.html.txt
-data/db3/collection/round2/fzu-map-*.js
-.cloudflared.log
+# —— 依赖与构建产物 ——
+node_modules/
+dist/
+dist-verify/
+build/
+.gradle/
+__pycache__/
+*.pyc
+*.log
+vite.config.js.timestamp-*.mjs
 
-# 运行期上传产物（评价封面等，由服务写入 backend/assets，随数据卷变化，不入库）
-backend/assets/
+# —— 密钥与环境变量（红线：绝不能入库）——
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+keystore.properties
+local.properties
 
-# 部署目录里的本地临时截图（打包/走查用，非交付物）
-deploy/image/
+# —— 安装包 / 离线镜像 / 本地备份 ——
+*.apk
+*.aab
+*.tar
+code/deploy/images/
+code/backups/
+
+# —— 临时文件 ——
+tmp-*
+code/tests/_tmp-e2e_202612/

@@ -1,0 +1,19 @@
+# 大福食刻 · 分支约定
+# 所有成员从 main 拉取自己的功能分支，只改自己负责的模块（见根目录 TEAM.md / .github/CODEOWNERS）。
+#
+# 成员      分支                          负责模块
+# 张伟林    feat/zwl-backend              Go 后端 / Node 回退 / 测试 / 部署 / 安卓壳
+# 方韵希    feat/fyx-admin                 管理后台 views/admin + api/admin.js
+# 林彩华    feat/lch-data                  数据收集 data/ + sql/
+# 王一帆    feat/wyf-frontend              首页 / 社区 / 整体布局 + 前端汇总
+# 林青妍    feat/lqy-pet-ai                宠物 / AI 助手 / 转盘 / 饭 BTI 等玩法
+#
+# 流程：
+#   git switch main && git pull
+#   git switch -c feat/<缩写>-<主题>       # 或直接切到上面已建好的个人分支
+#   ... 修改 → npm run verify:ui / bash scripts/verify.sh
+#   git add <只加自己改的文件> && git commit -m "feat(<模块>): ..."
+#   git push -u origin feat/<缩写>-<主题>
+#   在 GitHub 开 Pull Request → 由对应模块负责人 / 队长评审后合入 main
+#
+# 注意：不要直接向 main 强推；不要提交 .env / keystore / apk / 离线镜像（pre-commit 会拦截）。
