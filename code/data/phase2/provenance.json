@@ -1,0 +1,26 @@
+{
+  "sources": [
+    "https://dafu-moment.zviolin.online/api/canteens",
+    "https://dafu-moment.zviolin.online/api/stations",
+    "https://dafu-moment.zviolin.online/api/dishes",
+    "https://hqc.fzu.edu.cn/info/1032/3247.htm"
+  ],
+  "collected": "2026-11-03",
+  "db_schema": "C-数据库设计3.0 (1).zip",
+  "snapshot_objects": {
+    "points": 60,
+    "stations": 70,
+    "dishes": 158
+  },
+  "synthetic": {
+    "new_dishes": 104,
+    "new_stations": 10,
+    "user_behavior": "all user/review/post/checkin/journal/favorite/notification rows"
+  },
+  "new_rows_moderation_unchanged": true,
+  "date_shift_days": 4,
+  "recent_journal_links_adjusted": 2,
+  "image_policy": "Only matching dish images, no unrelated placeholders assigned",
+  "price_verified": false,
+  "remote_writes": false
+}

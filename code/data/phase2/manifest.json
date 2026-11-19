@@ -1,0 +1,27 @@
+{
+  "version": "2026-11-03",
+  "files": {
+    "counts.json": "b55884a6ecdd8100203c178ea75cffe2d08823e99c2f97f0c0352ac937795f45",
+    "db3/rows.json": "aa110375c942727eb546f7b251796c82c3a8d18fc7802b140bf805dacb8ddd19",
+    "pending-contracts/00_网站与3.0字段对应表.json": "3137e13b7742af14d6359cce64564b6579875c0783467ed4e2a471b512330d15",
+    "pending-contracts/01_四类草稿_40条候选.json": "cbe701d3a9ea6f8bf29dfbe3db05a0620a9570667d9c65447c55b363ae8af2b1",
+    "pending-contracts/02_推荐规则_20条待确认协议.json": "b8a57cf9f2ba51f0bb43bdd58cf57a10a33c0b6de5f7c3959f1859cf754d9f15",
+    "pending-contracts/03_共建审核_24条候选.json": "10ce3a727191ba3faa8290e003c2fbb7dfc83d179a64deb46d3219f390001214",
+    "pending-contracts/04_纠错及重提候选.json": "cc8923626e91ada847fd498e24a5af042e3d1bc579934ddf9b8dd003edb54e0c",
+    "pending-contracts/05_实际发现的问题与处理.json": "09665edc01149bb49b101f6447ba2aad7ccda50c6047a1e26bf3acbcabec4962",
+    "pending-contracts/06_当前封面占位与接入清单.json": "9bfbac27356157c97cdceae10434ec800826eabca5426446a0d96f81a22f4d2a",
+    "provenance.json": "8cc78ac154115ce71d982631c44b04d89bd5207fc11c5c8adcf3cbe00c5d9ea5",
+    "README.md": "d60df16026061817bd0751edcb829c0735c1e5ffd1fffd64b9df7397fba27dd2",
+    "scripts/build.py": "8e6c38836e634c35178910598c9e31674dfac8f4c531b3fae58210ebc0c40674",
+    "source/db3-original-rows.json": "9460d815b7cd3119c8beef10065eef938d6b1efa223f91d96fd9997ec5336093",
+    "source/id-map.json": "9ca12fcc4c281a59074e3b2538675730bace0bb2f280a0dc4d0746fa49b09dc6",
+    "source/website-snapshot.json": "366583fcbeccada08f0a93df0af06be5cd62a3a507d15fa0ca844172c802431c",
+    "sql/00_schema.sql": "bd13543444865666e1881056af016b70d73270de624420b90e0a3506f8e79164",
+    "sql/01_foreign_keys.sql": "dfc3a1f3b509ba72701d6fef77118246ebaac643650c1246fec87282a86ba220",
+    "sql/02_dictionaries.sql": "7273234d80372316940ec8b8f160bc89b231a59a4a4916ccdccd1d26be9a36a2",
+    "sql/03_rows.sql": "18fb828eba2cbe06883619507b1e706fceb6810a7d1af10d9456d0548d124936",
+    "validation.json": "e0f96e84944bdba222b738d61e0a168755b7e62cfb1793afa66954d8615db5bb",
+    "分类总表.csv": "24e74061669cdeac95fbd1a19aef89e3fb01d3c932d050b515d45745c463d5cd",
+    "尚缺对应图片的新增菜品.csv": "9820330f6cbe62ab56265b14f0ff5e283c3b5a343605d91cdb1a08577700221e"
+  }
+}

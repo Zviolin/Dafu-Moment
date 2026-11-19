@@ -1,0 +1,472 @@
+[
+  {
+    "id": 88200001,
+    "user_id": 86400001,
+    "draft_type": 1,
+    "payload": {
+      "location_id": 86100047,
+      "station_id": 86200058,
+      "dish_id": 86300101,
+      "meal_mode": 1,
+      "content": "【演示草稿】尚未发布"
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200002,
+    "user_id": 86400002,
+    "draft_type": 2,
+    "payload": {
+      "content": "【演示草稿】尚未发布的图文内容",
+      "images": [],
+      "post_type": 1
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200003,
+    "user_id": 86400003,
+    "draft_type": 3,
+    "payload": {
+      "content": "【演示草稿】尚未发布的图文内容",
+      "images": [],
+      "post_type": 2
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200004,
+    "user_id": 86400004,
+    "draft_type": 4,
+    "payload": {
+      "journal_id": 87100004,
+      "content": "【演示手账转帖草稿】需用户主动发布",
+      "images": [],
+      "post_type": 3
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200005,
+    "user_id": 86400005,
+    "draft_type": 1,
+    "payload": {
+      "location_id": 86100045,
+      "station_id": 86200056,
+      "dish_id": 86300092,
+      "meal_mode": 1,
+      "content": "【演示草稿】尚未发布"
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200006,
+    "user_id": 86400006,
+    "draft_type": 2,
+    "payload": {
+      "content": "【演示草稿】尚未发布的图文内容",
+      "images": [],
+      "post_type": 1
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200007,
+    "user_id": 86400007,
+    "draft_type": 3,
+    "payload": {
+      "content": "【演示草稿】尚未发布的图文内容",
+      "images": [],
+      "post_type": 2
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200008,
+    "user_id": 86400008,
+    "draft_type": 4,
+    "payload": {
+      "journal_id": 87100008,
+      "content": "【演示手账转帖草稿】需用户主动发布",
+      "images": [],
+      "post_type": 3
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200009,
+    "user_id": 86400009,
+    "draft_type": 1,
+    "payload": {
+      "location_id": 86100016,
+      "station_id": 86200029,
+      "dish_id": 86300001,
+      "meal_mode": 1,
+      "content": "【演示草稿】尚未发布"
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200010,
+    "user_id": 86400010,
+    "draft_type": 2,
+    "payload": {
+      "content": "【演示草稿】尚未发布的图文内容",
+      "images": [],
+      "post_type": 1
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200011,
+    "user_id": 86400011,
+    "draft_type": 3,
+    "payload": {
+      "content": "【演示草稿】尚未发布的图文内容",
+      "images": [],
+      "post_type": 2
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200012,
+    "user_id": 86400012,
+    "draft_type": 4,
+    "payload": {
+      "journal_id": 87100012,
+      "content": "【演示手账转帖草稿】需用户主动发布",
+      "images": [],
+      "post_type": 3
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200013,
+    "user_id": 86400013,
+    "draft_type": 1,
+    "payload": {
+      "location_id": 86100041,
+      "station_id": 86200052,
+      "dish_id": 86300075,
+      "meal_mode": 1,
+      "content": "【演示草稿】尚未发布"
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200014,
+    "user_id": 86400014,
+    "draft_type": 2,
+    "payload": {
+      "content": "【演示草稿】尚未发布的图文内容",
+      "images": [],
+      "post_type": 1
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200015,
+    "user_id": 86400015,
+    "draft_type": 3,
+    "payload": {
+      "content": "【演示草稿】尚未发布的图文内容",
+      "images": [],
+      "post_type": 2
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200016,
+    "user_id": 86400016,
+    "draft_type": 4,
+    "payload": {
+      "journal_id": 87100016,
+      "content": "【演示手账转帖草稿】需用户主动发布",
+      "images": [],
+      "post_type": 3
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200017,
+    "user_id": 86400001,
+    "draft_type": 1,
+    "payload": {
+      "location_id": 86100049,
+      "station_id": 86200060,
+      "dish_id": 86300116,
+      "meal_mode": 1,
+      "content": "【演示草稿】尚未发布"
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200018,
+    "user_id": 86400002,
+    "draft_type": 2,
+    "payload": {
+      "content": "【演示草稿】尚未发布的图文内容",
+      "images": [],
+      "post_type": 1
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200019,
+    "user_id": 86400003,
+    "draft_type": 3,
+    "payload": {
+      "content": "【演示草稿】尚未发布的图文内容",
+      "images": [],
+      "post_type": 2
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200020,
+    "user_id": 86400004,
+    "draft_type": 4,
+    "payload": {
+      "journal_id": 87100020,
+      "content": "【演示手账转帖草稿】需用户主动发布",
+      "images": [],
+      "post_type": 3
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200021,
+    "user_id": 86400005,
+    "draft_type": 1,
+    "payload": {
+      "location_id": 86100019,
+      "station_id": 86200032,
+      "dish_id": 86300013,
+      "meal_mode": 1,
+      "content": "【演示草稿】尚未发布"
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200022,
+    "user_id": 86400006,
+    "draft_type": 2,
+    "payload": {
+      "content": "【演示草稿】尚未发布的图文内容",
+      "images": [],
+      "post_type": 1
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200023,
+    "user_id": 86400007,
+    "draft_type": 3,
+    "payload": {
+      "content": "【演示草稿】尚未发布的图文内容",
+      "images": [],
+      "post_type": 2
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200024,
+    "user_id": 86400008,
+    "draft_type": 4,
+    "payload": {
+      "journal_id": 87100024,
+      "content": "【演示手账转帖草稿】需用户主动发布",
+      "images": [],
+      "post_type": 3
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200025,
+    "user_id": 86400009,
+    "draft_type": 1,
+    "payload": {
+      "location_id": 86100020,
+      "station_id": 86200033,
+      "dish_id": 86300015,
+      "meal_mode": 1,
+      "content": "【演示草稿】尚未发布"
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200026,
+    "user_id": 86400010,
+    "draft_type": 2,
+    "payload": {
+      "content": "【演示草稿】尚未发布的图文内容",
+      "images": [],
+      "post_type": 1
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200027,
+    "user_id": 86400011,
+    "draft_type": 3,
+    "payload": {
+      "content": "【演示草稿】尚未发布的图文内容",
+      "images": [],
+      "post_type": 2
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200028,
+    "user_id": 86400012,
+    "draft_type": 4,
+    "payload": {
+      "journal_id": 87100028,
+      "content": "【演示手账转帖草稿】需用户主动发布",
+      "images": [],
+      "post_type": 3
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200029,
+    "user_id": 86400013,
+    "draft_type": 1,
+    "payload": {
+      "location_id": 86100053,
+      "station_id": 86200064,
+      "dish_id": 86300131,
+      "meal_mode": 1,
+      "content": "【演示草稿】尚未发布"
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200030,
+    "user_id": 86400014,
+    "draft_type": 2,
+    "payload": {
+      "content": "【演示草稿】尚未发布的图文内容",
+      "images": [],
+      "post_type": 1
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200031,
+    "user_id": 86400015,
+    "draft_type": 3,
+    "payload": {
+      "content": "【演示草稿】尚未发布的图文内容",
+      "images": [],
+      "post_type": 2
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200032,
+    "user_id": 86400016,
+    "draft_type": 4,
+    "payload": {
+      "journal_id": 87100032,
+      "content": "【演示手账转帖草稿】需用户主动发布",
+      "images": [],
+      "post_type": 3
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200033,
+    "user_id": 86400001,
+    "draft_type": 1,
+    "payload": {
+      "location_id": 86100044,
+      "station_id": 86200055,
+      "dish_id": 86300085,
+      "meal_mode": 1,
+      "content": "【演示草稿】尚未发布"
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200034,
+    "user_id": 86400002,
+    "draft_type": 2,
+    "payload": {
+      "content": "【演示草稿】尚未发布的图文内容",
+      "images": [],
+      "post_type": 1
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200035,
+    "user_id": 86400003,
+    "draft_type": 3,
+    "payload": {
+      "content": "【演示草稿】尚未发布的图文内容",
+      "images": [],
+      "post_type": 2
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200036,
+    "user_id": 86400004,
+    "draft_type": 4,
+    "payload": {
+      "journal_id": 87100036,
+      "content": "【演示手账转帖草稿】需用户主动发布",
+      "images": [],
+      "post_type": 3
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200037,
+    "user_id": 86400005,
+    "draft_type": 1,
+    "payload": {
+      "location_id": 86100033,
+      "station_id": 86200046,
+      "dish_id": 86300057,
+      "meal_mode": 1,
+      "content": "【演示草稿】尚未发布"
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200038,
+    "user_id": 86400006,
+    "draft_type": 2,
+    "payload": {
+      "content": "【演示草稿】尚未发布的图文内容",
+      "images": [],
+      "post_type": 1
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200039,
+    "user_id": 86400007,
+    "draft_type": 3,
+    "payload": {
+      "content": "【演示草稿】尚未发布的图文内容",
+      "images": [],
+      "post_type": 2
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  },
+  {
+    "id": 88200040,
+    "user_id": 86400008,
+    "draft_type": 4,
+    "payload": {
+      "journal_id": 87100040,
+      "content": "【演示手账转帖草稿】需用户主动发布",
+      "images": [],
+      "post_type": 3
+    },
+    "校对状态": "3.0外层字段可确定，payload读写契约待C确认；仅候选JSON，不在SQL中"
+  }
+]
