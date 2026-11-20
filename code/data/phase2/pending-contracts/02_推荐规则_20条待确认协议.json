@@ -1,0 +1,222 @@
+[
+  {
+    "规则编号": "RULE-01",
+    "name": "严重过敏",
+    "action": "剔除",
+    "规则含义": "匹配过敏原或配料未知时不宣称安全",
+    "condition_expr": null,
+    "weight": null,
+    "enabled": 0,
+    "priority": 1,
+    "状态": "条件JSON语法、字段名和权重须由推荐服务确认；不编造解析协议，不在SQL中"
+  },
+  {
+    "规则编号": "RULE-02",
+    "name": "明确忌口",
+    "action": "剔除",
+    "规则含义": "命中明确忌口则排除",
+    "condition_expr": null,
+    "weight": null,
+    "enabled": 0,
+    "priority": 2,
+    "状态": "条件JSON语法、字段名和权重须由推荐服务确认；不编造解析协议，不在SQL中"
+  },
+  {
+    "规则编号": "RULE-03",
+    "name": "素食偏好",
+    "action": "剔除",
+    "规则含义": "只使用已经核实符合素食的条目",
+    "condition_expr": null,
+    "weight": null,
+    "enabled": 0,
+    "priority": 3,
+    "状态": "条件JSON语法、字段名和权重须由推荐服务确认；不编造解析协议，不在SQL中"
+  },
+  {
+    "规则编号": "RULE-04",
+    "name": "预算区间",
+    "action": null,
+    "规则含义": "已知价格及单位一致时软排序",
+    "condition_expr": null,
+    "weight": null,
+    "enabled": 0,
+    "priority": 4,
+    "状态": "条件JSON语法、字段名和权重须由推荐服务确认；不编造解析协议，不在SQL中"
+  },
+  {
+    "规则编号": "RULE-05",
+    "name": "口味相近",
+    "action": null,
+    "规则含义": "基于授权偏好加权",
+    "condition_expr": null,
+    "weight": null,
+    "enabled": 0,
+    "priority": 5,
+    "状态": "条件JSON语法、字段名和权重须由推荐服务确认；不编造解析协议，不在SQL中"
+  },
+  {
+    "规则编号": "RULE-06",
+    "name": "常吃收藏",
+    "action": null,
+    "规则含义": "基于授权收藏加权",
+    "condition_expr": null,
+    "weight": null,
+    "enabled": 0,
+    "priority": 6,
+    "状态": "条件JSON语法、字段名和权重须由推荐服务确认；不编造解析协议，不在SQL中"
+  },
+  {
+    "规则编号": "RULE-07",
+    "name": "近期打卡",
+    "action": null,
+    "规则含义": "按已授权记录排序",
+    "condition_expr": null,
+    "weight": null,
+    "enabled": 0,
+    "priority": 7,
+    "状态": "条件JSON语法、字段名和权重须由推荐服务确认；不编造解析协议，不在SQL中"
+  },
+  {
+    "规则编号": "RULE-08",
+    "name": "评价标签",
+    "action": null,
+    "规则含义": "按已授权标签排序",
+    "condition_expr": null,
+    "weight": null,
+    "enabled": 0,
+    "priority": 8,
+    "状态": "条件JSON语法、字段名和权重须由推荐服务确认；不编造解析协议，不在SQL中"
+  },
+  {
+    "规则编号": "RULE-09",
+    "name": "资料不足",
+    "action": "降级",
+    "规则含义": "显示通用热门，不生成个性化结论",
+    "condition_expr": null,
+    "weight": null,
+    "enabled": 0,
+    "priority": 9,
+    "状态": "条件JSON语法、字段名和权重须由推荐服务确认；不编造解析协议，不在SQL中"
+  },
+  {
+    "规则编号": "RULE-10",
+    "name": "撤回授权",
+    "action": "降级",
+    "规则含义": "停止读取行为数据，走通用结果",
+    "condition_expr": null,
+    "weight": null,
+    "enabled": 0,
+    "priority": 10,
+    "状态": "条件JSON语法、字段名和权重须由推荐服务确认；不编造解析协议，不在SQL中"
+  },
+  {
+    "规则编号": "RULE-11",
+    "name": "关闭档案授权",
+    "action": "降级",
+    "规则含义": "不得读取档案内容",
+    "condition_expr": null,
+    "weight": null,
+    "enabled": 0,
+    "priority": 11,
+    "状态": "条件JSON语法、字段名和权重须由推荐服务确认；不编造解析协议，不在SQL中"
+  },
+  {
+    "规则编号": "RULE-12",
+    "name": "AI不可用",
+    "action": "降级",
+    "规则含义": "采用规则或热门",
+    "condition_expr": null,
+    "weight": null,
+    "enabled": 0,
+    "priority": 12,
+    "状态": "条件JSON语法、字段名和权重须由推荐服务确认；不编造解析协议，不在SQL中"
+  },
+  {
+    "规则编号": "RULE-13",
+    "name": "已停业",
+    "action": "剔除",
+    "规则含义": "不推荐当前不可用对象",
+    "condition_expr": null,
+    "weight": null,
+    "enabled": 0,
+    "priority": 13,
+    "状态": "条件JSON语法、字段名和权重须由推荐服务确认；不编造解析协议，不在SQL中"
+  },
+  {
+    "规则编号": "RULE-14",
+    "name": "菜品待审核",
+    "action": "剔除",
+    "规则含义": "不进入公共推荐",
+    "condition_expr": null,
+    "weight": null,
+    "enabled": 0,
+    "priority": 14,
+    "状态": "条件JSON语法、字段名和权重须由推荐服务确认；不编造解析协议，不在SQL中"
+  },
+  {
+    "规则编号": "RULE-15",
+    "name": "菜品已停用",
+    "action": "剔除",
+    "规则含义": "不进入公共推荐",
+    "condition_expr": null,
+    "weight": null,
+    "enabled": 0,
+    "priority": 15,
+    "状态": "条件JSON语法、字段名和权重须由推荐服务确认；不编造解析协议，不在SQL中"
+  },
+  {
+    "规则编号": "RULE-16",
+    "name": "图片失效",
+    "action": null,
+    "规则含义": "保留内容并显示图片加载状态",
+    "condition_expr": null,
+    "weight": null,
+    "enabled": 0,
+    "priority": 16,
+    "状态": "条件JSON语法、字段名和权重须由推荐服务确认；不编造解析协议，不在SQL中"
+  },
+  {
+    "规则编号": "RULE-17",
+    "name": "价格未知",
+    "action": null,
+    "规则含义": "保留未知，不按零元排序",
+    "condition_expr": null,
+    "weight": null,
+    "enabled": 0,
+    "priority": 17,
+    "状态": "条件JSON语法、字段名和权重须由推荐服务确认；不编造解析协议，不在SQL中"
+  },
+  {
+    "规则编号": "RULE-18",
+    "name": "单位不同",
+    "action": null,
+    "规则含义": "不直接比较按两与按份价格",
+    "condition_expr": null,
+    "weight": null,
+    "enabled": 0,
+    "priority": 18,
+    "状态": "条件JSON语法、字段名和权重须由推荐服务确认；不编造解析协议，不在SQL中"
+  },
+  {
+    "规则编号": "RULE-19",
+    "name": "新增菜品",
+    "action": null,
+    "规则含义": "仅采用已通过审核的数据",
+    "condition_expr": null,
+    "weight": null,
+    "enabled": 0,
+    "priority": 19,
+    "状态": "条件JSON语法、字段名和权重须由推荐服务确认；不编造解析协议，不在SQL中"
+  },
+  {
+    "规则编号": "RULE-20",
+    "name": "一般不喜欢",
+    "action": null,
+    "规则含义": "降低频次，不冒充过敏硬限制",
+    "condition_expr": null,
+    "weight": null,
+    "enabled": 0,
+    "priority": 20,
+    "状态": "条件JSON语法、字段名和权重须由推荐服务确认；不编造解析协议，不在SQL中"
+  }
+]

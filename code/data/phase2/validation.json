@@ -1,0 +1,41 @@
+{
+  "checked_on": "2026-11-03",
+  "data_and_sql_match_previously_validated_package": true,
+  "matching_files": [
+    "db3\\rows.json",
+    "sql\\00_schema.sql",
+    "sql\\01_foreign_keys.sql",
+    "sql\\02_dictionaries.sql",
+    "sql\\03_rows.sql",
+    "source\\db3-original-rows.json",
+    "source\\id-map.json",
+    "source\\website-snapshot.json",
+    "pending-contracts\\00_网站与3.0字段对应表.json",
+    "pending-contracts\\01_四类草稿_40条候选.json",
+    "pending-contracts\\02_推荐规则_20条待确认协议.json",
+    "pending-contracts\\03_共建审核_24条候选.json",
+    "pending-contracts\\04_纠错及重提候选.json",
+    "pending-contracts\\05_实际发现的问题与处理.json",
+    "pending-contracts\\06_当前封面占位与接入清单.json"
+  ],
+  "prior_isolated_mysql_validation": {
+    "passed": true,
+    "mysql_version": "8.0.46",
+    "checks": [
+      "schema 78 tables 545 columns 106 foreign keys",
+      "all 27 populated table counts",
+      "second import leaves all checksums unchanged",
+      "nine digit unique synthetic student numbers",
+      "journal privacy preserved",
+      "review images match reviewed dish",
+      "checkin dishes belong to visited point"
+    ],
+    "production_database_accessed": false,
+    "database": "dafu_phase2_preview_20261103",
+    "tables": 78,
+    "columns": 545,
+    "foreign_keys": 106
+  },
+  "preview_web_files_included": false,
+  "production_database_accessed": false
+}
