@@ -1,0 +1,17 @@
+# 大福食刻 Go 后端 · 忽略规则
+bin/
+*.exe
+*.test
+*.out
+coverage.*
+
+# 本地配置与密钥（只用 configs/env.example 作为模板）
+.env
+.env.*
+!.env.example
+
+# 编辑器 / 工具
+.idea/
+.vscode/
+.omc/
+.DS_Store

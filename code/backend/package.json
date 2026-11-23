@@ -1,0 +1,32 @@
+{
+  "name": "dafu-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DAFU MOMENT 后端：Express 单体分层 + MySQL8 + Redis + MinIO",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node src/index.js",
+    "start:db3": "node src/index3.js",
+    "start:legacy": "node src/index.js",
+    "preflight": "node scripts/preflight.js",
+    "snapshot": "node scripts/snapshot.js",
+    "test": "node --test test/",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "ioredis": "^5.4.1",
+    "jimp": "^0.22.12",
+    "jsonwebtoken": "^9.0.2",
+    "minio": "^8.0.1",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.26.4",
+    "node-cron": "^3.0.3"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.4"
+  }
+}

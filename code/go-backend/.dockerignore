@@ -1,0 +1,24 @@
+# Docker 构建上下文排除（多阶段构建只复制 go.mod/go.sum 与源码）
+.git/
+.gitignore
+.omc/
+.claude/
+bin/
+*.exe
+*.test
+*.out
+coverage.*
+
+# 本地配置与密钥（镜像通过环境变量注入，绝不打进镜像）
+.env
+.env.*
+configs/.env
+
+# 文档与测试（运行时不需要）
+README.md
+test/
+api/
+migrations/
+scripts/
+configs/
+deploy/
