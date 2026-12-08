@@ -1,0 +1,67 @@
+{
+  "generated_at": "2026-11-20T16:35:00+08:00",
+  "date": "2026-11-20",
+  "base": "http://127.0.0.1:8095",
+  "version": "feat/beta-d6 / v1.0-alpha",
+  "total_cases": 144,
+  "passed": 140,
+  "failed": 4,
+  "first_round": {
+    "passed": 137,
+    "failed": 7
+  },
+  "defects": {
+    "total": 12,
+    "fixed": 10,
+    "open": 2
+  },
+  "suites": [
+    {
+      "name": "十轮全量验收（rounds-10-acceptance.test.mjs）",
+      "total": 106,
+      "first_round_passed": 101,
+      "passed": 104,
+      "failed": 2
+    },
+    {
+      "name": "D3–D5 存量走查（walkthrough-r80~r94 抽取）",
+      "total": 26,
+      "first_round_passed": 26,
+      "passed": 26,
+      "failed": 0
+    },
+    {
+      "name": "D6 关注关系走查（walkthrough-r95-follow.test.mjs）",
+      "total": 6,
+      "first_round_passed": 6,
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "name": "D6 单层评论走查（walkthrough-r96-community-comment.test.mjs）",
+      "total": 6,
+      "first_round_passed": 4,
+      "passed": 4,
+      "failed": 2
+    }
+  ],
+  "acceptance": {
+    "T-18": "passed",
+    "T-14": "passed",
+    "T-16": "passed"
+  },
+  "known_issues": [
+    {
+      "id": "D6-KI-01",
+      "title": "地图页 POI 详情返回后筛选状态偶发丢失",
+      "repro": "3/20，刷新恢复",
+      "impact": "地图页筛选，不影响演示主链路"
+    },
+    {
+      "id": "D6-KI-02",
+      "title": "弱网下评论分页偶发重复一条",
+      "repro": "仅弱网，去重后正常",
+      "impact": "评论区翻页，单层评论主链路不受影响"
+    }
+  ]
+}
