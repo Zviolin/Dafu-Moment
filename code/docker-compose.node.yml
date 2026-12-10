@@ -1,0 +1,15 @@
+# 大福食刻 · 回退到 Node 后端（override）
+#
+# 默认部署已使用 Go 后端（code/go-backend）。Node 版源码与镜像定义完整保留，
+# 需要回退/对照时在 code/ 目录执行：
+#   docker compose -f docker-compose.yml -f docker-compose.node.yml up -d --build --force-recreate backend
+#   docker compose -f docker-compose.yml up -d --force-recreate frontend
+#
+# 前端 Nginx 始终反代 backend:3000，不需要改任何前端代码。
+# 切回 Go：去掉本 override，重新 up -d --build backend 即可。
+
+services:
+    backend:
+        build: ./backend
+        image: dafu-backend-node
+        container_name: dafu-backend

@@ -1,0 +1,12 @@
+# 与现有运行镜像 (dafu-matting) 一致的依赖锁定
+fastapi==0.115.6
+uvicorn==0.34.0
+python-multipart==0.0.20
+rembg==2.0.61
+onnxruntime==1.20.1
+opencv-python-headless==5.1.0.95
+pillow==11.1.0
+numpy==2.4.6
+scipy==1.17.1
+scikit-image==0.26.0
+PyMatting==1.1.16
