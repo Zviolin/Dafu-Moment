@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 大福食刻暖纸主题色（与前端 global.css 的页面底色 / 纸面 / 品牌琥珀色对齐） -->
+    <color name="app_page">#FAF4E3</color>
+    <color name="app_paper">#FFFDF5</color>
+    <color name="app_brand">#C98A1E</color>
+</resources>

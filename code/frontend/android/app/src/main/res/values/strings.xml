@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">大福食刻</string>
+    <string name="title_activity_main">大福食刻</string>
+    <string name="package_name">online.zviolin.dafushike</string>
+    <string name="custom_url_scheme">online.zviolin.dafushike</string>
+</resources>
