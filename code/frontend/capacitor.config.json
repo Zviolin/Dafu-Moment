@@ -1,0 +1,12 @@
+{
+  "appId": "online.zviolin.dafushike",
+  "appName": "大福食刻",
+  "webDir": "dist",
+  "backgroundColor": "#FAF4E3",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
