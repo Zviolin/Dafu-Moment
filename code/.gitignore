@@ -19,9 +19,11 @@ __pycache__/
 .env.local
 .env.*.local
 
-# 空壳目录（无代码文件，不上传）；加前导斜杠限定仅根目录，避免误伤 frontend/src/views/admin/
-/admin/
-/client/
+# 空壳目录（无代码文件，不上传）；只保留占位说明 README
+/admin/*
+!/admin/README.md
+/client/*
+!/client/README.md
 
 # 系统与编辑器文件
 .DS_Store
