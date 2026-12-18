@@ -3,6 +3,7 @@
 package service
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"strings"
@@ -609,45 +610,58 @@ func (s *PostService) UpdatePost(userID, postID int64, input map[string]interfac
 }
 
 // ToggleLike 点赞 / 取消点赞（幂等）
+// 并发安全：同一动态的点赞串行化（行锁），like_count 以 post_like 真实计数回写，
+// 避免并发双击时 INSERT 撞唯一键返回 409 或计数失真。
 func (s *PostService) ToggleLike(userID, postID int64) (map[string]interface{}, error) {
-	post, err := s.db.QueryOne("SELECT id, user_id FROM post WHERE id = ? AND status = 0 AND deleted_at IS NULL", postID)
+	tx, err := s.db.BeginTx(context.Background())
 	if err != nil {
 		return nil, err
 	}
-	if post == nil {
+	var authorID int64
+	if err := tx.QueryRowContext(context.Background(),
+		"SELECT user_id FROM post WHERE id = ? AND status = 0 AND deleted_at IS NULL FOR UPDATE", postID).Scan(&authorID); err != nil {
+		_ = tx.Rollback()
 		return nil, response.NotFound("动态不存在")
 	}
-	existing, err := s.db.QueryOne("SELECT 1 x FROM post_like WHERE user_id = ? AND post_id = ?", userID, postID)
-	if err != nil {
-		return nil, err
-	}
+	var dummy int
+	existing := tx.QueryRowContext(context.Background(),
+		"SELECT 1 FROM post_like WHERE user_id = ? AND post_id = ? FOR UPDATE", userID, postID).Scan(&dummy) == nil
 	liked := false
-	if existing != nil {
-		if _, err := s.db.Exec("DELETE FROM post_like WHERE user_id = ? AND post_id = ?", userID, postID); err != nil {
+	if existing {
+		if _, err := tx.ExecContext(context.Background(),
+			"DELETE FROM post_like WHERE user_id = ? AND post_id = ?", userID, postID); err != nil {
+			_ = tx.Rollback()
 			return nil, err
 		}
 	} else {
-		if _, err := s.db.Exec("INSERT INTO post_like (user_id, post_id) VALUES (?, ?)", userID, postID); err != nil {
+		if _, err := tx.ExecContext(context.Background(),
+			"INSERT INTO post_like (user_id, post_id) VALUES (?, ?)", userID, postID); err != nil {
+			_ = tx.Rollback()
 			return nil, err
 		}
 		liked = true
-		if store.ToInt(post["user_id"]) != int(userID) {
-			liker, _ := s.db.QueryOne("SELECT nickname FROM `user` WHERE id = ?", userID)
-			name := "有同学"
-			if liker != nil {
-				name = asString(liker["nickname"])
-			}
-			_ = CreateNotification(s.db, int64(store.ToInt(post["user_id"])), "like", "收到新的点赞",
-				name+" 赞了你的动态", "post", postID)
+	}
+	var likeCount int
+	if err := tx.QueryRowContext(context.Background(),
+		"SELECT COUNT(*) FROM post_like WHERE post_id = ?", postID).Scan(&likeCount); err != nil {
+		_ = tx.Rollback()
+		return nil, err
+	}
+	if _, err := tx.ExecContext(context.Background(),
+		"UPDATE post SET like_count = ? WHERE id = ?", likeCount, postID); err != nil {
+		_ = tx.Rollback()
+		return nil, err
+	}
+	if err := tx.Commit(); err != nil {
+		return nil, err
+	}
+	if liked && authorID != userID {
+		name := "有同学"
+		if liker, _ := s.db.QueryOne("SELECT nickname FROM `user` WHERE id = ?", userID); liker != nil {
+			name = asString(liker["nickname"])
 		}
-	}
-	countRow, err := s.db.QueryOne("SELECT COUNT(*) n FROM post_like WHERE post_id = ?", postID)
-	if err != nil {
-		return nil, err
-	}
-	likeCount := store.ToInt(countRow["n"])
-	if _, err := s.db.Exec("UPDATE post SET like_count = ? WHERE id = ?", likeCount, postID); err != nil {
-		return nil, err
+		_ = CreateNotification(s.db, authorID, "like", "收到新的点赞",
+			name+" 赞了你的动态", "post", postID)
 	}
 	return map[string]interface{}{"liked": liked, "like_count": likeCount}, nil
 }

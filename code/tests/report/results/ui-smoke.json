@@ -1,0 +1,94 @@
+{
+  "key": "ui-smoke",
+  "title": "Playwright UI 冒烟（桌面 + 移动 + 平板）",
+  "layer": "UI",
+  "base": "http://localhost:8095",
+  "started_at": "2026-12-18T06:30:32.402Z",
+  "duration_ms": 28591,
+  "pass": 10,
+  "fail": 0,
+  "skip": 0,
+  "cases": [
+    {
+      "id": "UI-001",
+      "desc": "首页：品牌顶栏 + 就餐场景四格 + 推荐菜品卡渲染，无 JS 异常",
+      "group": "首页",
+      "priority": "P0",
+      "ok": true,
+      "ms": 1224
+    },
+    {
+      "id": "UI-002",
+      "desc": "登录流程：/login 填演示账号 + 验证码（拦截 captcha 响应取 debugCode）→ 跳转首页并写入 token",
+      "group": "登录",
+      "priority": "P0",
+      "ok": true,
+      "ms": 1021
+    },
+    {
+      "id": "UI-003",
+      "desc": "搜索：顶栏搜索框 → 统一搜索弹窗输入「闽菜」回车 → /search 结果网格出现菜品卡",
+      "group": "搜索",
+      "priority": "P0",
+      "ok": true,
+      "ms": 1277
+    },
+    {
+      "id": "UI-004",
+      "desc": "地图：/map 重定向 /search 地图态，气泡标记 ≥10；点「食堂」筛选后标记收敛",
+      "group": "地图",
+      "priority": "P0",
+      "ok": true,
+      "ms": 2131
+    },
+    {
+      "id": "UI-005",
+      "desc": "点位详情：/canteen/:id 标题与写评价入口存在，地图回链跳 /search?focus=",
+      "group": "详情",
+      "priority": "P0",
+      "ok": true,
+      "ms": 1268
+    },
+    {
+      "id": "UI-006",
+      "desc": "社区 /circle：热门/最新/关注 三个排序 tab，动态卡片 ≥1 且可点进详情",
+      "group": "社区",
+      "priority": "P1",
+      "ok": true,
+      "ms": 1733
+    },
+    {
+      "id": "UI-007",
+      "desc": "登录态主流程：我的页两行工具 + 四 Tab；宠物页舞台与投喂入口；AI 页提问得到降级回答",
+      "group": "登录态页面",
+      "priority": "P0",
+      "ok": true,
+      "ms": 2482
+    },
+    {
+      "id": "UI-008",
+      "desc": "管理后台：管理员进入 /admin/dashboard 渲染 6 个 KPI 卡；普通用户访问 /admin 被守卫重定向",
+      "group": "管理后台",
+      "priority": "P0",
+      "ok": true,
+      "ms": 3202
+    },
+    {
+      "id": "UI-009",
+      "desc": "移动端 390×844：首页/地图/社区/宠物/我的 无横向溢出、无 JS 异常；搜索页顶栏隐藏",
+      "group": "响应式",
+      "priority": "P0",
+      "ok": true,
+      "ms": 7881
+    },
+    {
+      "id": "UI-010",
+      "desc": "平板 768×1024：首页/地图/搜索 无横向溢出、无 JS 异常",
+      "group": "响应式",
+      "priority": "P1",
+      "ok": true,
+      "ms": 4009
+    }
+  ],
+  "screenshots_dir": "report/screenshots"
+}

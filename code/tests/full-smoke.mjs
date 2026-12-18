@@ -392,6 +392,14 @@ if (ADMIN) {
 console.log('\n【8】清理');
 // 删除本人数据（需 scopes 数组 + confirm 显式确认）
 await expect_ok('8.清理', 'DELETE', '/api/me/data', { scopes: ['all'], confirm: true }, USER);
+// 账号行本身不在 /me/data 的删除范围内：再用夹具清理工具删掉临时账号，避免 it_smoke_* 越积越多
+try {
+    const { cleanup_fixtures } = await import('./_fixture-cleanup.mjs');
+    const r = cleanup_fixtures({ prefixes: [], usernames: [TEST_USER] });
+    rec('8.清理', `删除临时账号 ${TEST_USER}`, r.users >= 1, `users=${r.users}`);
+} catch (e) {
+    rec('8.清理', '删除临时账号（docker 不可用，跳过）', 'skip', String(e && e.message).slice(0, 80));
+}
 
 /* ══════════════════════════════════════════════════════════
    汇总

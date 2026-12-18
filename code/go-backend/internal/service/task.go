@@ -360,6 +360,12 @@ func (s *TaskService) ClaimTask(ctx context.Context, userID, taskID int64) (map[
 	if err != nil {
 		return nil, err
 	}
+	// 先锁用户行把同一用户的领取串行化：否则并发请求会同时通过前面的非事务预检，
+	// 重复写入 task_claim / 多条 coin_transaction，金币被重复发放。
+	if _, err := tx.ExecContext(ctx, "SELECT id FROM `user` WHERE id = ? FOR UPDATE", userID); err != nil {
+		_ = tx.Rollback()
+		return nil, err
+	}
 	var prev int
 	row := tx.QueryRowContext(ctx,
 		"SELECT balance_after FROM coin_transaction WHERE user_id = ? ORDER BY id DESC LIMIT 1 FOR UPDATE", userID)
@@ -374,6 +380,10 @@ func (s *TaskService) ClaimTask(ctx context.Context, userID, taskID int64) (map[
 		"SELECT id, status FROM task_claim WHERE user_id = ? AND task_id = ? AND claim_date = CURDATE()", userID, taskID)
 	hasClaim := cr.Scan(&claimID, &claimStatus) == nil
 	if hasClaim {
+		if claimStatus == 2 {
+			_ = tx.Rollback()
+			return nil, response.Conflict("今日已领取该任务", nil)
+		}
 		if _, err := tx.ExecContext(ctx,
 			"UPDATE task_claim SET status = 2, completed_at = COALESCE(completed_at, NOW()), claimed_at = NOW() WHERE id = ?",
 			claimID); err != nil {

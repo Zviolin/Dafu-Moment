@@ -61,7 +61,7 @@
 | 容器 | `code/docker-compose.yml`：mysql / redis / minio / matting / backend / frontend，对外 **8095** |
 | 数据库 | `backend/sql/init.sql` 建 **88 张表**（旧链在用约 30 张；其余为 3.0 设计基线，**不要删**） |
 | 前端规模 | 38 个前台页面 + 5 个后台页面（`views/admin/` 另有 `admin-layout.vue` 布局）+ 20 个组件；45 个顶层路由 + 5 个后台页面路由（另有旧地址重定向）；Pinia：`auth`/`coin`/`search`；`utils/` 14 个 |
-| 测试 | `code/tests/full-smoke.mjs`（接口冒烟，约 124 项）、`api-integration.test.mjs`（37 项）、`e2e-verify.test.mjs`（11 项）、`rounds-10-acceptance.test.mjs`；Go 单测 8 条 |
+| 测试 | 自动化测试体系见 `code/tests/test-plan.md`：单元（Go 111 / Node 27 / 前端 vitest 63）+ 接口（full-smoke 125 / api-integration 37 / api-negative 46）+ 并发 12 + UI（ui-smoke 10 / e2e-verify 11）+ rounds-10 107；一键 `bash code/tests/run-all.sh` → 报告 `code/tests/report/report.html`、`SUMMARY.md` |
 | UI 自检 | `cd code/frontend && npm run verify:ui`（stylelint + 间距/字号/行高/圆角/控件/图标/分层 7 项审计） |
 | 安卓包 | **不入 zip**；源码与原生工程在 `code/frontend/android/`，按 `交付说明.md` 第七节自建（当前版本 1.0.11 / versionCode 112） |
 | 离线部署包 | `code/deploy/`：`images/dafu-images.tar`（0.93 GB，7 镜像）+ `sql/init.sql` + 25 个迁移 + `load-and-up.sh`/`upgrade.sh`/`migrate.sh`/`build-and-pack.ps1` + `.env.example` |
@@ -175,9 +175,13 @@ Windows 中文路径构建建议 `DOCKER_BUILDKIT=0`。首次 1–2 分钟自动
 cd code/frontend && npm run lint && npm run build && npm run verify:ui
 # 后端（Go）
 cd code/go-backend && bash scripts/verify.sh
-# 接口/浏览器回归（需服务健康；full-smoke 需 DEBUG=true 读验证码明文）
-cd code/tests && node full-smoke.mjs && node api-integration.test.mjs && node e2e-verify.test.mjs
+# 自动化测试（需服务健康 + 后端 DEBUG=true 读验证码明文；一键全量 → 统一报告）
+cd code/tests && bash run-all.sh            # 接口/并发/UI/验收 + 单元层 → report/report.html、SUMMARY.md
+cd code/tests && bash run-all.sh --fast     # 跳过 e2e-verify 与 rounds-10（约 3 分钟）
+cd code/tests && npx vitest run             # 前端纯工具单测（63 条，离线）
+cd code/go-backend && go test -count=1 ./...  # Go 单测（111 条，离线）
 ```
+测试计划/用例表/缺陷清单：`code/tests/test-plan.md`、`code/tests/report/bugs-found.md`。
 本地没有 Docker 时，`code/tests` 的 Playwright 脚本可配合 `npx vite preview` 跑构建产物（参见变更记录 19/20 的模拟原生桥做法）。
 
 ### 6.3 离线部署（服务器不联网）
@@ -232,7 +236,7 @@ bash load-and-up.sh      # 校验 → 加载 → 启动 → 种子（空库）�
 - AI 真实厂商调用需要自备 Key；无 Key 时走规则推荐降级，属预期行为。
 - FZU CAS 真实模式需要校方 service 白名单；当前演示桩可完整走通协议。
 - Capacitor 安卓真机未接入自动化：v1.0.10/1.0.11 的返回键与原生插件适配为「Playwright + 真实 native-bridge.js 模拟原生桥」验证，未在实机点按。
-- `开发文档/10-全量功能测试报告.md` 的 121 项是 2026-12-09 历史基线，当前脚本约 124 项，顶部已注明复跑结果。
+- `开发文档/10-全量功能测试报告.md` 的 121 项是 2026-12-09 历史基线，当前脚本 125 项，顶部已注明复跑结果。
 - `开发文档/03-接口文档.md` 是业务清单；机器可读的 202 条以 `openapi.yaml` 为准。
 - 交付 zip 不含 `.env`、keystore、`*.apk`、`code/deploy/images/`、`node_modules`、`dist`、`android/app/build`、`backups`、根目录 `tmp-*`；APK 与镜像包按 `交付说明.md` / `code/deploy/deploy.md` 重建。
 

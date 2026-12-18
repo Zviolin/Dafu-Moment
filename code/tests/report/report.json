@@ -1,0 +1,4910 @@
+{
+  "generated_at": "2026-12-18T06:58:33.897Z",
+  "generated_at_local": "2026/12/18 14:58:33",
+  "base": "http://localhost:8095",
+  "totals": {
+    "pass": 576,
+    "fail": 0,
+    "skip": 0,
+    "total": 576
+  },
+  "layers": [
+    {
+      "key": "go-unit",
+      "title": "Go 后端单元测试（go test）",
+      "layer": "单元",
+      "pass": 111,
+      "fail": 0,
+      "skip": 0,
+      "duration_ms": 2753
+    },
+    {
+      "key": "node-unit",
+      "title": "Node 回退版单元测试（node --test）",
+      "layer": "单元",
+      "pass": 27,
+      "fail": 0,
+      "skip": 0,
+      "duration_ms": 146
+    },
+    {
+      "key": "frontend-unit",
+      "title": "前端纯工具单元测试（vitest）",
+      "layer": "单元",
+      "pass": 63,
+      "fail": 0,
+      "skip": 0,
+      "duration_ms": 1188
+    },
+    {
+      "key": "api-negative",
+      "title": "接口异常路径与安全（负向集成）",
+      "layer": "API",
+      "pass": 46,
+      "fail": 0,
+      "skip": 0,
+      "duration_ms": 16880
+    },
+    {
+      "key": "concurrency",
+      "title": "并发 / 幂等 / 余额一致性",
+      "layer": "API",
+      "pass": 12,
+      "fail": 0,
+      "skip": 0,
+      "duration_ms": 18482
+    },
+    {
+      "key": "ui-smoke",
+      "title": "Playwright UI 冒烟（桌面 + 移动 + 平板）",
+      "layer": "UI",
+      "pass": 10,
+      "fail": 0,
+      "skip": 0,
+      "duration_ms": 28591
+    },
+    {
+      "key": "full-smoke",
+      "title": "全量接口冒烟（full-smoke，125 项）",
+      "layer": "API",
+      "pass": 125,
+      "fail": 0,
+      "skip": 0,
+      "duration_ms": 0
+    },
+    {
+      "key": "api-integration",
+      "title": "业务闭环集成（api-integration）",
+      "layer": "API",
+      "pass": 37,
+      "fail": 0,
+      "skip": 0,
+      "duration_ms": 0
+    },
+    {
+      "key": "e2e-verify",
+      "title": "端到端验收（e2e-verify，三视口）",
+      "layer": "UI",
+      "pass": 11,
+      "fail": 0,
+      "skip": 0,
+      "duration_ms": 0
+    },
+    {
+      "key": "rounds-10",
+      "title": "十轮全量验收（rounds-10）",
+      "layer": "验收",
+      "pass": 107,
+      "fail": 0,
+      "skip": 0,
+      "duration_ms": 0
+    },
+    {
+      "key": "verify-consolidation",
+      "title": "合并页/我的页定点回归（verify-consolidation）",
+      "layer": "UI",
+      "pass": 27,
+      "fail": 0,
+      "skip": 0,
+      "duration_ms": 0
+    }
+  ],
+  "suites": [
+    {
+      "key": "go-unit",
+      "title": "Go 后端单元测试（go test）",
+      "layer": "单元",
+      "pass": 111,
+      "fail": 0,
+      "skip": 0,
+      "duration_ms": 2753,
+      "cases": [
+        {
+          "id": "config/TestLoadDefaults",
+          "desc": "TestLoadDefaults",
+          "ok": true,
+          "msg": "",
+          "group": "internal/config",
+          "priority": "P1"
+        },
+        {
+          "id": "config/TestLoadNumberConstants",
+          "desc": "TestLoadNumberConstants",
+          "ok": true,
+          "msg": "",
+          "group": "internal/config",
+          "priority": "P1"
+        },
+        {
+          "id": "config/TestLoadOverrides",
+          "desc": "TestLoadOverrides",
+          "ok": true,
+          "msg": "",
+          "group": "internal/config",
+          "priority": "P1"
+        },
+        {
+          "id": "config/TestEnvIntInvalidFallsBack",
+          "desc": "TestEnvIntInvalidFallsBack",
+          "ok": true,
+          "msg": "",
+          "group": "internal/config",
+          "priority": "P1"
+        },
+        {
+          "id": "config/TestEnvBoolOnlyTrue",
+          "desc": "TestEnvBoolOnlyTrue",
+          "ok": true,
+          "msg": "",
+          "group": "internal/config",
+          "priority": "P1"
+        },
+        {
+          "id": "model/TestNewPageQueryDefaultsAndClamp",
+          "desc": "TestNewPageQueryDefaultsAndClamp",
+          "ok": true,
+          "msg": "",
+          "group": "internal/model",
+          "priority": "P1"
+        },
+        {
+          "id": "model/TestOffset",
+          "desc": "TestOffset",
+          "ok": true,
+          "msg": "",
+          "group": "internal/model",
+          "priority": "P1"
+        },
+        {
+          "id": "model/TestNewPageResult",
+          "desc": "TestNewPageResult",
+          "ok": true,
+          "msg": "",
+          "group": "internal/model",
+          "priority": "P1"
+        },
+        {
+          "id": "secretbox/TestEncryptDecryptRoundTrip",
+          "desc": "TestEncryptDecryptRoundTrip",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/secretbox",
+          "priority": "P1"
+        },
+        {
+          "id": "secretbox/TestEncryptEmptyPlain",
+          "desc": "TestEncryptEmptyPlain",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/secretbox",
+          "priority": "P1"
+        },
+        {
+          "id": "secretbox/TestEncryptRandomIV",
+          "desc": "TestEncryptRandomIV",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/secretbox",
+          "priority": "P1"
+        },
+        {
+          "id": "secretbox/TestDecryptTamperedReturnsEmpty",
+          "desc": "TestDecryptTamperedReturnsEmpty",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/secretbox",
+          "priority": "P1"
+        },
+        {
+          "id": "secretbox/TestDecryptMalformedInputs",
+          "desc": "TestDecryptMalformedInputs",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/secretbox",
+          "priority": "P1"
+        },
+        {
+          "id": "secretbox/TestDifferentKeyCannotDecrypt",
+          "desc": "TestDifferentKeyCannotDecrypt",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/secretbox",
+          "priority": "P1"
+        },
+        {
+          "id": "secretbox/TestEncKeyFallsBackToJWTSecret",
+          "desc": "TestEncKeyFallsBackToJWTSecret",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/secretbox",
+          "priority": "P1"
+        },
+        {
+          "id": "imagehash/TestSniffFormats",
+          "desc": "TestSniffFormats",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/imagehash",
+          "priority": "P1"
+        },
+        {
+          "id": "imagehash/TestDHashDeterministic",
+          "desc": "TestDHashDeterministic",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/imagehash",
+          "priority": "P1"
+        },
+        {
+          "id": "imagehash/TestDHashDifferentImages",
+          "desc": "TestDHashDifferentImages",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/imagehash",
+          "priority": "P1"
+        },
+        {
+          "id": "imagehash/TestDHashInvalidBytes",
+          "desc": "TestDHashInvalidBytes",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/imagehash",
+          "priority": "P1"
+        },
+        {
+          "id": "imagehash/TestHammingBitCount",
+          "desc": "TestHammingBitCount",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/imagehash",
+          "priority": "P1"
+        },
+        {
+          "id": "response/TestOKEnvelope",
+          "desc": "TestOKEnvelope",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/response",
+          "priority": "P1"
+        },
+        {
+          "id": "response/TestOKNoTrailingNewline",
+          "desc": "TestOKNoTrailingNewline",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/response",
+          "priority": "P1"
+        },
+        {
+          "id": "response/TestOKNilDataStillPresent",
+          "desc": "TestOKNilDataStillPresent",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/response",
+          "priority": "P1"
+        },
+        {
+          "id": "response/TestFailAPIErrorCodes/invalid",
+          "desc": "TestFailAPIErrorCodes/invalid",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/response",
+          "priority": "P1"
+        },
+        {
+          "id": "response/TestFailAPIErrorCodes/invalid_custom",
+          "desc": "TestFailAPIErrorCodes/invalid_custom",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/response",
+          "priority": "P1"
+        },
+        {
+          "id": "response/TestFailAPIErrorCodes/unauthorized",
+          "desc": "TestFailAPIErrorCodes/unauthorized",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/response",
+          "priority": "P1"
+        },
+        {
+          "id": "response/TestFailAPIErrorCodes/forbidden",
+          "desc": "TestFailAPIErrorCodes/forbidden",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/response",
+          "priority": "P1"
+        },
+        {
+          "id": "response/TestFailAPIErrorCodes/banned",
+          "desc": "TestFailAPIErrorCodes/banned",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/response",
+          "priority": "P1"
+        },
+        {
+          "id": "response/TestFailAPIErrorCodes/notfound",
+          "desc": "TestFailAPIErrorCodes/notfound",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/response",
+          "priority": "P1"
+        },
+        {
+          "id": "response/TestFailAPIErrorCodes/conflict",
+          "desc": "TestFailAPIErrorCodes/conflict",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/response",
+          "priority": "P1"
+        },
+        {
+          "id": "response/TestFailAPIErrorCodes/toomany",
+          "desc": "TestFailAPIErrorCodes/toomany",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/response",
+          "priority": "P1"
+        },
+        {
+          "id": "response/TestFailAPIErrorCodes/unavailable",
+          "desc": "TestFailAPIErrorCodes/unavailable",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/response",
+          "priority": "P1"
+        },
+        {
+          "id": "response/TestFailAPIErrorCodes/image_too_large",
+          "desc": "TestFailAPIErrorCodes/image_too_large",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/response",
+          "priority": "P1"
+        },
+        {
+          "id": "response/TestFailAPIErrorCodes",
+          "desc": "TestFailAPIErrorCodes",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/response",
+          "priority": "P1"
+        },
+        {
+          "id": "response/TestFailConflictCarriesData",
+          "desc": "TestFailConflictCarriesData",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/response",
+          "priority": "P1"
+        },
+        {
+          "id": "response/TestFailDuplicateKeyMapsTo409",
+          "desc": "TestFailDuplicateKeyMapsTo409",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/response",
+          "priority": "P1"
+        },
+        {
+          "id": "response/TestFailUnknownErrorMapsTo500",
+          "desc": "TestFailUnknownErrorMapsTo500",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/response",
+          "priority": "P1"
+        },
+        {
+          "id": "response/TestAPIErrorImplementsError",
+          "desc": "TestAPIErrorImplementsError",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/response",
+          "priority": "P1"
+        },
+        {
+          "id": "dfa/TestScanEmptyText",
+          "desc": "TestScanEmptyText",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/dfa",
+          "priority": "P1"
+        },
+        {
+          "id": "dfa/TestScanEmptyDictPassThrough",
+          "desc": "TestScanEmptyDictPassThrough",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/dfa",
+          "priority": "P1"
+        },
+        {
+          "id": "dfa/TestScanLevel1Masks",
+          "desc": "TestScanLevel1Masks",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/dfa",
+          "priority": "P1"
+        },
+        {
+          "id": "dfa/TestScanLongestMatch",
+          "desc": "TestScanLongestMatch",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/dfa",
+          "priority": "P1"
+        },
+        {
+          "id": "dfa/TestScanCaseInsensitive",
+          "desc": "TestScanCaseInsensitive",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/dfa",
+          "priority": "P1"
+        },
+        {
+          "id": "dfa/TestScanMultipleHits",
+          "desc": "TestScanMultipleHits",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/dfa",
+          "priority": "P1"
+        },
+        {
+          "id": "dfa/TestScanNoMatchUnchanged",
+          "desc": "TestScanNoMatchUnchanged",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/dfa",
+          "priority": "P1"
+        },
+        {
+          "id": "dfa/TestRebuildReplacesDictionary",
+          "desc": "TestRebuildReplacesDictionary",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/dfa",
+          "priority": "P1"
+        },
+        {
+          "id": "dfa/TestRebuildSkipsEmptyWord",
+          "desc": "TestRebuildSkipsEmptyWord",
+          "ok": true,
+          "msg": "",
+          "group": "internal/pkg/dfa",
+          "priority": "P1"
+        },
+        {
+          "id": "handler/TestHealthEnvelope",
+          "desc": "TestHealthEnvelope",
+          "ok": true,
+          "msg": "",
+          "group": "internal/handler",
+          "priority": "P1"
+        },
+        {
+          "id": "handler/TestPageInt",
+          "desc": "TestPageInt",
+          "ok": true,
+          "msg": "",
+          "group": "internal/handler",
+          "priority": "P1"
+        },
+        {
+          "id": "handler/TestParseNumberValue",
+          "desc": "TestParseNumberValue",
+          "ok": true,
+          "msg": "",
+          "group": "internal/handler",
+          "priority": "P1"
+        },
+        {
+          "id": "handler/TestIsInteger",
+          "desc": "TestIsInteger",
+          "ok": true,
+          "msg": "",
+          "group": "internal/handler",
+          "priority": "P1"
+        },
+        {
+          "id": "handler/TestTruthy",
+          "desc": "TestTruthy",
+          "ok": true,
+          "msg": "",
+          "group": "internal/handler",
+          "priority": "P1"
+        },
+        {
+          "id": "handler/TestStringValueAndList",
+          "desc": "TestStringValueAndList",
+          "ok": true,
+          "msg": "",
+          "group": "internal/handler",
+          "priority": "P1"
+        },
+        {
+          "id": "handler/TestTruncateRune",
+          "desc": "TestTruncateRune",
+          "ok": true,
+          "msg": "",
+          "group": "internal/handler",
+          "priority": "P1"
+        },
+        {
+          "id": "handler/TestStrOrEmptyAndNumValue",
+          "desc": "TestStrOrEmptyAndNumValue",
+          "ok": true,
+          "msg": "",
+          "group": "internal/handler",
+          "priority": "P1"
+        },
+        {
+          "id": "handler/TestToInt64",
+          "desc": "TestToInt64",
+          "ok": true,
+          "msg": "",
+          "group": "internal/handler",
+          "priority": "P1"
+        },
+        {
+          "id": "handler/TestStatusOf",
+          "desc": "TestStatusOf",
+          "ok": true,
+          "msg": "",
+          "group": "internal/handler",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestParseConditionsPriceRange",
+          "desc": "TestParseConditionsPriceRange",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestParseConditionsPriceMaxAndMin",
+          "desc": "TestParseConditionsPriceMaxAndMin",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestParseConditionsCheapDefaultMax",
+          "desc": "TestParseConditionsCheapDefaultMax",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestParseConditionsTaboo",
+          "desc": "TestParseConditionsTaboo",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestParseConditionsDeliveryAndCategory",
+          "desc": "TestParseConditionsDeliveryAndCategory",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestParseConditionsTruncatesLongQuestion",
+          "desc": "TestParseConditionsTruncatesLongQuestion",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestRuleAnswerWithDishes",
+          "desc": "TestRuleAnswerWithDishes",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestRuleAnswerStationsFallback",
+          "desc": "TestRuleAnswerStationsFallback",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestRuleAnswerEmpty",
+          "desc": "TestRuleAnswerEmpty",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestMaskKey",
+          "desc": "TestMaskKey",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestNormalizeProtocol",
+          "desc": "TestNormalizeProtocol",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestTypeText",
+          "desc": "TestTypeText",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestCandidatePayload",
+          "desc": "TestCandidatePayload",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestLevelOf",
+          "desc": "TestLevelOf",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestMoodOf",
+          "desc": "TestMoodOf",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestRewardOf",
+          "desc": "TestRewardOf",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestJSONNumber",
+          "desc": "TestJSONNumber",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestContainsStrAndTrimList",
+          "desc": "TestContainsStrAndTrimList",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestClampAndClampDefault",
+          "desc": "TestClampAndClampDefault",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestSafeDate",
+          "desc": "TestSafeDate",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestSafeLayoutSanitizes",
+          "desc": "TestSafeLayoutSanitizes",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestSafeLayoutCapsAt60",
+          "desc": "TestSafeLayoutCapsAt60",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestNormalizeDimensionConfig",
+          "desc": "TestNormalizeDimensionConfig",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestNormalizeGroupInput",
+          "desc": "TestNormalizeGroupInput",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestNormalizePresetInput",
+          "desc": "TestNormalizePresetInput",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestPresetBound",
+          "desc": "TestPresetBound",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestBoolish",
+          "desc": "TestBoolish",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestHotScore",
+          "desc": "TestHotScore",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestParseTime",
+          "desc": "TestParseTime",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestImageURL",
+          "desc": "TestImageURL",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestRefIDAndToNum",
+          "desc": "TestRefIDAndToNum",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestRefsOf",
+          "desc": "TestRefsOf",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestMediaOfPrefersMediaAndMergesLegacyJournals",
+          "desc": "TestMediaOfPrefersMediaAndMergesLegacyJournals",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestNormalizeTopics",
+          "desc": "TestNormalizeTopics",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestParseJSONObject",
+          "desc": "TestParseJSONObject",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestAsHelpers",
+          "desc": "TestAsHelpers",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestMergeAndListHelpers",
+          "desc": "TestMergeAndListHelpers",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestTodayStrAndPrevDay",
+          "desc": "TestTodayStrAndPrevDay",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestParseArr",
+          "desc": "TestParseArr",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestOneOfIntsAndIsInt",
+          "desc": "TestOneOfIntsAndIsInt",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestToNumber",
+          "desc": "TestToNumber",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestAsPositiveInt",
+          "desc": "TestAsPositiveInt",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestStrAndFormat",
+          "desc": "TestStrAndFormat",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestSplitCSVAndSliceN",
+          "desc": "TestSplitCSVAndSliceN",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestStrconvAndParseIntArray",
+          "desc": "TestStrconvAndParseIntArray",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestAsFloatZeroAndIsDuplicateKey",
+          "desc": "TestAsFloatZeroAndIsDuplicateKey",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestPushWeekKey",
+          "desc": "TestPushWeekKey",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestParseScopes",
+          "desc": "TestParseScopes",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestNormalizeTags",
+          "desc": "TestNormalizeTags",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestPresent",
+          "desc": "TestPresent",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestDecodeJSONRows",
+          "desc": "TestDecodeJSONRows",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestPushScheduleTick",
+          "desc": "TestPushScheduleTick",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestPushScheduleTickRetryOnFailure",
+          "desc": "TestPushScheduleTickRetryOnFailure",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        },
+        {
+          "id": "service/TestRecommendedBit",
+          "desc": "TestRecommendedBit",
+          "ok": true,
+          "msg": "",
+          "group": "internal/service",
+          "priority": "P1"
+        }
+      ],
+      "raw_cmd": "D:/Apps/Codes/Golang/go/bin/go.exe test -count=1 -json ./..."
+    },
+    {
+      "key": "node-unit",
+      "title": "Node 回退版单元测试（node --test）",
+      "layer": "单元",
+      "pass": 27,
+      "fail": 0,
+      "skip": 0,
+      "duration_ms": 146,
+      "cases": [
+        {
+          "id": "node-1",
+          "desc": "assert: 条件不成立时抛出 422",
+          "ok": true,
+          "msg": "",
+          "group": "Node 回退版",
+          "priority": "P1"
+        },
+        {
+          "id": "node-2",
+          "desc": "assert: 条件成立时静默通过",
+          "ok": true,
+          "msg": "",
+          "group": "Node 回退版",
+          "priority": "P1"
+        },
+        {
+          "id": "node-3",
+          "desc": "assert_star: 只接受 1-5 的整数",
+          "ok": true,
+          "msg": "",
+          "group": "Node 回退版",
+          "priority": "P1"
+        },
+        {
+          "id": "node-4",
+          "desc": "assert_str: 拒绝空串和超长，返回值会 trim",
+          "ok": true,
+          "msg": "",
+          "group": "Node 回退版",
+          "priority": "P1"
+        },
+        {
+          "id": "node-5",
+          "desc": "page_int: 非法值回落默认值",
+          "ok": true,
+          "msg": "",
+          "group": "Node 回退版",
+          "priority": "P1"
+        },
+        {
+          "id": "node-6",
+          "desc": "dfa: 未建词库时原样返回，不误伤",
+          "ok": true,
+          "msg": "",
+          "group": "Node 回退版",
+          "priority": "P1"
+        },
+        {
+          "id": "node-7",
+          "desc": "dfa: 命中后打码，且命中词被替换为等长星号",
+          "ok": true,
+          "msg": "",
+          "group": "Node 回退版",
+          "priority": "P1"
+        },
+        {
+          "id": "node-8",
+          "desc": "dfa: 大小写不敏感",
+          "ok": true,
+          "msg": "",
+          "group": "Node 回退版",
+          "priority": "P1"
+        },
+        {
+          "id": "node-9",
+          "desc": "dfa: 同一段文本多个敏感词全部命中",
+          "ok": true,
+          "msg": "",
+          "group": "Node 回退版",
+          "priority": "P1"
+        },
+        {
+          "id": "node-10",
+          "desc": "dfa: 取最长匹配（不因短词命中而漏掉长词）",
+          "ok": true,
+          "msg": "",
+          "group": "Node 回退版",
+          "priority": "P1"
+        },
+        {
+          "id": "node-11",
+          "desc": "dfa: 空文本与 null 不崩",
+          "ok": true,
+          "msg": "",
+          "group": "Node 回退版",
+          "priority": "P1"
+        },
+        {
+          "id": "node-12",
+          "desc": "guard: 无敏感词 → 直接发布（status=0）",
+          "ok": true,
+          "msg": "",
+          "group": "Node 回退版",
+          "priority": "P1"
+        },
+        {
+          "id": "node-13",
+          "desc": "guard: 1 级词 → 打码后直接发布（status=0）",
+          "ok": true,
+          "msg": "",
+          "group": "Node 回退版",
+          "priority": "P1"
+        },
+        {
+          "id": "node-14",
+          "desc": "guard: 2 级词 → 转人工（status=1）",
+          "ok": true,
+          "msg": "",
+          "group": "Node 回退版",
+          "priority": "P1"
+        },
+        {
+          "id": "node-15",
+          "desc": "guard: 3 级词 → 转人工（status=1）",
+          "ok": true,
+          "msg": "",
+          "group": "Node 回退版",
+          "priority": "P1"
+        },
+        {
+          "id": "node-16",
+          "desc": "guard: 同时命中 1 级和 2 级 → 转人工（取最严）",
+          "ok": true,
+          "msg": "",
+          "group": "Node 回退版",
+          "priority": "P1"
+        },
+        {
+          "id": "node-17",
+          "desc": "guard: 空输入不崩",
+          "ok": true,
+          "msg": "",
+          "group": "Node 回退版",
+          "priority": "P1"
+        },
+        {
+          "id": "node-18",
+          "desc": "err: 每个工厂产出的 HTTP 码与业务码正确",
+          "ok": true,
+          "msg": "",
+          "group": "Node 回退版",
+          "priority": "P1"
+        },
+        {
+          "id": "node-19",
+          "desc": "err.conflict: 可携带业务数据",
+          "ok": true,
+          "msg": "",
+          "group": "Node 回退版",
+          "priority": "P1"
+        },
+        {
+          "id": "node-20",
+          "desc": "ok: 成功响应信封",
+          "ok": true,
+          "msg": "",
+          "group": "Node 回退版",
+          "priority": "P1"
+        },
+        {
+          "id": "node-21",
+          "desc": "secret-box: 加密后可正确解密",
+          "ok": true,
+          "msg": "",
+          "group": "Node 回退版",
+          "priority": "P1"
+        },
+        {
+          "id": "node-22",
+          "desc": "secret-box: 同一明文两次加密结果不同（随机 IV）",
+          "ok": true,
+          "msg": "",
+          "group": "Node 回退版",
+          "priority": "P1"
+        },
+        {
+          "id": "node-23",
+          "desc": "secret-box: 密文被篡改时解密返回空串（不抛，走降级）",
+          "ok": true,
+          "msg": "",
+          "group": "Node 回退版",
+          "priority": "P1"
+        },
+        {
+          "id": "node-24",
+          "desc": "secret-box: 翻转密文体任意一字节同样解不开",
+          "ok": true,
+          "msg": "",
+          "group": "Node 回退版",
+          "priority": "P1"
+        },
+        {
+          "id": "node-25",
+          "desc": "secret-box: 空值原样返回，不崩",
+          "ok": true,
+          "msg": "",
+          "group": "Node 回退版",
+          "priority": "P1"
+        },
+        {
+          "id": "node-26",
+          "desc": "secret-box: 换主密钥后旧密文解不开（安全属性）",
+          "ok": true,
+          "msg": "",
+          "group": "Node 回退版",
+          "priority": "P1"
+        },
+        {
+          "id": "node-27",
+          "desc": "logger: 能取到带前缀的 logger，且不崩",
+          "ok": true,
+          "msg": "",
+          "group": "Node 回退版",
+          "priority": "P1"
+        }
+      ],
+      "raw_cmd": "node --test --test-reporter=tap test/"
+    },
+    {
+      "key": "frontend-unit",
+      "title": "前端纯工具单元测试（vitest）",
+      "layer": "单元",
+      "pass": 63,
+      "fail": 0,
+      "skip": 0,
+      "duration_ms": 1188,
+      "cases": [
+        {
+          "id": "filter-groups › ALL_TYPE_OPTIONS 覆盖五种点位类型",
+          "desc": "常量 ALL_TYPE_OPTIONS 覆盖五种点位类型",
+          "ok": true,
+          "msg": "",
+          "group": "filter-groups.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "filter-groups › SORT_OPTIONS 含综合/最新/热门/价格升降",
+          "desc": "常量 SORT_OPTIONS 含综合/最新/热门/价格升降",
+          "ok": true,
+          "msg": "",
+          "group": "filter-groups.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "filter-groups › 区间常量",
+          "desc": "常量 区间常量",
+          "ok": true,
+          "msg": "",
+          "group": "filter-groups.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "filter-groups › default_layout 含 7 个分组 key",
+          "desc": "常量 default_layout 含 7 个分组 key",
+          "ok": true,
+          "msg": "",
+          "group": "filter-groups.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "filter-groups › 接口缺字段时回落内置默认档位",
+          "desc": "normalize_presets 接口缺字段时回落内置默认档位",
+          "ok": true,
+          "msg": "",
+          "group": "filter-groups.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "filter-groups › 接口下发时按数值化归一",
+          "desc": "normalize_presets 接口下发时按数值化归一",
+          "ok": true,
+          "msg": "",
+          "group": "filter-groups.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "filter-groups › 默认含口味与忌口两组",
+          "desc": "default_keyword_groups 默认含口味与忌口两组",
+          "ok": true,
+          "msg": "",
+          "group": "filter-groups.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "filter-groups › 按默认布局顺序输出分组",
+          "desc": "build_filter_groups 按默认布局顺序输出分组",
+          "ok": true,
+          "msg": "",
+          "group": "filter-groups.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "filter-groups › 点位类型分组带「不限」且按当前值标记 on",
+          "desc": "build_filter_groups 点位类型分组带「不限」且按当前值标记 on",
+          "ok": true,
+          "msg": "",
+          "group": "filter-groups.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "filter-groups › 关键词分组按已选值标记 on 与 picked",
+          "desc": "build_filter_groups 关键词分组按已选值标记 on 与 picked",
+          "ok": true,
+          "msg": "",
+          "group": "filter-groups.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "filter-groups › 价格/评分区间：默认未选，偏离边界才算 picked",
+          "desc": "build_filter_groups 价格/评分区间：默认未选，偏离边界才算 picked",
+          "ok": true,
+          "msg": "",
+          "group": "filter-groups.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "filter-groups › 评分档位带数量后缀，且首项为「不限」",
+          "desc": "build_filter_groups 评分档位带数量后缀，且首项为「不限」",
+          "ok": true,
+          "msg": "",
+          "group": "filter-groups.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "filter-groups › 排序分组：综合不视为已选，其他值视为已选",
+          "desc": "build_filter_groups 排序分组：综合不视为已选，其他值视为已选",
+          "ok": true,
+          "msg": "",
+          "group": "filter-groups.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "filter-groups › 后台布局可改顺序 / 改名 / 隐藏分组",
+          "desc": "build_filter_groups 后台布局可改顺序 / 改名 / 隐藏分组",
+          "ok": true,
+          "msg": "",
+          "group": "filter-groups.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "filter-groups › 未传选项时至少仍有价格与评分两个区间分组",
+          "desc": "build_filter_groups 未传选项时至少仍有价格与评分两个区间分组",
+          "ok": true,
+          "msg": "",
+          "group": "filter-groups.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "format › SUBJECT_TYPE_NAME 覆盖 菜品/窗口/食堂",
+          "desc": "常量映射 SUBJECT_TYPE_NAME 覆盖 菜品/窗口/食堂",
+          "ok": true,
+          "msg": "",
+          "group": "format.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "format › CANTEEN_TYPE_NAME 覆盖五种点位类型（含外卖）",
+          "desc": "常量映射 CANTEEN_TYPE_NAME 覆盖五种点位类型（含外卖）",
+          "ok": true,
+          "msg": "",
+          "group": "format.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "format › REVIEW_STATUS 四种审核状态都有文案与类型",
+          "desc": "常量映射 REVIEW_STATUS 四种审核状态都有文案与类型",
+          "ok": true,
+          "msg": "",
+          "group": "format.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "format › 正常分数保留 1 位小数（字符串数字也兼容）",
+          "desc": "fmt_score 正常分数保留 1 位小数（字符串数字也兼容）",
+          "ok": true,
+          "msg": "",
+          "group": "format.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "format › null / undefined / 空串 / 0 / 负数 / 非数字 返回 —",
+          "desc": "fmt_score null / undefined / 空串 / 0 / 负数 / 非数字 返回 —",
+          "ok": true,
+          "msg": "",
+          "group": "format.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "format › ≥4.5 绿 / 3.5~4.5 橙 / <3.5 红",
+          "desc": "score_color ≥4.5 绿 / 3.5~4.5 橙 / <3.5 红",
+          "ok": true,
+          "msg": "",
+          "group": "format.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "format › cover_url：MinIO objectKey → /img/ 前缀",
+          "desc": "图片 URL 拼接 cover_url：MinIO objectKey → /img/ 前缀",
+          "ok": true,
+          "msg": "",
+          "group": "format.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "format › cover_url：preset: 前缀 → /preset-cover/ 静态 SVG",
+          "desc": "图片 URL 拼接 cover_url：preset: 前缀 → /preset-cover/ 静态 SVG",
+          "ok": true,
+          "msg": "",
+          "group": "format.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "format › cover_url / img_url：空值返回空串",
+          "desc": "图片 URL 拼接 cover_url / img_url：空值返回空串",
+          "ok": true,
+          "msg": "",
+          "group": "format.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "format › avatar_url：空 → 默认头像；绝对路径原样；裸 objectKey 补 /img/",
+          "desc": "图片 URL 拼接 avatar_url：空 → 默认头像；绝对路径原样；裸 objectKey 补 /img/",
+          "ok": true,
+          "msg": "",
+          "group": "format.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "format › 不足 6 位或空 → 0（未达）",
+          "desc": "pwd_strength 不足 6 位或空 → 0（未达）",
+          "ok": true,
+          "msg": "",
+          "group": "format.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "format › 弱 / 中 / 强三档",
+          "desc": "pwd_strength 弱 / 中 / 强三档",
+          "ok": true,
+          "msg": "",
+          "group": "format.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "format › PWD_STRENGTH_TEXT 与档位对齐",
+          "desc": "pwd_strength PWD_STRENGTH_TEXT 与档位对齐",
+          "ok": true,
+          "msg": "",
+          "group": "format.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "format › 空值或非法时间返回空串",
+          "desc": "time_ago 空值或非法时间返回空串",
+          "ok": true,
+          "msg": "",
+          "group": "format.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "format › 1 小时内 → 刚刚；24 小时内 → N 小时前；7 天内 → N 天前；更早 → M-D",
+          "desc": "time_ago 1 小时内 → 刚刚；24 小时内 → N 小时前；7 天内 → N 天前；更早 → M-D",
+          "ok": true,
+          "msg": "",
+          "group": "format.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "format › 兼容 YYYY-MM-DD HH:mm:ss 形态",
+          "desc": "time_ago 兼容 YYYY-MM-DD HH:mm:ss 形态",
+          "ok": true,
+          "msg": "",
+          "group": "format.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "pet-face › 投喂动画期间恒为 100",
+          "desc": "pet_satiety 饱腹度 投喂动画期间恒为 100",
+          "ok": true,
+          "msg": "",
+          "group": "pet-face.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "pet-face › 从未投喂 → 待机值 60",
+          "desc": "pet_satiety 饱腹度 从未投喂 → 待机值 60",
+          "ok": true,
+          "msg": "",
+          "group": "pet-face.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "pet-face › 未来时间（时钟偏差）→ 100",
+          "desc": "pet_satiety 饱腹度 未来时间（时钟偏差）→ 100",
+          "ok": true,
+          "msg": "",
+          "group": "pet-face.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "pet-face › 0h=100 → 6h=80 → 12h=60 → 24h=25 → 48h=0",
+          "desc": "pet_satiety 饱腹度 0h=100 → 6h=80 → 12h=60 → 24h=25 → 48h=0",
+          "ok": true,
+          "msg": "",
+          "group": "pet-face.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "pet-face › 分段线性：12~24h 与 24~48h 单调不增",
+          "desc": "pet_satiety 饱腹度 分段线性：12~24h 与 24~48h 单调不增",
+          "ok": true,
+          "msg": "",
+          "group": "pet-face.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "pet-face › 白天按饱腹度分档：满/开心/平静/撇嘴/生气/哭/飘魂/飘起",
+          "desc": "pet_state_key 表情状态机 白天按饱腹度分档：满/开心/平静/撇嘴/生气/哭/飘魂/飘起",
+          "ok": true,
+          "msg": "",
+          "group": "pet-face.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "pet-face › 夜间（22 点后）且饱腹度 55~75 → e-sleep；饱腹度 ≥90 仍 e-full；<55 不犯困",
+          "desc": "pet_state_key 表情状态机 夜间（22 点后）且饱腹度 55~75 → e-sleep；饱腹度 ≥90 仍 e-full；<55 不犯困",
+          "ok": true,
+          "msg": "",
+          "group": "pet-face.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "pet-face › 投喂动画期间直接 e-full",
+          "desc": "pet_state_key 表情状态机 投喂动画期间直接 e-full",
+          "ok": true,
+          "msg": "",
+          "group": "pet-face.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "pet-face › 每个状态都有中文标签",
+          "desc": "pet_state_key 表情状态机 每个状态都有中文标签",
+          "ok": true,
+          "msg": "",
+          "group": "pet-face.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "pet-face › base 状态用初始形象 /assets/pet/base.png，无版本串",
+          "desc": "pet_face_src / pet_badge_src / pet_look_src base 状态用初始形象 /assets/pet/base.png，无版本串",
+          "ok": true,
+          "msg": "",
+          "group": "pet-face.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "pet-face › 其他表情图带缓存版本串",
+          "desc": "pet_face_src / pet_badge_src / pet_look_src 其他表情图带缓存版本串",
+          "ok": true,
+          "msg": "",
+          "group": "pet-face.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "pet-face › 角标图路径按状态生成",
+          "desc": "pet_face_src / pet_badge_src / pet_look_src 角标图路径按状态生成",
+          "ok": true,
+          "msg": "",
+          "group": "pet-face.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "pet-face › 身份形象：有装扮显示装扮图，否则初始形象",
+          "desc": "pet_face_src / pet_badge_src / pet_look_src 身份形象：有装扮显示装扮图，否则初始形象",
+          "ok": true,
+          "msg": "",
+          "group": "pet-face.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "pet-face › 等级表覆盖 d1~d38 共 38 件",
+          "desc": "装扮解锁规则 等级表覆盖 d1~d38 共 38 件",
+          "ok": true,
+          "msg": "",
+          "group": "pet-face.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "pet-face › unlock_level_of：表中优先，否则回落后端 min_level / 1",
+          "desc": "装扮解锁规则 unlock_level_of：表中优先，否则回落后端 min_level / 1",
+          "ok": true,
+          "msg": "",
+          "group": "pet-face.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "pet-face › apply_unlock_rules：未拥有且等级不足才锁定；已拥有的不因掉级失效",
+          "desc": "装扮解锁规则 apply_unlock_rules：未拥有且等级不足才锁定；已拥有的不因掉级失效",
+          "ok": true,
+          "msg": "",
+          "group": "pet-face.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "pet-face › 默认参数不报错",
+          "desc": "装扮解锁规则 默认参数不报错",
+          "ok": true,
+          "msg": "",
+          "group": "pet-face.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "storage-asset-cache › save_json → load_json 往返",
+          "desc": "storage.js（localStorage JSON 读写） save_json → load_json 往返",
+          "ok": true,
+          "msg": "",
+          "group": "storage-asset-cache.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "storage-asset-cache › 键不存在返回 fallback",
+          "desc": "storage.js（localStorage JSON 读写） 键不存在返回 fallback",
+          "ok": true,
+          "msg": "",
+          "group": "storage-asset-cache.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "storage-asset-cache › 内容损坏（非法 JSON）返回 fallback 不抛错",
+          "desc": "storage.js（localStorage JSON 读写） 内容损坏（非法 JSON）返回 fallback 不抛错",
+          "ok": true,
+          "msg": "",
+          "group": "storage-asset-cache.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "storage-asset-cache › remove_key 删除后回落 fallback",
+          "desc": "storage.js（localStorage JSON 读写） remove_key 删除后回落 fallback",
+          "ok": true,
+          "msg": "",
+          "group": "storage-asset-cache.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "storage-asset-cache › Web 部署未注入构建变量时 ASSET_BASE / SITE_ORIGIN 为空",
+          "desc": "asset-base.js（资源根 / 站点根） Web 部署未注入构建变量时 ASSET_BASE / SITE_ORIGIN 为空",
+          "ok": true,
+          "msg": "",
+          "group": "storage-asset-cache.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "storage-asset-cache › 未配置资源根时 abs_url / asset_url 原样返回",
+          "desc": "asset-base.js（资源根 / 站点根） 未配置资源根时 abs_url / asset_url 原样返回",
+          "ok": true,
+          "msg": "",
+          "group": "storage-asset-cache.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "storage-asset-cache › site_url 以 / 开头路径拼站点根；非 / 开头自动补 /",
+          "desc": "asset-base.js（资源根 / 站点根） site_url 以 / 开头路径拼站点根；非 / 开头自动补 /",
+          "ok": true,
+          "msg": "",
+          "group": "storage-asset-cache.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "storage-asset-cache › site_origin 在无 window 时返回空串，不抛错",
+          "desc": "asset-base.js（资源根 / 站点根） site_origin 在无 window 时返回空串，不抛错",
+          "ok": true,
+          "msg": "",
+          "group": "storage-asset-cache.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "storage-asset-cache › page_version 初始为 0；invalidate_page 让目标页版本 +1",
+          "desc": "page-cache.js（keep-alive 页面缓存版本 / 滚动记忆） page_version 初始为 0；invalidate_page 让目标页版本 +1",
+          "ok": true,
+          "msg": "",
+          "group": "storage-asset-cache.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "storage-asset-cache › invalidate_page 不影响其他页面版本",
+          "desc": "page-cache.js（keep-alive 页面缓存版本 / 滚动记忆） invalidate_page 不影响其他页面版本",
+          "ok": true,
+          "msg": "",
+          "group": "storage-asset-cache.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "storage-asset-cache › save_scroll / get_scroll：按 fullPath 记忆，未记录返回 null，含 0",
+          "desc": "page-cache.js（keep-alive 页面缓存版本 / 滚动记忆） save_scroll / get_scroll：按 fullPath 记忆，未记录返回 null，含 0",
+          "ok": true,
+          "msg": "",
+          "group": "storage-asset-cache.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "storage-asset-cache › save_scroll 负数/小数归一为 0 与取整",
+          "desc": "page-cache.js（keep-alive 页面缓存版本 / 滚动记忆） save_scroll 负数/小数归一为 0 与取整",
+          "ok": true,
+          "msg": "",
+          "group": "storage-asset-cache.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "storage-asset-cache › 内部滚动容器：save_inner_scroll / get_inner_scroll 按路由+元素记录",
+          "desc": "page-cache.js（keep-alive 页面缓存版本 / 滚动记忆） 内部滚动容器：save_inner_scroll / get_inner_scroll 按路由+元素记录",
+          "ok": true,
+          "msg": "",
+          "group": "storage-asset-cache.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "storage-asset-cache › track_inner / snapshot_inner_scroll：不可见容器跳过、未连接元素被剔除",
+          "desc": "page-cache.js（keep-alive 页面缓存版本 / 滚动记忆） track_inner / snapshot_inner_scroll：不可见容器跳过、未连接元素被剔除",
+          "ok": true,
+          "msg": "",
+          "group": "storage-asset-cache.test.js",
+          "priority": "P1"
+        },
+        {
+          "id": "storage-asset-cache › snapshot_inner_scroll 会兜底扫描已滚动且可见的内部容器",
+          "desc": "page-cache.js（keep-alive 页面缓存版本 / 滚动记忆） snapshot_inner_scroll 会兜底扫描已滚动且可见的内部容器",
+          "ok": true,
+          "msg": "",
+          "group": "storage-asset-cache.test.js",
+          "priority": "P1"
+        }
+      ],
+      "raw_cmd": "vitest run"
+    },
+    {
+      "key": "api-negative",
+      "title": "接口异常路径与安全（负向集成）",
+      "layer": "API",
+      "pass": 46,
+      "fail": 0,
+      "skip": 0,
+      "duration_ms": 16880,
+      "cases": [
+        {
+          "id": "AUTH-NEG-001",
+          "desc": "未带 token 访问受保护接口统一 401/40101",
+          "group": "认证",
+          "priority": "P0",
+          "ok": true,
+          "ms": 17
+        },
+        {
+          "id": "AUTH-NEG-002",
+          "desc": "伪造/非法 JWT 视为未登录 → 401/40101",
+          "group": "认证",
+          "priority": "P0",
+          "ok": true,
+          "ms": 3
+        },
+        {
+          "id": "AUTH-NEG-003",
+          "desc": "登录缺验证码 / 验证码错误 / 验证码重放 均被拒",
+          "group": "认证",
+          "priority": "P0",
+          "ok": true,
+          "ms": 6
+        },
+        {
+          "id": "AUTH-NEG-004",
+          "desc": "密码错误登录 → 422/40001 且不返回 token",
+          "group": "认证",
+          "priority": "P0",
+          "ok": true,
+          "ms": 50
+        },
+        {
+          "id": "AUTH-NEG-005",
+          "desc": "注册参数校验：用户名过短/含非法字符、密码过短、重复用户名",
+          "group": "认证",
+          "priority": "P0",
+          "ok": true,
+          "ms": 376
+        },
+        {
+          "id": "AUTH-NEG-006",
+          "desc": "GET /auth/captcha 返回 SVG 验证码结构",
+          "group": "认证",
+          "priority": "P1",
+          "ok": true,
+          "ms": 2
+        },
+        {
+          "id": "AUTHZ-001",
+          "desc": "普通用户访问管理后台接口 → 403/40301",
+          "group": "权限",
+          "priority": "P0",
+          "ok": true,
+          "ms": 11
+        },
+        {
+          "id": "AUTHZ-002",
+          "desc": "越权删除/修改他人动态 → 403 或 404（不泄露也不生效）",
+          "group": "权限",
+          "priority": "P0",
+          "ok": true,
+          "ms": 25
+        },
+        {
+          "id": "AUTHZ-003",
+          "desc": "越权删除他人评价 → 404（归属过滤）；本人可删",
+          "group": "权限",
+          "priority": "P0",
+          "ok": true,
+          "ms": 41
+        },
+        {
+          "id": "AUTHZ-004",
+          "desc": "不能关注/取关自己 → 422/40001",
+          "group": "权限",
+          "priority": "P1",
+          "ok": true,
+          "ms": 4
+        },
+        {
+          "id": "AUTHZ-005",
+          "desc": "未登录访客访问可选登录接口正常，写操作被拒",
+          "group": "权限",
+          "priority": "P1",
+          "ok": true,
+          "ms": 6
+        },
+        {
+          "id": "CONTENT-NEG-001",
+          "desc": "不存在的资源统一 404/40401（点位/菜品/档口/评价/动态/用户/打卡）",
+          "group": "内容",
+          "priority": "P0",
+          "ok": true,
+          "ms": 16
+        },
+        {
+          "id": "CONTENT-NEG-002",
+          "desc": "非法 id 格式 → 422/40001",
+          "group": "内容",
+          "priority": "P1",
+          "ok": true,
+          "ms": 7
+        },
+        {
+          "id": "CONTENT-NEG-003",
+          "desc": "未知路由 / 方法不匹配统一 404/40401 JSON",
+          "group": "内容",
+          "priority": "P1",
+          "ok": true,
+          "ms": 2
+        },
+        {
+          "id": "CONTENT-NEG-004",
+          "desc": "分页参数极端/非法值被收敛，不 500",
+          "group": "内容",
+          "priority": "P1",
+          "ok": true,
+          "ms": 13
+        },
+        {
+          "id": "CONTENT-NEG-005",
+          "desc": "非法枚举参数 → 422/40001 或空列表（不 500）",
+          "group": "内容",
+          "priority": "P1",
+          "ok": true,
+          "ms": 9
+        },
+        {
+          "id": "CONTENT-NEG-006",
+          "desc": "筛选一致性：不存在的品类/关键词返回空集而非全量",
+          "group": "内容",
+          "priority": "P2",
+          "ok": true,
+          "ms": 8
+        },
+        {
+          "id": "REVIEW-NEG-001",
+          "desc": "发布点评参数校验：缺对象/对象不存在/维度缺失/维度越界/维度不适用",
+          "group": "点评",
+          "priority": "P0",
+          "ok": true,
+          "ms": 385
+        },
+        {
+          "id": "REVIEW-NEG-002",
+          "desc": "同一用户对同一对象重复点评 → 409/40402",
+          "group": "点评",
+          "priority": "P0",
+          "ok": true,
+          "ms": 407
+        },
+        {
+          "id": "REVIEW-NEG-003",
+          "desc": "敏感词机审分流：1 级打码直发 / 2 级转人工 / 3 级转人工",
+          "group": "点评",
+          "priority": "P0",
+          "ok": true,
+          "ms": 490
+        },
+        {
+          "id": "REVIEW-NEG-004",
+          "desc": "点赞 toggle 语义：首次赞 +1 / 再次取消 -1；不存在评价 404",
+          "group": "点评",
+          "priority": "P1",
+          "ok": true,
+          "ms": 443
+        },
+        {
+          "id": "REVIEW-NEG-005",
+          "desc": "投票值域校验 + 投票状态回显",
+          "group": "点评",
+          "priority": "P2",
+          "ok": true,
+          "ms": 35
+        },
+        {
+          "id": "SOCIAL-NEG-001",
+          "desc": "动态内容校验：空内容 / 超长 1000 字 → 422/40001",
+          "group": "社交",
+          "priority": "P1",
+          "ok": true,
+          "ms": 23
+        },
+        {
+          "id": "SOCIAL-NEG-002",
+          "desc": "评论校验：空评论 / 超 300 字 / 不存在的父对象",
+          "group": "社交",
+          "priority": "P1",
+          "ok": true,
+          "ms": 79
+        },
+        {
+          "id": "USER-NEG-001",
+          "desc": "收藏校验：subjectType 非法 / listType 非法 / 自定义分组缺 groupId",
+          "group": "用户",
+          "priority": "P1",
+          "ok": true,
+          "ms": 6
+        },
+        {
+          "id": "USER-NEG-002",
+          "desc": "收藏分组名称校验：空 / 超 32 字 → 422；正常创建删除",
+          "group": "用户",
+          "priority": "P2",
+          "ok": true,
+          "ms": 21
+        },
+        {
+          "id": "USER-NEG-003",
+          "desc": "打卡校验：缺对象 / 对象不存在 / visibility 非法",
+          "group": "用户",
+          "priority": "P1",
+          "ok": true,
+          "ms": 5
+        },
+        {
+          "id": "USER-NEG-004",
+          "desc": "草稿校验：缺 draftType → 422；不存在草稿 404",
+          "group": "用户",
+          "priority": "P2",
+          "ok": true,
+          "ms": 8
+        },
+        {
+          "id": "USER-NEG-005",
+          "desc": "手账归属校验：他人不可读/改/删我的手账 → 404",
+          "group": "用户",
+          "priority": "P1",
+          "ok": true,
+          "ms": 24
+        },
+        {
+          "id": "USER-NEG-006",
+          "desc": "任务/宠物/宠物名 校验：不存在任务 / 未完成领取 / 非法宠物名 / 不存在装扮",
+          "group": "用户",
+          "priority": "P1",
+          "ok": true,
+          "ms": 15
+        },
+        {
+          "id": "USER-NEG-007",
+          "desc": "AI 校验：空问题 → 422；自配模型缺密钥/缺地址 → 422；不存在模型 404",
+          "group": "用户",
+          "priority": "P1",
+          "ok": true,
+          "ms": 7
+        },
+        {
+          "id": "USER-NEG-008",
+          "desc": "AI 提问未配置密钥走降级规则推荐（degraded=true 且回答非空）",
+          "group": "用户",
+          "priority": "P1",
+          "ok": true,
+          "ms": 12
+        },
+        {
+          "id": "USER-NEG-009",
+          "desc": "举报 / 点位提交 参数校验",
+          "group": "用户",
+          "priority": "P2",
+          "ok": true,
+          "ms": 5
+        },
+        {
+          "id": "ADMIN-NEG-001",
+          "desc": "管理员接口参数校验：空敏感词 / 不存在提交 / 非法状态 / 处置缺理由",
+          "group": "管理端",
+          "priority": "P1",
+          "ok": true,
+          "ms": 5
+        },
+        {
+          "id": "ADMIN-NEG-002",
+          "desc": "敏感词新增 → 列表可见 → 删除（闭环清理）",
+          "group": "管理端",
+          "priority": "P1",
+          "ok": true,
+          "ms": 25
+        },
+        {
+          "id": "SEC-001",
+          "desc": "SQL 注入载荷无效：搜索 / 品类筛选 / 排序参数",
+          "group": "安全",
+          "priority": "P0",
+          "ok": true,
+          "ms": 10
+        },
+        {
+          "id": "SEC-002",
+          "desc": "XSS 载荷按纯文本存储（不转义成实体、原样回显由前端转义）",
+          "group": "安全",
+          "priority": "P1",
+          "ok": true,
+          "ms": 20
+        },
+        {
+          "id": "SEC-003",
+          "desc": "上传校验：非图片字节 422 / 超过 5MB 413 / 空请求 422",
+          "group": "安全",
+          "priority": "P1",
+          "ok": true,
+          "ms": 85
+        },
+        {
+          "id": "SEC-004",
+          "desc": "响应不泄露敏感信息：错误信息无堆栈/SQL、用户接口无密码字段、密钥掩码",
+          "group": "安全",
+          "priority": "P0",
+          "ok": true,
+          "ms": 26
+        },
+        {
+          "id": "FZU-NEG-001",
+          "desc": "福大 CAS 演示桩模式：cas/mode 回 demo；cas/login 未配置 real 时 422",
+          "group": "统一身份",
+          "priority": "P1",
+          "ok": true,
+          "ms": 2
+        },
+        {
+          "id": "FZU-NEG-002",
+          "desc": "福大 SSO 演示桩：ticket 模式拒绝 / 学号格式非法 / 口令错误 → 422",
+          "group": "统一身份",
+          "priority": "P1",
+          "ok": true,
+          "ms": 238
+        },
+        {
+          "id": "FZU-NEG-003",
+          "desc": "绑定统一身份：口令错误 422；未绑定账号改口令 422；解绑未绑定账号幂等 200",
+          "group": "统一身份",
+          "priority": "P1",
+          "ok": true,
+          "ms": 420
+        },
+        {
+          "id": "MGR-NEG-001",
+          "desc": "档口负责人接口：非负责人（含管理员）访问 → 403/40301",
+          "group": "档口负责人",
+          "priority": "P1",
+          "ok": true,
+          "ms": 5
+        },
+        {
+          "id": "ADMIN-NEG-003",
+          "desc": "管理端写操作参数校验：状态非法 / 用户不存在 / 举报不存在 / 平台模型不存在",
+          "group": "管理端",
+          "priority": "P1",
+          "ok": true,
+          "ms": 12
+        },
+        {
+          "id": "ADMIN-NEG-004",
+          "desc": "管理端闭环（自建数据）：禁言用户 → 写操作 40302 → 恢复；举报处置；用户内容；推送；贴纸同步",
+          "group": "管理端",
+          "priority": "P1",
+          "ok": true,
+          "ms": 1087
+        },
+        {
+          "id": "CLEAN-001",
+          "desc": "收尾：清理测试账号及其派生数据",
+          "group": "清理",
+          "priority": "P1",
+          "ok": true,
+          "ms": 9333
+        }
+      ],
+      "started_at": "2026-12-18T06:57:37.589Z",
+      "base": "http://localhost:8095"
+    },
+    {
+      "key": "concurrency",
+      "title": "并发 / 幂等 / 余额一致性",
+      "layer": "API",
+      "pass": 12,
+      "fail": 0,
+      "skip": 0,
+      "duration_ms": 18482,
+      "cases": [
+        {
+          "id": "CONC-001",
+          "desc": "并发签到 12 次：恰好 1 次成功，其余 409，0 个 5xx；金币只加一次",
+          "group": "唯一约束",
+          "priority": "P0",
+          "ok": true,
+          "ms": 1034
+        },
+        {
+          "id": "CONC-002",
+          "desc": "并发领取同一每日任务 12 次：恰好 1 次成功，金币不超发",
+          "group": "唯一约束",
+          "priority": "P0",
+          "ok": true,
+          "ms": 709
+        },
+        {
+          "id": "CONC-003",
+          "desc": "并发同一地点打卡 12 次：恰好 1 次成功，其余 409",
+          "group": "唯一约束",
+          "priority": "P0",
+          "ok": true,
+          "ms": 239
+        },
+        {
+          "id": "CONC-004",
+          "desc": "并发对同一菜品发点评 12 次：恰好 1 条落库，其余 409",
+          "group": "唯一约束",
+          "priority": "P0",
+          "ok": true,
+          "ms": 446
+        },
+        {
+          "id": "CONC-005",
+          "desc": "并发喂食 12 次（仅 1 个道具、0 金币）：不 5xx、不超扣，成功数 = 可用资源数",
+          "group": "计数一致",
+          "priority": "P0",
+          "ok": true,
+          "ms": 242
+        },
+        {
+          "id": "CONC-006",
+          "desc": "并发点赞同一条评价 12 次：不 5xx，like_count 与 review_like 真实行数一致",
+          "group": "计数一致",
+          "priority": "P0",
+          "ok": true,
+          "ms": 1113
+        },
+        {
+          "id": "CONC-007",
+          "desc": "并发点赞同一条动态 12 次：不 409/5xx，like_count 与 post_like 真实行数一致",
+          "group": "计数一致",
+          "priority": "P0",
+          "ok": true,
+          "ms": 519
+        },
+        {
+          "id": "CONC-008",
+          "desc": "并发收藏同一对象 12 次：不 5xx，favorite 表唯一一行（一人一对象一条）",
+          "group": "计数一致",
+          "priority": "P1",
+          "ok": true,
+          "ms": 234
+        },
+        {
+          "id": "CONC-009",
+          "desc": "并发关注同一用户 12 次：不 5xx，follow_relation 唯一一行",
+          "group": "计数一致",
+          "priority": "P1",
+          "ok": true,
+          "ms": 446
+        },
+        {
+          "id": "CONC-010",
+          "desc": "并发评论同一条动态 12 次：全部落库，comment_count = 评论真实行数",
+          "group": "计数一致",
+          "priority": "P1",
+          "ok": true,
+          "ms": 640
+        },
+        {
+          "id": "CONC-011",
+          "desc": "并发创建收藏分组 12 次：全部成功且分组独立（无主键冲突）",
+          "group": "计数一致",
+          "priority": "P2",
+          "ok": true,
+          "ms": 339
+        },
+        {
+          "id": "CLEAN-001",
+          "desc": "收尾：清理并发测试账号及其派生数据",
+          "group": "清理",
+          "priority": "P1",
+          "ok": true,
+          "ms": 9711
+        }
+      ],
+      "started_at": "2026-12-18T06:28:11.855Z",
+      "base": "http://localhost:8095"
+    },
+    {
+      "key": "ui-smoke",
+      "title": "Playwright UI 冒烟（桌面 + 移动 + 平板）",
+      "layer": "UI",
+      "pass": 10,
+      "fail": 0,
+      "skip": 0,
+      "duration_ms": 28591,
+      "cases": [
+        {
+          "id": "UI-001",
+          "desc": "首页：品牌顶栏 + 就餐场景四格 + 推荐菜品卡渲染，无 JS 异常",
+          "group": "首页",
+          "priority": "P0",
+          "ok": true,
+          "ms": 1224
+        },
+        {
+          "id": "UI-002",
+          "desc": "登录流程：/login 填演示账号 + 验证码（拦截 captcha 响应取 debugCode）→ 跳转首页并写入 token",
+          "group": "登录",
+          "priority": "P0",
+          "ok": true,
+          "ms": 1021
+        },
+        {
+          "id": "UI-003",
+          "desc": "搜索：顶栏搜索框 → 统一搜索弹窗输入「闽菜」回车 → /search 结果网格出现菜品卡",
+          "group": "搜索",
+          "priority": "P0",
+          "ok": true,
+          "ms": 1277
+        },
+        {
+          "id": "UI-004",
+          "desc": "地图：/map 重定向 /search 地图态，气泡标记 ≥10；点「食堂」筛选后标记收敛",
+          "group": "地图",
+          "priority": "P0",
+          "ok": true,
+          "ms": 2131
+        },
+        {
+          "id": "UI-005",
+          "desc": "点位详情：/canteen/:id 标题与写评价入口存在，地图回链跳 /search?focus=",
+          "group": "详情",
+          "priority": "P0",
+          "ok": true,
+          "ms": 1268
+        },
+        {
+          "id": "UI-006",
+          "desc": "社区 /circle：热门/最新/关注 三个排序 tab，动态卡片 ≥1 且可点进详情",
+          "group": "社区",
+          "priority": "P1",
+          "ok": true,
+          "ms": 1733
+        },
+        {
+          "id": "UI-007",
+          "desc": "登录态主流程：我的页两行工具 + 四 Tab；宠物页舞台与投喂入口；AI 页提问得到降级回答",
+          "group": "登录态页面",
+          "priority": "P0",
+          "ok": true,
+          "ms": 2482
+        },
+        {
+          "id": "UI-008",
+          "desc": "管理后台：管理员进入 /admin/dashboard 渲染 6 个 KPI 卡；普通用户访问 /admin 被守卫重定向",
+          "group": "管理后台",
+          "priority": "P0",
+          "ok": true,
+          "ms": 3202
+        },
+        {
+          "id": "UI-009",
+          "desc": "移动端 390×844：首页/地图/社区/宠物/我的 无横向溢出、无 JS 异常；搜索页顶栏隐藏",
+          "group": "响应式",
+          "priority": "P0",
+          "ok": true,
+          "ms": 7881
+        },
+        {
+          "id": "UI-010",
+          "desc": "平板 768×1024：首页/地图/搜索 无横向溢出、无 JS 异常",
+          "group": "响应式",
+          "priority": "P1",
+          "ok": true,
+          "ms": 4009
+        }
+      ],
+      "started_at": "2026-12-18T06:30:32.402Z",
+      "base": "http://localhost:8095"
+    },
+    {
+      "key": "full-smoke",
+      "title": "全量接口冒烟（full-smoke，125 项）",
+      "layer": "API",
+      "pass": 125,
+      "fail": 0,
+      "skip": 0,
+      "duration_ms": 0,
+      "cases": [
+        {
+          "id": "smoke-1",
+          "desc": "注册临时测试账号",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-2",
+          "desc": "管理员登录",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-3",
+          "desc": "GET /api/health",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-4",
+          "desc": "GET /api/canteens",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-5",
+          "desc": "GET /api/points",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-6",
+          "desc": "GET /api/points/map",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-7",
+          "desc": "GET /api/stations",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-8",
+          "desc": "GET /api/dishes",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-9",
+          "desc": "GET /api/categories",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-10",
+          "desc": "GET /api/search?q=%E7%AE%A1%E7%90%86%E5%91%98",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-11",
+          "desc": "GET /api/search 含 users 分组",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-12",
+          "desc": "GET /api/users/1/follows",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-13",
+          "desc": "GET /api/search?q=饭",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-14",
+          "desc": "GET /api/search/hot",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-15",
+          "desc": "GET /api/recommendations",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-16",
+          "desc": "GET /api/rankings",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-17",
+          "desc": "GET /api/dimensions?type=0",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-18",
+          "desc": "GET /api/filters/options",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-19",
+          "desc": "GET /api/filters/keywords",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-20",
+          "desc": "GET /api/reviews?page=1&size=5",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-21",
+          "desc": "GET /api/community/feed",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-22",
+          "desc": "GET /api/posts",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-23",
+          "desc": "GET /api/pet/community",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-24",
+          "desc": "GET /api/canteens/23",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-25",
+          "desc": "GET /api/points/23",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-26",
+          "desc": "GET /api/points/23/reviews",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-27",
+          "desc": "GET /api/dishes?page=1&size=5",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-28",
+          "desc": "GET /api/dishes/23",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-29",
+          "desc": "GET /api/stations",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-30",
+          "desc": "GET /api/stations/1",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-31",
+          "desc": "GET /api/stations/compare?ids=1,2",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-32",
+          "desc": "GET /api/reviews?page=1&size=5",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-33",
+          "desc": "GET /api/reviews/426",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-34",
+          "desc": "GET /api/reviews/426/comments",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-35",
+          "desc": "GET /api/auth/me (期望 401)",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-36",
+          "desc": "GET /api/me/reviews (期望 401)",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-37",
+          "desc": "GET /api/me/favorites (期望 401)",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-38",
+          "desc": "GET /api/me/pet (期望 401)",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-39",
+          "desc": "GET /api/notifications (期望 401)",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-40",
+          "desc": "POST /api/reviews (期望 401)",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-41",
+          "desc": "GET /api/admin/dashboard (期望 401)",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-42",
+          "desc": "GET /api/auth/me",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-43",
+          "desc": "GET /api/me/reviews",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-44",
+          "desc": "GET /api/me/favorites",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-45",
+          "desc": "GET /api/me/favorite-groups",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-46",
+          "desc": "GET /api/me/point-submits",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-47",
+          "desc": "GET /api/me/reports",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-48",
+          "desc": "GET /api/me/stats",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-49",
+          "desc": "GET /api/me/privacy",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-50",
+          "desc": "GET /api/me/follows",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-51",
+          "desc": "GET /api/me/drafts",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-52",
+          "desc": "GET /api/me/tasks",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-53",
+          "desc": "GET /api/me/pet",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-54",
+          "desc": "GET /api/me/taste-profile",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-55",
+          "desc": "GET /api/notifications",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-56",
+          "desc": "GET /api/ai/models",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-57",
+          "desc": "GET /api/ai/providers",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-58",
+          "desc": "GET /api/ai/history",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-59",
+          "desc": "GET /api/signin/status",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-60",
+          "desc": "GET /api/checkin",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-61",
+          "desc": "GET /api/checkin/calendar?month=2026-12",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-62",
+          "desc": "GET /api/checkin/stats",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-63",
+          "desc": "GET /api/journal",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-64",
+          "desc": "GET /api/stickers",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-65",
+          "desc": "GET /api/me/export",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-66",
+          "desc": "POST /api/favorites",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-67",
+          "desc": "GET /api/favorites/status?targetType=0&targetId=23",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-68",
+          "desc": "DELETE /api/favorites/0/23",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-69",
+          "desc": "POST /api/signin",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-70",
+          "desc": "POST /api/me/drafts",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-71",
+          "desc": "GET /api/me/drafts/525",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-72",
+          "desc": "PUT /api/me/drafts/525",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-73",
+          "desc": "DELETE /api/me/drafts/525",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-74",
+          "desc": "POST /api/me/favorite-groups",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-75",
+          "desc": "PUT /api/me/favorite-groups/85",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-76",
+          "desc": "DELETE /api/me/favorite-groups/85",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-77",
+          "desc": "GET /api/dimensions?type=2",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-78",
+          "desc": "POST /api/reviews",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-79",
+          "desc": "POST /api/posts",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-80",
+          "desc": "GET /api/posts/88",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-81",
+          "desc": "POST /api/posts/88/like",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-82",
+          "desc": "POST /api/posts/88/comments",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-83",
+          "desc": "PUT /api/posts/88",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-84",
+          "desc": "DELETE /api/posts/88",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-85",
+          "desc": "POST /api/checkin",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-86",
+          "desc": "GET /api/checkin/76",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-87",
+          "desc": "DELETE /api/checkin/76",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-88",
+          "desc": "POST /api/journal",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-89",
+          "desc": "GET /api/journal/31",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-90",
+          "desc": "PUT /api/journal/31",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-91",
+          "desc": "DELETE /api/journal/31",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-92",
+          "desc": "POST /api/ai/ask",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-93",
+          "desc": "PUT /api/me/pet/name",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-94",
+          "desc": "POST /api/me/pet/feed",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-95",
+          "desc": "GET /api/me/pet",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-96",
+          "desc": "POST /api/me/pet/dress（金币约束生效）",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-97",
+          "desc": "POST /api/notifications/read",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-98",
+          "desc": "PUT /api/me/privacy",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-99",
+          "desc": "POST /api/stickers/extract（源图 020ba0952512f2b2.png）",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-100",
+          "desc": "返回贴纸 URL: /img/sticker/202612/cb3bcf08-cc37-447f-88af-1ffdc7b56ff5.png",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-101",
+          "desc": "DELETE /api/stickers/180",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-102",
+          "desc": "GET /api/admin/dashboard",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-103",
+          "desc": "GET /api/admin/audit/pending",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-104",
+          "desc": "GET /api/admin/point-submits",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-105",
+          "desc": "GET /api/admin/canteens",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-106",
+          "desc": "GET /api/admin/stations",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-107",
+          "desc": "GET /api/admin/dishes",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-108",
+          "desc": "GET /api/admin/users",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-109",
+          "desc": "GET /api/admin/reports",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-110",
+          "desc": "GET /api/admin/reviews",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-111",
+          "desc": "GET /api/admin/checkins",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-112",
+          "desc": "GET /api/admin/words",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-113",
+          "desc": "GET /api/admin/dimensions",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-114",
+          "desc": "GET /api/admin/filter-groups",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-115",
+          "desc": "GET /api/admin/filter-options",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-116",
+          "desc": "GET /api/admin/filter-presets",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-117",
+          "desc": "GET /api/admin/ai-providers",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-118",
+          "desc": "GET /api/admin/platform-models",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-119",
+          "desc": "GET /api/admin/community/posts",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-120",
+          "desc": "GET /api/admin/posts",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-121",
+          "desc": "GET /api/admin/fzu-accounts",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-122",
+          "desc": "POST /api/admin/maintenance/recalc",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-123",
+          "desc": "GET /api/admin/dashboard (期望 403)",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-124",
+          "desc": "DELETE /api/me/data",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        },
+        {
+          "id": "smoke-125",
+          "desc": "删除临时账号 it_smoke_mxsm59or",
+          "ok": true,
+          "msg": "",
+          "group": "full-smoke",
+          "priority": "P1"
+        }
+      ]
+    },
+    {
+      "key": "api-integration",
+      "title": "业务闭环集成（api-integration）",
+      "layer": "API",
+      "pass": 37,
+      "fail": 0,
+      "skip": 0,
+      "duration_ms": 0,
+      "cases": [
+        {
+          "id": "IT-B1",
+          "desc": "GET /health 健康检查 status=up",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-B2",
+          "desc": "POST /auth/register 随机测试用户注册成功并返回 token",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-B3",
+          "desc": "POST /auth/login 学生账号（本次注册）可登录",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-B4",
+          "desc": "POST /auth/login 种子管理员登录 role=1",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-R1",
+          "desc": "GET /canteens 点位列表含五类型 type 字段（0-4，含外卖 AC01）",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-R2",
+          "desc": "GET /dishes 列表带 rating_avg 数字字段（普通平均聚合口径）",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-R3",
+          "desc": "GET /canteens/:id 详情含 type 与 avg_price 契约字段",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-R4",
+          "desc": "GET /stations/:id 窗口详情聚合完整",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-C1",
+          "desc": "GET /categories 返回品类聚合且含已知品类",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-C2",
+          "desc": "GET /dishes?category=热门品类 全部命中该品类",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-C3",
+          "desc": "GET /dishes?category=不存在品类 返回空列表",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-C4",
+          "desc": "GET /dishes?canteenId 组合筛选全部命中该点位",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-C5",
+          "desc": "不带筛选时默认分页正常（回归）",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-S1",
+          "desc": "GET /search 返回点位/档口/菜品/用户四分组结构",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-S1b",
+          "desc": "GET /search 可按昵称搜到测试账号（用户可搜索）",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-S2",
+          "desc": "GET /recommendations 返回 top 与 forYou 两块",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-D1",
+          "desc": "GET /dimensions?type=0 校内食堂适用维度含口味",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-D2",
+          "desc": "维度适用性校验：校内食堂对象提交 delivery 维度应 4xx 失败",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-D3",
+          "desc": "POST /reviews 新契约发布（dimensions 全 5 → reviewId/status），响应后自删清理",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-U1",
+          "desc": "POST /favorites 想吃收藏 + GET /me/favorites 回显",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-U2",
+          "desc": "POST /reviews/:id/vote 有用投票",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-U3",
+          "desc": "GET /notifications 通知列表",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-U4",
+          "desc": "POST /reports 提交举报",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-U5",
+          "desc": "GET /users/:id/follows 任意用户列表 + viewer_followed",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-A1",
+          "desc": "POST /ai/models 新增 + GET 回显（掩码/选中）+ DELETE 清理（r46 模型列表口径）",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-A2",
+          "desc": "POST /ai/ask 未配置密钥走降级规则推荐（degraded=true 且有推荐/回答）",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-P1",
+          "desc": "POST /points-submit 提交 → admin 列表可见 → 驳回闭环",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-M1",
+          "desc": "GET /admin/audit/pending 待人工队列结构（list/total）",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-M2",
+          "desc": "机审 2 级敏感词转人工 → admin 处置驳回闭环（pass/fold/ban）",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-M3",
+          "desc": "GET /admin/dashboard 看板 v2.0 契约（totals 六指标 + 三图表数据）",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-X1",
+          "desc": "GET /auth/captcha 验证码结构 + 一次性校验",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-X2",
+          "desc": "POST /auth/login 缺验证码被拒",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-X3",
+          "desc": "GET /users/:id/profile 他人个人主页（公开）",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-X4",
+          "desc": "POST /reviews/:id/like 点赞 toggle（likeCount 1↔0）",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-X5",
+          "desc": "收藏 status 查询 + 显式 DELETE 取消",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-X6",
+          "desc": "GET /points 文档口径分页 + sort 校验 + /points/map 分组",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        },
+        {
+          "id": "IT-CLEAN",
+          "desc": "收尾：删除本次注册的临时账号及其派生数据",
+          "ok": true,
+          "msg": "",
+          "group": "api-integration",
+          "priority": "P1"
+        }
+      ]
+    },
+    {
+      "key": "e2e-verify",
+      "title": "端到端验收（e2e-verify，三视口）",
+      "layer": "UI",
+      "pass": 11,
+      "fail": 0,
+      "skip": 0,
+      "duration_ms": 0,
+      "cases": [
+        {
+          "id": "E2E-M1",
+          "desc": "/map（→/search 地图态）渲染全部点位气泡标记",
+          "ok": true,
+          "msg": "",
+          "group": "e2e-verify",
+          "priority": "P1"
+        },
+        {
+          "id": "E2E-M2",
+          "desc": "点击标记气泡直接跳转 /canteen/:id",
+          "ok": true,
+          "msg": "",
+          "group": "e2e-verify",
+          "priority": "P1"
+        },
+        {
+          "id": "E2E-M3",
+          "desc": "/search?focus=1 直达聚焦该点位",
+          "ok": true,
+          "msg": "",
+          "group": "e2e-verify",
+          "priority": "P1"
+        },
+        {
+          "id": "E2E-M4",
+          "desc": "食区详情页「在地图上查看」回链 → /search?focus=",
+          "ok": true,
+          "msg": "",
+          "group": "e2e-verify",
+          "priority": "P1"
+        },
+        {
+          "id": "E2E-C1",
+          "desc": "首页就餐场景四格渲染（校内食堂/学生街/周边/外卖）",
+          "ok": true,
+          "msg": "",
+          "group": "e2e-verify",
+          "priority": "P1"
+        },
+        {
+          "id": "E2E-C2",
+          "desc": "点击「学生街」场景 → /list?type=2 列表有卡片",
+          "ok": true,
+          "msg": "",
+          "group": "e2e-verify",
+          "priority": "P1"
+        },
+        {
+          "id": "E2E-C3",
+          "desc": "顶部搜索框 → /search 且初始无品类筛选",
+          "ok": true,
+          "msg": "",
+          "group": "e2e-verify",
+          "priority": "P1"
+        },
+        {
+          "id": "E2E-C4",
+          "desc": "顶栏「地图」入口跳转统一搜索页地图态",
+          "ok": true,
+          "msg": "",
+          "group": "e2e-verify",
+          "priority": "P1"
+        },
+        {
+          "id": "E2E-V-m375",
+          "desc": "375x812 首页/地图/搜索无横向溢出且无 JS 报错",
+          "ok": true,
+          "msg": "",
+          "group": "e2e-verify",
+          "priority": "P1"
+        },
+        {
+          "id": "E2E-V-t768",
+          "desc": "768x1024 首页/地图/搜索无横向溢出且无 JS 报错",
+          "ok": true,
+          "msg": "",
+          "group": "e2e-verify",
+          "priority": "P1"
+        },
+        {
+          "id": "E2E-V-d1280",
+          "desc": "1280x800 首页/地图/搜索无横向溢出且无 JS 报错",
+          "ok": true,
+          "msg": "",
+          "group": "e2e-verify",
+          "priority": "P1"
+        }
+      ]
+    },
+    {
+      "key": "rounds-10",
+      "title": "十轮全量验收（rounds-10）",
+      "layer": "验收",
+      "pass": 107,
+      "fail": 0,
+      "skip": 0,
+      "duration_ms": 0,
+      "cases": [
+        {
+          "id": "R1-01",
+          "desc": "评分默认 0 星全灰（测试记录第 1 条）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R1-02",
+          "desc": "搜索页只有一个搜索入口（第 9 条）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R1-03",
+          "desc": "地图页有搜索入口 + 四类筛选可点（第 10 条）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R1-04",
+          "desc": "点评圈热门与最新双口径排序（第 11 条）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R1-05",
+          "desc": "饮食目标多选 + 自定义忌口（第 12/15 条）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R1-06",
+          "desc": "MBTI 12 题 / 16 型 / 分享网址（第 12/13/14 条）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R1-07",
+          "desc": "转盘按当前角算目标、结果与指针一致（第 14 条）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R1-08",
+          "desc": "成就页使用真实统计（第 16 条）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R1-09",
+          "desc": "设置页账号安全走弹层、档口走独立页（第 17/18/19/20 条）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R1-10",
+          "desc": "档口入驻提交 submitType=3（第 18 条）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R1-11",
+          "desc": "宠物广场取真实总数，无 1207 假数据（第 4 条）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R1-12",
+          "desc": "20 张宠物表情均为透明 PNG（第 8 条）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R1-13",
+          "desc": "前端源码无 1207/1208/127 天等假数据常量",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R1-14",
+          "desc": "History 路由 + 档口入驻路由已注册",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R1-15",
+          "desc": "菜品卡展示价格单位与估算角标",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R1-16",
+          "desc": "任务中心领取后按 coin_balance 刷新",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R1-17",
+          "desc": "宠物页点亮天数取接口字段、无包子底部装饰（第 6/7 条）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R1-18",
+          "desc": "动态详情支持 p- 前缀并分流评论/点赞",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R1-19",
+          "desc": "我的页响应 ?dialog= 打开对应弹层（第 17 条）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R1-20",
+          "desc": "首页/点评/地图无页内假数据数组",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R2-00",
+          "desc": "重建验证库：init.sql 建表 + seed + beta-gaps",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R2-01",
+          "desc": "线上库 88 张表（含 r80 fzu_account 与 migration 001~010）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R2-02",
+          "desc": "全新库 init.sql 建表 88 张且空库",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R2-03",
+          "desc": "全新库 seed 结果与线上一致（68/78/184）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R2-04",
+          "desc": "迁移 007 幂等（重复执行不报错）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R2-05",
+          "desc": "回滚 007 幂等并可重新升级",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R2-06",
+          "desc": "线上库营业时间列与 60 条真实值",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R2-07",
+          "desc": "核心引用完整性（孤儿行 = 0）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R2-08",
+          "desc": "索引与唯一键规模（>= 60 个索引）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R3-01",
+          "desc": "点位 68 / 档口 78 / 菜品 184（含外卖补充）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R3-02",
+          "desc": "全部 184 道为估算价，45 道带源码“估算演示价”标识",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R3-03",
+          "desc": "68 个点位坐标与新 PR 05_collected_map_locations.sql 一致（容差 1e-6）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R3-04",
+          "desc": "全部坐标落在旗山校区范围（26.0~26.1 / 119.1~119.25）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R3-05",
+          "desc": "真实营业时间 60 条 / 人均价 53 条",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R3-06",
+          "desc": "无伪造「默认档口」，档口名均为真实店名",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R3-07",
+          "desc": "real-data.json 自身口径正确，且库内 = JSON + beta-gaps 补充",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R3-08",
+          "desc": "API 菜品带 price_unit 与 is_estimated",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R3-09",
+          "desc": "无档口点位结构合理（4 食堂 + 6 门店）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R4-01",
+          "desc": "验证码接口返回 captchaId（DEBUG 回显 debugCode）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R4-02",
+          "desc": "注册参数校验（用户名/密码）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R4-03",
+          "desc": "注册成功并签发 JWT",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R4-04",
+          "desc": "重复用户名注册 → 409",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R4-05",
+          "desc": "错误密码登录 → 422",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R4-06",
+          "desc": "正确登录成功且可读取 /auth/me",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R4-07",
+          "desc": "未带 token 访问 /auth/me → 401",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R4-08",
+          "desc": "普通用户访问后台审核队列 → 403",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R4-09",
+          "desc": "管理员登录（admin）角色为 1",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R4-10",
+          "desc": "资料修改非法昵称 → 422",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R4-11",
+          "desc": "删除他人动态 → 403（越权防护）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R5-01",
+          "desc": "新账号点亮 1 天、金币 0、无道具",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R5-02",
+          "desc": "任务中心 12 条（6 每日 + 6 成长）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R5-03",
+          "desc": "无道具无金币时喂食被拒（不再死循环）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R5-04",
+          "desc": "首次签到成功并发放 1 个道具",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R5-05",
+          "desc": "喂食消耗道具并累计喂养次数",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R5-06",
+          "desc": "打卡/喂食任务可领取并加金币",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R5-07",
+          "desc": "重复领取同一任务 → 409",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R5-08",
+          "desc": "金币不足购买装扮 → 422",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R5-09",
+          "desc": "注入足额金币后购买装扮成功并扣费",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R5-10",
+          "desc": "已拥有装扮再次切换不再扣费",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R5-11",
+          "desc": "未拥有且金币不足装扮 → 422",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R5-12",
+          "desc": "全服福宝数 = 数据库真实计数",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R6-01",
+          "desc": "发布动态成功",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R6-02",
+          "desc": "推荐/最新列表均包含新动态",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R6-03",
+          "desc": "推荐与最新排序口径不同（人气优先 vs 时间优先）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R6-04",
+          "desc": "点赞为幂等切换，计数同步",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R6-05",
+          "desc": "评论写入并同步 comment_count",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R6-06",
+          "desc": "动态详情可读取作者与内容",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R6-07",
+          "desc": "删除本人动态成功且详情 404",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R7-01",
+          "desc": "全站点评流可读（hot/new）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R7-02",
+          "desc": "按维度分项打分发布点评成功",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R7-03",
+          "desc": "同一对象重复点评被拒（4xx）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R7-04",
+          "desc": "点评进入对象列表并刷新聚合摘要",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R7-05",
+          "desc": "点评点赞幂等切换",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R7-06",
+          "desc": "点评评论可写入并读取",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R7-07",
+          "desc": "缺对象的分项排序 → 422",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R7-08",
+          "desc": "删除本人点评后聚合回落",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R8-01",
+          "desc": "不存在资源统一 404",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R8-02",
+          "desc": "非法 id 格式 → 422",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R8-03",
+          "desc": "分页参数极端值被收敛（不 500）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R8-04",
+          "desc": "非法枚举参数 → 422",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R8-05",
+          "desc": "未登录写接口 → 401",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R8-06",
+          "desc": "档口入驻申请字段校验（手机号/店名）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R8-07",
+          "desc": "搜索关键词 SQL 注入无效",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R8-08",
+          "desc": "超长内容被截断/拒绝且不 500",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R8-09",
+          "desc": "XSS 载荷按纯文本存储",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R8-10",
+          "desc": "健康检查与未知路由",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R9-01",
+          "desc": "①评分默认灰色（0 星 + 未评分文案 + 灰度样式）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R9-02",
+          "desc": "②任务中心喂养闭环（打卡得道具 → 喂食成功）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R9-03",
+          "desc": "③收藏/分享任务进度随行为更新",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R9-04",
+          "desc": "④⑤⑥全服福宝数与点亮天数均为真实值（非 1207 / 127 天）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R9-05",
+          "desc": "⑦宠物页无「包子底托」装饰层",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R9-06",
+          "desc": "⑧表情透明抠图 + 装扮购买扣币（R5-09 实测）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R9-07",
+          "desc": "⑨搜索页仅一个搜索框（顶栏隐藏）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R9-08",
+          "desc": "⑩地图四类筛选与搜索框可用",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R9-09",
+          "desc": "⑪推荐流与最新流排序不同（R6-03 实测）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R9-10",
+          "desc": "⑫饮食目标多选 + MBTI 12 题",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R9-11",
+          "desc": "⑬MBTI 结果命名与 4 字母代码（16 型）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R9-12",
+          "desc": "⑭分享文案带测试网址（MBTI / 动态）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R9-13",
+          "desc": "⑮忌口支持自定义新增",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R9-14",
+          "desc": "⑯成就进度取真实统计",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R9-15",
+          "desc": "⑰设置-账号与安全跳转到我的页弹层",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R9-16",
+          "desc": "⑱档口入驻申请真实落库（待审核）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R9-17",
+          "desc": "⑲⑳设置分组不重复、举报记录单一入口",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R10-01",
+          "desc": "关键页面无未捕获 JS 异常",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R10-02",
+          "desc": "首页渲染真实口碑榜而非空壳",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "R10-03",
+          "desc": "移动端关键页横向不溢出（列表/点评圈/宠物）",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        },
+        {
+          "id": "C-01",
+          "desc": "删除测试账号及其全部关联数据",
+          "ok": true,
+          "msg": "",
+          "group": "rounds-10",
+          "priority": "P1"
+        }
+      ]
+    },
+    {
+      "key": "verify-consolidation",
+      "title": "合并页/我的页定点回归（verify-consolidation）",
+      "layer": "UI",
+      "pass": 27,
+      "fail": 0,
+      "skip": 0,
+      "duration_ms": 0,
+      "cases": [
+        {
+          "id": "普通账号已登录",
+          "desc": "",
+          "ok": true,
+          "msg": "",
+          "group": "verify-consolidation",
+          "priority": "P1"
+        },
+        {
+          "id": "管理员登录",
+          "desc": "",
+          "ok": true,
+          "msg": "",
+          "group": "verify-consolidation",
+          "priority": "P1"
+        },
+        {
+          "id": "/cobuild",
+          "desc": "→ /contribute?type=point",
+          "ok": true,
+          "msg": "",
+          "group": "verify-consolidation",
+          "priority": "P1"
+        },
+        {
+          "id": "/menu-collect",
+          "desc": "→ /contribute?type=dish",
+          "ok": true,
+          "msg": "",
+          "group": "verify-consolidation",
+          "priority": "P1"
+        },
+        {
+          "id": "/vendor/apply",
+          "desc": "→ /contribute?type=vendor",
+          "ok": true,
+          "msg": "",
+          "group": "verify-consolidation",
+          "priority": "P1"
+        },
+        {
+          "id": "切换「新点位」",
+          "desc": "",
+          "ok": true,
+          "msg": "",
+          "group": "verify-consolidation",
+          "priority": "P1"
+        },
+        {
+          "id": "切换「新档口」",
+          "desc": "",
+          "ok": true,
+          "msg": "",
+          "group": "verify-consolidation",
+          "priority": "P1"
+        },
+        {
+          "id": "切换「补菜品」",
+          "desc": "",
+          "ok": true,
+          "msg": "",
+          "group": "verify-consolidation",
+          "priority": "P1"
+        },
+        {
+          "id": "切换「档口入驻」",
+          "desc": "",
+          "ok": true,
+          "msg": "",
+          "group": "verify-consolidation",
+          "priority": "P1"
+        },
+        {
+          "id": "切换「信息纠错」",
+          "desc": "",
+          "ok": true,
+          "msg": "",
+          "group": "verify-consolidation",
+          "priority": "P1"
+        },
+        {
+          "id": "只有一块「我的提交记录」",
+          "desc": "",
+          "ok": true,
+          "msg": "",
+          "group": "verify-consolidation",
+          "priority": "P1"
+        },
+        {
+          "id": "工具区为两行",
+          "desc": "",
+          "ok": true,
+          "msg": "",
+          "group": "verify-consolidation",
+          "priority": "P1"
+        },
+        {
+          "id": "行名正确",
+          "desc": "",
+          "ok": true,
+          "msg": "",
+          "group": "verify-consolidation",
+          "priority": "P1"
+        },
+        {
+          "id": "第一行固定",
+          "desc": "4 个高频入口",
+          "ok": true,
+          "msg": "",
+          "group": "verify-consolidation",
+          "priority": "P1"
+        },
+        {
+          "id": "第二行为分页结构",
+          "desc": "",
+          "ok": true,
+          "msg": "",
+          "group": "verify-consolidation",
+          "priority": "P1"
+        },
+        {
+          "id": "分页圆点与页数一致",
+          "desc": "",
+          "ok": true,
+          "msg": "",
+          "group": "verify-consolidation",
+          "priority": "P1"
+        },
+        {
+          "id": "点圆点可翻到第",
+          "desc": "2 页",
+          "ok": true,
+          "msg": "",
+          "group": "verify-consolidation",
+          "priority": "P1"
+        },
+        {
+          "id": "/collection",
+          "desc": "使用 PageHeader",
+          "ok": true,
+          "msg": "",
+          "group": "verify-consolidation",
+          "priority": "P1"
+        },
+        {
+          "id": "/drafts",
+          "desc": "使用 PageHeader",
+          "ok": true,
+          "msg": "",
+          "group": "verify-consolidation",
+          "priority": "P1"
+        },
+        {
+          "id": "/follows",
+          "desc": "使用 PageHeader",
+          "ok": true,
+          "msg": "",
+          "group": "verify-consolidation",
+          "priority": "P1"
+        },
+        {
+          "id": "--dur-fast",
+          "desc": "已定义",
+          "ok": true,
+          "msg": "",
+          "group": "verify-consolidation",
+          "priority": "P1"
+        },
+        {
+          "id": "后台无「组件未注册」报错",
+          "desc": "",
+          "ok": true,
+          "msg": "",
+          "group": "verify-consolidation",
+          "priority": "P1"
+        },
+        {
+          "id": "五个标签齐全",
+          "desc": "",
+          "ok": true,
+          "msg": "",
+          "group": "verify-consolidation",
+          "priority": "P1"
+        },
+        {
+          "id": "/admin/audit",
+          "desc": "→ ?tab=audit",
+          "ok": true,
+          "msg": "",
+          "group": "verify-consolidation",
+          "priority": "P1"
+        },
+        {
+          "id": "/admin/community",
+          "desc": "→ ?tab=content",
+          "ok": true,
+          "msg": "",
+          "group": "verify-consolidation",
+          "priority": "P1"
+        },
+        {
+          "id": "/admin/governance",
+          "desc": "→ ?tab=reports",
+          "ok": true,
+          "msg": "",
+          "group": "verify-consolidation",
+          "priority": "P1"
+        },
+        {
+          "id": "?tab=content",
+          "desc": "首屏即加载数据",
+          "ok": true,
+          "msg": "",
+          "group": "verify-consolidation",
+          "priority": "P1"
+        },
+        {
+          "id": "单选组样式已生效",
+          "desc": "",
+          "ok": true,
+          "msg": "",
+          "group": "verify-consolidation",
+          "priority": "P1"
+        },
+        {
+          "id": "无",
+          "desc": "JS 运行时错误",
+          "ok": true,
+          "msg": "",
+          "group": "verify-consolidation",
+          "priority": "P1"
+        }
+      ]
+    }
+  ],
+  "bugs": [
+    {
+      "title": "已拥有装扮再次切换报 409",
+      "location": "go-backend/internal/service/pet.go · WearDress",
+      "impact": "已购买装扮无法再次穿戴（rounds-10 R5-10 失败），用户只能一直穿同一件或报错",
+      "root_cause": "user_dress.dress_id 是 VARCHAR(16)，代码扫描进 int64 失败，被误判为未拥有并重复 INSERT 撞主键",
+      "fix": "ownedID 改为 string 扫描",
+      "regression": "rounds-10 R5-10"
+    },
+    {
+      "title": "并发喂食出现 50001（InnoDB 死锁）",
+      "location": "go-backend/internal/service/pet.go · Feed",
+      "impact": "同一账号并发喂食约 70% 请求 500，体验与稳定性问题",
+      "root_cause": "事务内 INSERT IGNORE INTO pet 取共享锁后再 FOR UPDATE 升级排他锁，并发互等死锁",
+      "fix": "宠物行懒创建移到事务外",
+      "regression": "concurrency CONC-005"
+    },
+    {
+      "title": "并发领取任务金币超发",
+      "location": "go-backend/internal/service/task.go · ClaimTask",
+      "impact": "12 并发领取同一每日任务有 3~6 次成功，金币被重复发放（余额 10→20/30），破坏经济系统",
+      "root_cause": "已领取预检在事务外；无余额行时 FOR UPDATE 锁不住；hasClaim 分支重复写金币流水",
+      "fix": "事务内先 SELECT ... FROM user FOR UPDATE 串行化，事务内已领取直接 409",
+      "regression": "concurrency CONC-002"
+    },
+    {
+      "title": "并发点赞评价出现 50001 且计数失真",
+      "location": "go-backend/internal/service/review.go · ToggleLike",
+      "impact": "并发点赞约一半 500；like_count 与 review_like 真实行数不一致",
+      "root_cause": "无事务无锁的 INSERT IGNORE / DELETE 与 like_count±1 读改写竞态",
+      "fix": "事务 + review 行 FOR UPDATE，like_count 以 review_like 真实计数回写",
+      "regression": "concurrency CONC-006"
+    },
+    {
+      "title": "并发点赞动态出现 409 与计数失真",
+      "location": "go-backend/internal/service/post.go · ToggleLike",
+      "impact": "并发点赞出现 409 重复操作，like_count 可能失真",
+      "root_cause": "先查后插无锁，主键冲突冒泡为 409",
+      "fix": "事务 + post / post_like 行锁，like_count 以 post_like 真实计数回写",
+      "regression": "concurrency CONC-007"
+    }
+  ]
+}

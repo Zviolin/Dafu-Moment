@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大福食刻 · 自动化测试报告</title>
+<style>
+:root{--bg:#f7f5f0;--card:#fff;--ink:#2b2318;--ink2:#6b5f4e;--line:#e6dfd2;--brand:#c98a1e;--ok:#15803d;--bad:#b91c1c;--warn:#b45309}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:18px;margin:34px 0 12px;padding-left:10px;border-left:4px solid var(--brand)}
+.sub{color:var(--ink2);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 2px 10px rgba(140,110,60,.06)}
+.card .k{font-size:12px;color:var(--ink2)}.card .v{font-size:28px;font-weight:800;margin-top:2px}
+.card.ok .v{color:var(--ok)}.card.bad .v{color:var(--bad)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#faf7f1;font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;color:#fff}
+.b-ok{background:var(--ok)}.b-bad{background:var(--bad)}.b-warn{background:var(--warn)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+details>summary{cursor:pointer;padding:11px 14px;font-weight:700;display:flex;gap:10px;align-items:center;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+details .inner{padding:0 14px 12px}
+.bar{height:6px;background:#eee6d6;border-radius:999px;overflow:hidden;flex:1;min-width:80px;max-width:240px}
+.bar i{display:block;height:100%;background:var(--ok)}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.shots figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.shots img{width:100%;display:block;border-bottom:1px solid var(--line)}
+.shots figcaption{padding:8px 10px;font-size:12px;color:var(--ink2)}
+code{background:#f1ece2;padding:1px 5px;border-radius:5px;font-size:12px}
+.bug{border-left:4px solid var(--bad)}
+.foot{margin-top:40px;font-size:12px;color:var(--ink2)}
+</style></head><body><div class="wrap">
+<h1>大福食刻 DAFU MOMENT · 自动化测试报告</h1>
+<div class="sub">生成时间 2026/12/18 14:58:33 ｜ 被测环境 <code>http://localhost:8095</code> ｜ Go 后端 + Vue 3 前端 + MySQL/Redis/MinIO</div>
+<div class="cards">
+  <div class="card"><div class="k">用例总数</div><div class="v">576</div></div>
+  <div class="card ok"><div class="k">通过</div><div class="v">576</div></div>
+  <div class="card "><div class="k">失败</div><div class="v">0</div></div>
+  <div class="card"><div class="k">通过率</div><div class="v">100.0%</div></div>
+  <div class="card"><div class="k">套件数</div><div class="v">11</div></div>
+</div>
+
+<h2>一、分层结果</h2>
+<table><thead><tr><th>层</th><th>套件</th><th class="num">通过</th><th class="num">失败</th><th class="num">跳过</th><th class="num">耗时</th><th>通过率</th></tr></thead><tbody>
+<tr><td><span class="badge" style="background:#3b82f6">单元</span></td><td>Go 后端单元测试（go test）</td><td class="num">111</td><td class="num">0</td><td class="num">0</td><td class="num">2.8s</td><td><div class="bar"><i style="width:100.0%;background:var(--ok)"></i></div></td></tr>
+<tr><td><span class="badge" style="background:#3b82f6">单元</span></td><td>Node 回退版单元测试（node --test）</td><td class="num">27</td><td class="num">0</td><td class="num">0</td><td class="num">0.1s</td><td><div class="bar"><i style="width:100.0%;background:var(--ok)"></i></div></td></tr>
+<tr><td><span class="badge" style="background:#3b82f6">单元</span></td><td>前端纯工具单元测试（vitest）</td><td class="num">63</td><td class="num">0</td><td class="num">0</td><td class="num">1.2s</td><td><div class="bar"><i style="width:100.0%;background:var(--ok)"></i></div></td></tr>
+<tr><td><span class="badge" style="background:#f59e0b">API</span></td><td>接口异常路径与安全（负向集成）</td><td class="num">46</td><td class="num">0</td><td class="num">0</td><td class="num">16.9s</td><td><div class="bar"><i style="width:100.0%;background:var(--ok)"></i></div></td></tr>
+<tr><td><span class="badge" style="background:#f59e0b">API</span></td><td>并发 / 幂等 / 余额一致性</td><td class="num">12</td><td class="num">0</td><td class="num">0</td><td class="num">18.5s</td><td><div class="bar"><i style="width:100.0%;background:var(--ok)"></i></div></td></tr>
+<tr><td><span class="badge" style="background:#10b981">UI</span></td><td>Playwright UI 冒烟（桌面 + 移动 + 平板）</td><td class="num">10</td><td class="num">0</td><td class="num">0</td><td class="num">28.6s</td><td><div class="bar"><i style="width:100.0%;background:var(--ok)"></i></div></td></tr>
+<tr><td><span class="badge" style="background:#f59e0b">API</span></td><td>全量接口冒烟（full-smoke，125 项）</td><td class="num">125</td><td class="num">0</td><td class="num">0</td><td class="num">—</td><td><div class="bar"><i style="width:100.0%;background:var(--ok)"></i></div></td></tr>
+<tr><td><span class="badge" style="background:#f59e0b">API</span></td><td>业务闭环集成（api-integration）</td><td class="num">37</td><td class="num">0</td><td class="num">0</td><td class="num">—</td><td><div class="bar"><i style="width:100.0%;background:var(--ok)"></i></div></td></tr>
+<tr><td><span class="badge" style="background:#10b981">UI</span></td><td>端到端验收（e2e-verify，三视口）</td><td class="num">11</td><td class="num">0</td><td class="num">0</td><td class="num">—</td><td><div class="bar"><i style="width:100.0%;background:var(--ok)"></i></div></td></tr>
+<tr><td><span class="badge" style="background:#8b5cf6">验收</span></td><td>十轮全量验收（rounds-10）</td><td class="num">107</td><td class="num">0</td><td class="num">0</td><td class="num">—</td><td><div class="bar"><i style="width:100.0%;background:var(--ok)"></i></div></td></tr>
+<tr><td><span class="badge" style="background:#10b981">UI</span></td><td>合并页/我的页定点回归（verify-consolidation）</td><td class="num">27</td><td class="num">0</td><td class="num">0</td><td class="num">—</td><td><div class="bar"><i style="width:100.0%;background:var(--ok)"></i></div></td></tr>
+</tbody></table>
+
+<h2>二、失败清单</h2>
+<div class="card">无失败用例 🎉</div>
+
+<h2>三、本次测试发现并修复的缺陷</h2>
+<div class="card bug" style="margin-bottom:10px"><b>#1 已拥有装扮再次切换报 409</b><div class="sub">位置 <code>go-backend/internal/service/pet.go · WearDress</code> ｜ 回归 <code>rounds-10 R5-10</code></div><div style="margin-top:6px;font-size:13px"><b>影响：</b>已购买装扮无法再次穿戴（rounds-10 R5-10 失败），用户只能一直穿同一件或报错<br><b>根因：</b>user_dress.dress_id 是 VARCHAR(16)，代码扫描进 int64 失败，被误判为未拥有并重复 INSERT 撞主键<br><b>修复：</b>ownedID 改为 string 扫描</div></div><div class="card bug" style="margin-bottom:10px"><b>#2 并发喂食出现 50001（InnoDB 死锁）</b><div class="sub">位置 <code>go-backend/internal/service/pet.go · Feed</code> ｜ 回归 <code>concurrency CONC-005</code></div><div style="margin-top:6px;font-size:13px"><b>影响：</b>同一账号并发喂食约 70% 请求 500，体验与稳定性问题<br><b>根因：</b>事务内 INSERT IGNORE INTO pet 取共享锁后再 FOR UPDATE 升级排他锁，并发互等死锁<br><b>修复：</b>宠物行懒创建移到事务外</div></div><div class="card bug" style="margin-bottom:10px"><b>#3 并发领取任务金币超发</b><div class="sub">位置 <code>go-backend/internal/service/task.go · ClaimTask</code> ｜ 回归 <code>concurrency CONC-002</code></div><div style="margin-top:6px;font-size:13px"><b>影响：</b>12 并发领取同一每日任务有 3~6 次成功，金币被重复发放（余额 10→20/30），破坏经济系统<br><b>根因：</b>已领取预检在事务外；无余额行时 FOR UPDATE 锁不住；hasClaim 分支重复写金币流水<br><b>修复：</b>事务内先 SELECT ... FROM user FOR UPDATE 串行化，事务内已领取直接 409</div></div><div class="card bug" style="margin-bottom:10px"><b>#4 并发点赞评价出现 50001 且计数失真</b><div class="sub">位置 <code>go-backend/internal/service/review.go · ToggleLike</code> ｜ 回归 <code>concurrency CONC-006</code></div><div style="margin-top:6px;font-size:13px"><b>影响：</b>并发点赞约一半 500；like_count 与 review_like 真实行数不一致<br><b>根因：</b>无事务无锁的 INSERT IGNORE / DELETE 与 like_count±1 读改写竞态<br><b>修复：</b>事务 + review 行 FOR UPDATE，like_count 以 review_like 真实计数回写</div></div><div class="card bug" style="margin-bottom:10px"><b>#5 并发点赞动态出现 409 与计数失真</b><div class="sub">位置 <code>go-backend/internal/service/post.go · ToggleLike</code> ｜ 回归 <code>concurrency CONC-007</code></div><div style="margin-top:6px;font-size:13px"><b>影响：</b>并发点赞出现 409 重复操作，like_count 可能失真<br><b>根因：</b>先查后插无锁，主键冲突冒泡为 409<br><b>修复：</b>事务 + post / post_like 行锁，like_count 以 post_like 真实计数回写</div></div>
+
+<h2>四、套件明细</h2>
+<details ><summary><span class="dot" style="background:var(--ok)"></span>Go 后端单元测试（go test）<span class="sub">111 通过 / 0 失败</span><span class="bar"><i style="width:100.0%;background:var(--ok)"></i></span></summary><div class="inner"><table><thead><tr><th style="width:220px">编号</th><th>用例</th><th style="width:70px">结果</th><th>备注</th></tr></thead><tbody>
+<tr><td><code>config/TestLoadDefaults</code></td><td>TestLoadDefaults</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>config/TestLoadNumberConstants</code></td><td>TestLoadNumberConstants</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>config/TestLoadOverrides</code></td><td>TestLoadOverrides</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>config/TestEnvIntInvalidFallsBack</code></td><td>TestEnvIntInvalidFallsBack</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>config/TestEnvBoolOnlyTrue</code></td><td>TestEnvBoolOnlyTrue</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>model/TestNewPageQueryDefaultsAndClamp</code></td><td>TestNewPageQueryDefaultsAndClamp</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>model/TestOffset</code></td><td>TestOffset</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>model/TestNewPageResult</code></td><td>TestNewPageResult</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>secretbox/TestEncryptDecryptRoundTrip</code></td><td>TestEncryptDecryptRoundTrip</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>secretbox/TestEncryptEmptyPlain</code></td><td>TestEncryptEmptyPlain</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>secretbox/TestEncryptRandomIV</code></td><td>TestEncryptRandomIV</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>secretbox/TestDecryptTamperedReturnsEmpty</code></td><td>TestDecryptTamperedReturnsEmpty</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>secretbox/TestDecryptMalformedInputs</code></td><td>TestDecryptMalformedInputs</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>secretbox/TestDifferentKeyCannotDecrypt</code></td><td>TestDifferentKeyCannotDecrypt</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>secretbox/TestEncKeyFallsBackToJWTSecret</code></td><td>TestEncKeyFallsBackToJWTSecret</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>imagehash/TestSniffFormats</code></td><td>TestSniffFormats</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>imagehash/TestDHashDeterministic</code></td><td>TestDHashDeterministic</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>imagehash/TestDHashDifferentImages</code></td><td>TestDHashDifferentImages</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>imagehash/TestDHashInvalidBytes</code></td><td>TestDHashInvalidBytes</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>imagehash/TestHammingBitCount</code></td><td>TestHammingBitCount</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>response/TestOKEnvelope</code></td><td>TestOKEnvelope</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>response/TestOKNoTrailingNewline</code></td><td>TestOKNoTrailingNewline</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>response/TestOKNilDataStillPresent</code></td><td>TestOKNilDataStillPresent</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>response/TestFailAPIErrorCodes/invalid</code></td><td>TestFailAPIErrorCodes/invalid</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>response/TestFailAPIErrorCodes/invalid_custom</code></td><td>TestFailAPIErrorCodes/invalid_custom</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>response/TestFailAPIErrorCodes/unauthorized</code></td><td>TestFailAPIErrorCodes/unauthorized</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>response/TestFailAPIErrorCodes/forbidden</code></td><td>TestFailAPIErrorCodes/forbidden</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>response/TestFailAPIErrorCodes/banned</code></td><td>TestFailAPIErrorCodes/banned</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>response/TestFailAPIErrorCodes/notfound</code></td><td>TestFailAPIErrorCodes/notfound</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>response/TestFailAPIErrorCodes/conflict</code></td><td>TestFailAPIErrorCodes/conflict</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>response/TestFailAPIErrorCodes/toomany</code></td><td>TestFailAPIErrorCodes/toomany</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>response/TestFailAPIErrorCodes/unavailable</code></td><td>TestFailAPIErrorCodes/unavailable</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>response/TestFailAPIErrorCodes/image_too_large</code></td><td>TestFailAPIErrorCodes/image_too_large</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>response/TestFailAPIErrorCodes</code></td><td>TestFailAPIErrorCodes</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>response/TestFailConflictCarriesData</code></td><td>TestFailConflictCarriesData</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>response/TestFailDuplicateKeyMapsTo409</code></td><td>TestFailDuplicateKeyMapsTo409</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>response/TestFailUnknownErrorMapsTo500</code></td><td>TestFailUnknownErrorMapsTo500</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>response/TestAPIErrorImplementsError</code></td><td>TestAPIErrorImplementsError</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>dfa/TestScanEmptyText</code></td><td>TestScanEmptyText</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>dfa/TestScanEmptyDictPassThrough</code></td><td>TestScanEmptyDictPassThrough</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>dfa/TestScanLevel1Masks</code></td><td>TestScanLevel1Masks</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>dfa/TestScanLongestMatch</code></td><td>TestScanLongestMatch</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>dfa/TestScanCaseInsensitive</code></td><td>TestScanCaseInsensitive</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>dfa/TestScanMultipleHits</code></td><td>TestScanMultipleHits</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>dfa/TestScanNoMatchUnchanged</code></td><td>TestScanNoMatchUnchanged</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>dfa/TestRebuildReplacesDictionary</code></td><td>TestRebuildReplacesDictionary</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>dfa/TestRebuildSkipsEmptyWord</code></td><td>TestRebuildSkipsEmptyWord</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>handler/TestHealthEnvelope</code></td><td>TestHealthEnvelope</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>handler/TestPageInt</code></td><td>TestPageInt</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>handler/TestParseNumberValue</code></td><td>TestParseNumberValue</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>handler/TestIsInteger</code></td><td>TestIsInteger</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>handler/TestTruthy</code></td><td>TestTruthy</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>handler/TestStringValueAndList</code></td><td>TestStringValueAndList</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>handler/TestTruncateRune</code></td><td>TestTruncateRune</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>handler/TestStrOrEmptyAndNumValue</code></td><td>TestStrOrEmptyAndNumValue</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>handler/TestToInt64</code></td><td>TestToInt64</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>handler/TestStatusOf</code></td><td>TestStatusOf</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestParseConditionsPriceRange</code></td><td>TestParseConditionsPriceRange</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestParseConditionsPriceMaxAndMin</code></td><td>TestParseConditionsPriceMaxAndMin</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestParseConditionsCheapDefaultMax</code></td><td>TestParseConditionsCheapDefaultMax</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestParseConditionsTaboo</code></td><td>TestParseConditionsTaboo</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestParseConditionsDeliveryAndCategory</code></td><td>TestParseConditionsDeliveryAndCategory</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestParseConditionsTruncatesLongQuestion</code></td><td>TestParseConditionsTruncatesLongQuestion</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestRuleAnswerWithDishes</code></td><td>TestRuleAnswerWithDishes</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestRuleAnswerStationsFallback</code></td><td>TestRuleAnswerStationsFallback</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestRuleAnswerEmpty</code></td><td>TestRuleAnswerEmpty</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestMaskKey</code></td><td>TestMaskKey</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestNormalizeProtocol</code></td><td>TestNormalizeProtocol</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestTypeText</code></td><td>TestTypeText</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestCandidatePayload</code></td><td>TestCandidatePayload</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestLevelOf</code></td><td>TestLevelOf</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestMoodOf</code></td><td>TestMoodOf</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestRewardOf</code></td><td>TestRewardOf</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestJSONNumber</code></td><td>TestJSONNumber</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestContainsStrAndTrimList</code></td><td>TestContainsStrAndTrimList</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestClampAndClampDefault</code></td><td>TestClampAndClampDefault</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestSafeDate</code></td><td>TestSafeDate</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestSafeLayoutSanitizes</code></td><td>TestSafeLayoutSanitizes</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestSafeLayoutCapsAt60</code></td><td>TestSafeLayoutCapsAt60</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestNormalizeDimensionConfig</code></td><td>TestNormalizeDimensionConfig</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestNormalizeGroupInput</code></td><td>TestNormalizeGroupInput</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestNormalizePresetInput</code></td><td>TestNormalizePresetInput</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestPresetBound</code></td><td>TestPresetBound</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestBoolish</code></td><td>TestBoolish</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestHotScore</code></td><td>TestHotScore</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestParseTime</code></td><td>TestParseTime</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestImageURL</code></td><td>TestImageURL</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestRefIDAndToNum</code></td><td>TestRefIDAndToNum</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestRefsOf</code></td><td>TestRefsOf</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestMediaOfPrefersMediaAndMergesLegacyJournals</code></td><td>TestMediaOfPrefersMediaAndMergesLegacyJournals</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestNormalizeTopics</code></td><td>TestNormalizeTopics</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestParseJSONObject</code></td><td>TestParseJSONObject</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestAsHelpers</code></td><td>TestAsHelpers</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestMergeAndListHelpers</code></td><td>TestMergeAndListHelpers</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestTodayStrAndPrevDay</code></td><td>TestTodayStrAndPrevDay</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestParseArr</code></td><td>TestParseArr</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestOneOfIntsAndIsInt</code></td><td>TestOneOfIntsAndIsInt</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestToNumber</code></td><td>TestToNumber</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestAsPositiveInt</code></td><td>TestAsPositiveInt</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestStrAndFormat</code></td><td>TestStrAndFormat</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestSplitCSVAndSliceN</code></td><td>TestSplitCSVAndSliceN</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestStrconvAndParseIntArray</code></td><td>TestStrconvAndParseIntArray</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestAsFloatZeroAndIsDuplicateKey</code></td><td>TestAsFloatZeroAndIsDuplicateKey</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestPushWeekKey</code></td><td>TestPushWeekKey</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestParseScopes</code></td><td>TestParseScopes</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestNormalizeTags</code></td><td>TestNormalizeTags</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestPresent</code></td><td>TestPresent</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestDecodeJSONRows</code></td><td>TestDecodeJSONRows</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestPushScheduleTick</code></td><td>TestPushScheduleTick</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestPushScheduleTickRetryOnFailure</code></td><td>TestPushScheduleTickRetryOnFailure</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>service/TestRecommendedBit</code></td><td>TestRecommendedBit</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+</tbody></table></div></details>
+<details ><summary><span class="dot" style="background:var(--ok)"></span>Node 回退版单元测试（node --test）<span class="sub">27 通过 / 0 失败</span><span class="bar"><i style="width:100.0%;background:var(--ok)"></i></span></summary><div class="inner"><table><thead><tr><th style="width:220px">编号</th><th>用例</th><th style="width:70px">结果</th><th>备注</th></tr></thead><tbody>
+<tr><td><code>node-1</code></td><td>assert: 条件不成立时抛出 422</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>node-2</code></td><td>assert: 条件成立时静默通过</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>node-3</code></td><td>assert_star: 只接受 1-5 的整数</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>node-4</code></td><td>assert_str: 拒绝空串和超长，返回值会 trim</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>node-5</code></td><td>page_int: 非法值回落默认值</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>node-6</code></td><td>dfa: 未建词库时原样返回，不误伤</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>node-7</code></td><td>dfa: 命中后打码，且命中词被替换为等长星号</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>node-8</code></td><td>dfa: 大小写不敏感</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>node-9</code></td><td>dfa: 同一段文本多个敏感词全部命中</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>node-10</code></td><td>dfa: 取最长匹配（不因短词命中而漏掉长词）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>node-11</code></td><td>dfa: 空文本与 null 不崩</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>node-12</code></td><td>guard: 无敏感词 → 直接发布（status=0）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>node-13</code></td><td>guard: 1 级词 → 打码后直接发布（status=0）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>node-14</code></td><td>guard: 2 级词 → 转人工（status=1）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>node-15</code></td><td>guard: 3 级词 → 转人工（status=1）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>node-16</code></td><td>guard: 同时命中 1 级和 2 级 → 转人工（取最严）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>node-17</code></td><td>guard: 空输入不崩</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>node-18</code></td><td>err: 每个工厂产出的 HTTP 码与业务码正确</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>node-19</code></td><td>err.conflict: 可携带业务数据</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>node-20</code></td><td>ok: 成功响应信封</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>node-21</code></td><td>secret-box: 加密后可正确解密</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>node-22</code></td><td>secret-box: 同一明文两次加密结果不同（随机 IV）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>node-23</code></td><td>secret-box: 密文被篡改时解密返回空串（不抛，走降级）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>node-24</code></td><td>secret-box: 翻转密文体任意一字节同样解不开</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>node-25</code></td><td>secret-box: 空值原样返回，不崩</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>node-26</code></td><td>secret-box: 换主密钥后旧密文解不开（安全属性）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>node-27</code></td><td>logger: 能取到带前缀的 logger，且不崩</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+</tbody></table></div></details>
+<details ><summary><span class="dot" style="background:var(--ok)"></span>前端纯工具单元测试（vitest）<span class="sub">63 通过 / 0 失败</span><span class="bar"><i style="width:100.0%;background:var(--ok)"></i></span></summary><div class="inner"><table><thead><tr><th style="width:220px">编号</th><th>用例</th><th style="width:70px">结果</th><th>备注</th></tr></thead><tbody>
+<tr><td><code>filter-groups › ALL_TYPE_OPTIONS 覆盖五种点位类型</code></td><td>常量 ALL_TYPE_OPTIONS 覆盖五种点位类型</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>filter-groups › SORT_OPTIONS 含综合/最新/热门/价格升降</code></td><td>常量 SORT_OPTIONS 含综合/最新/热门/价格升降</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>filter-groups › 区间常量</code></td><td>常量 区间常量</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>filter-groups › default_layout 含 7 个分组 key</code></td><td>常量 default_layout 含 7 个分组 key</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>filter-groups › 接口缺字段时回落内置默认档位</code></td><td>normalize_presets 接口缺字段时回落内置默认档位</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>filter-groups › 接口下发时按数值化归一</code></td><td>normalize_presets 接口下发时按数值化归一</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>filter-groups › 默认含口味与忌口两组</code></td><td>default_keyword_groups 默认含口味与忌口两组</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>filter-groups › 按默认布局顺序输出分组</code></td><td>build_filter_groups 按默认布局顺序输出分组</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>filter-groups › 点位类型分组带「不限」且按当前值标记 on</code></td><td>build_filter_groups 点位类型分组带「不限」且按当前值标记 on</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>filter-groups › 关键词分组按已选值标记 on 与 picked</code></td><td>build_filter_groups 关键词分组按已选值标记 on 与 picked</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>filter-groups › 价格/评分区间：默认未选，偏离边界才算 picked</code></td><td>build_filter_groups 价格/评分区间：默认未选，偏离边界才算 picked</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>filter-groups › 评分档位带数量后缀，且首项为「不限」</code></td><td>build_filter_groups 评分档位带数量后缀，且首项为「不限」</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>filter-groups › 排序分组：综合不视为已选，其他值视为已选</code></td><td>build_filter_groups 排序分组：综合不视为已选，其他值视为已选</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>filter-groups › 后台布局可改顺序 / 改名 / 隐藏分组</code></td><td>build_filter_groups 后台布局可改顺序 / 改名 / 隐藏分组</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>filter-groups › 未传选项时至少仍有价格与评分两个区间分组</code></td><td>build_filter_groups 未传选项时至少仍有价格与评分两个区间分组</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>format › SUBJECT_TYPE_NAME 覆盖 菜品/窗口/食堂</code></td><td>常量映射 SUBJECT_TYPE_NAME 覆盖 菜品/窗口/食堂</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>format › CANTEEN_TYPE_NAME 覆盖五种点位类型（含外卖）</code></td><td>常量映射 CANTEEN_TYPE_NAME 覆盖五种点位类型（含外卖）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>format › REVIEW_STATUS 四种审核状态都有文案与类型</code></td><td>常量映射 REVIEW_STATUS 四种审核状态都有文案与类型</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>format › 正常分数保留 1 位小数（字符串数字也兼容）</code></td><td>fmt_score 正常分数保留 1 位小数（字符串数字也兼容）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>format › null / undefined / 空串 / 0 / 负数 / 非数字 返回 —</code></td><td>fmt_score null / undefined / 空串 / 0 / 负数 / 非数字 返回 —</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>format › ≥4.5 绿 / 3.5~4.5 橙 / &lt;3.5 红</code></td><td>score_color ≥4.5 绿 / 3.5~4.5 橙 / &lt;3.5 红</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>format › cover_url：MinIO objectKey → /img/ 前缀</code></td><td>图片 URL 拼接 cover_url：MinIO objectKey → /img/ 前缀</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>format › cover_url：preset: 前缀 → /preset-cover/ 静态 SVG</code></td><td>图片 URL 拼接 cover_url：preset: 前缀 → /preset-cover/ 静态 SVG</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>format › cover_url / img_url：空值返回空串</code></td><td>图片 URL 拼接 cover_url / img_url：空值返回空串</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>format › avatar_url：空 → 默认头像；绝对路径原样；裸 objectKey 补 /img/</code></td><td>图片 URL 拼接 avatar_url：空 → 默认头像；绝对路径原样；裸 objectKey 补 /img/</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>format › 不足 6 位或空 → 0（未达）</code></td><td>pwd_strength 不足 6 位或空 → 0（未达）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>format › 弱 / 中 / 强三档</code></td><td>pwd_strength 弱 / 中 / 强三档</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>format › PWD_STRENGTH_TEXT 与档位对齐</code></td><td>pwd_strength PWD_STRENGTH_TEXT 与档位对齐</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>format › 空值或非法时间返回空串</code></td><td>time_ago 空值或非法时间返回空串</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>format › 1 小时内 → 刚刚；24 小时内 → N 小时前；7 天内 → N 天前；更早 → M-D</code></td><td>time_ago 1 小时内 → 刚刚；24 小时内 → N 小时前；7 天内 → N 天前；更早 → M-D</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>format › 兼容 YYYY-MM-DD HH:mm:ss 形态</code></td><td>time_ago 兼容 YYYY-MM-DD HH:mm:ss 形态</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>pet-face › 投喂动画期间恒为 100</code></td><td>pet_satiety 饱腹度 投喂动画期间恒为 100</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>pet-face › 从未投喂 → 待机值 60</code></td><td>pet_satiety 饱腹度 从未投喂 → 待机值 60</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>pet-face › 未来时间（时钟偏差）→ 100</code></td><td>pet_satiety 饱腹度 未来时间（时钟偏差）→ 100</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>pet-face › 0h=100 → 6h=80 → 12h=60 → 24h=25 → 48h=0</code></td><td>pet_satiety 饱腹度 0h=100 → 6h=80 → 12h=60 → 24h=25 → 48h=0</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>pet-face › 分段线性：12~24h 与 24~48h 单调不增</code></td><td>pet_satiety 饱腹度 分段线性：12~24h 与 24~48h 单调不增</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>pet-face › 白天按饱腹度分档：满/开心/平静/撇嘴/生气/哭/飘魂/飘起</code></td><td>pet_state_key 表情状态机 白天按饱腹度分档：满/开心/平静/撇嘴/生气/哭/飘魂/飘起</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>pet-face › 夜间（22 点后）且饱腹度 55~75 → e-sleep；饱腹度 ≥90 仍 e-full；&lt;55 不犯困</code></td><td>pet_state_key 表情状态机 夜间（22 点后）且饱腹度 55~75 → e-sleep；饱腹度 ≥90 仍 e-full；&lt;55 不犯困</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>pet-face › 投喂动画期间直接 e-full</code></td><td>pet_state_key 表情状态机 投喂动画期间直接 e-full</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>pet-face › 每个状态都有中文标签</code></td><td>pet_state_key 表情状态机 每个状态都有中文标签</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>pet-face › base 状态用初始形象 /assets/pet/base.png，无版本串</code></td><td>pet_face_src / pet_badge_src / pet_look_src base 状态用初始形象 /assets/pet/base.png，无版本串</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>pet-face › 其他表情图带缓存版本串</code></td><td>pet_face_src / pet_badge_src / pet_look_src 其他表情图带缓存版本串</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>pet-face › 角标图路径按状态生成</code></td><td>pet_face_src / pet_badge_src / pet_look_src 角标图路径按状态生成</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>pet-face › 身份形象：有装扮显示装扮图，否则初始形象</code></td><td>pet_face_src / pet_badge_src / pet_look_src 身份形象：有装扮显示装扮图，否则初始形象</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>pet-face › 等级表覆盖 d1~d38 共 38 件</code></td><td>装扮解锁规则 等级表覆盖 d1~d38 共 38 件</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>pet-face › unlock_level_of：表中优先，否则回落后端 min_level / 1</code></td><td>装扮解锁规则 unlock_level_of：表中优先，否则回落后端 min_level / 1</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>pet-face › apply_unlock_rules：未拥有且等级不足才锁定；已拥有的不因掉级失效</code></td><td>装扮解锁规则 apply_unlock_rules：未拥有且等级不足才锁定；已拥有的不因掉级失效</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>pet-face › 默认参数不报错</code></td><td>装扮解锁规则 默认参数不报错</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>storage-asset-cache › save_json → load_json 往返</code></td><td>storage.js（localStorage JSON 读写） save_json → load_json 往返</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>storage-asset-cache › 键不存在返回 fallback</code></td><td>storage.js（localStorage JSON 读写） 键不存在返回 fallback</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>storage-asset-cache › 内容损坏（非法 JSON）返回 fallback 不抛错</code></td><td>storage.js（localStorage JSON 读写） 内容损坏（非法 JSON）返回 fallback 不抛错</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>storage-asset-cache › remove_key 删除后回落 fallback</code></td><td>storage.js（localStorage JSON 读写） remove_key 删除后回落 fallback</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>storage-asset-cache › Web 部署未注入构建变量时 ASSET_BASE / SITE_ORIGIN 为空</code></td><td>asset-base.js（资源根 / 站点根） Web 部署未注入构建变量时 ASSET_BASE / SITE_ORIGIN 为空</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>storage-asset-cache › 未配置资源根时 abs_url / asset_url 原样返回</code></td><td>asset-base.js（资源根 / 站点根） 未配置资源根时 abs_url / asset_url 原样返回</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>storage-asset-cache › site_url 以 / 开头路径拼站点根；非 / 开头自动补 /</code></td><td>asset-base.js（资源根 / 站点根） site_url 以 / 开头路径拼站点根；非 / 开头自动补 /</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>storage-asset-cache › site_origin 在无 window 时返回空串，不抛错</code></td><td>asset-base.js（资源根 / 站点根） site_origin 在无 window 时返回空串，不抛错</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>storage-asset-cache › page_version 初始为 0；invalidate_page 让目标页版本 +1</code></td><td>page-cache.js（keep-alive 页面缓存版本 / 滚动记忆） page_version 初始为 0；invalidate_page 让目标页版本 +1</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>storage-asset-cache › invalidate_page 不影响其他页面版本</code></td><td>page-cache.js（keep-alive 页面缓存版本 / 滚动记忆） invalidate_page 不影响其他页面版本</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>storage-asset-cache › save_scroll / get_scroll：按 fullPath 记忆，未记录返回 null，含 0</code></td><td>page-cache.js（keep-alive 页面缓存版本 / 滚动记忆） save_scroll / get_scroll：按 fullPath 记忆，未记录返回 null，含 0</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>storage-asset-cache › save_scroll 负数/小数归一为 0 与取整</code></td><td>page-cache.js（keep-alive 页面缓存版本 / 滚动记忆） save_scroll 负数/小数归一为 0 与取整</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>storage-asset-cache › 内部滚动容器：save_inner_scroll / get_inner_scroll 按路由+元素记录</code></td><td>page-cache.js（keep-alive 页面缓存版本 / 滚动记忆） 内部滚动容器：save_inner_scroll / get_inner_scroll 按路由+元素记录</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>storage-asset-cache › track_inner / snapshot_inner_scroll：不可见容器跳过、未连接元素被剔除</code></td><td>page-cache.js（keep-alive 页面缓存版本 / 滚动记忆） track_inner / snapshot_inner_scroll：不可见容器跳过、未连接元素被剔除</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>storage-asset-cache › snapshot_inner_scroll 会兜底扫描已滚动且可见的内部容器</code></td><td>page-cache.js（keep-alive 页面缓存版本 / 滚动记忆） snapshot_inner_scroll 会兜底扫描已滚动且可见的内部容器</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+</tbody></table></div></details>
+<details ><summary><span class="dot" style="background:var(--ok)"></span>接口异常路径与安全（负向集成）<span class="sub">46 通过 / 0 失败</span><span class="bar"><i style="width:100.0%;background:var(--ok)"></i></span></summary><div class="inner"><table><thead><tr><th style="width:220px">编号</th><th>用例</th><th style="width:70px">结果</th><th>备注</th></tr></thead><tbody>
+<tr><td><code>AUTH-NEG-001</code></td><td>未带 token 访问受保护接口统一 401/40101</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>AUTH-NEG-002</code></td><td>伪造/非法 JWT 视为未登录 → 401/40101</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>AUTH-NEG-003</code></td><td>登录缺验证码 / 验证码错误 / 验证码重放 均被拒</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>AUTH-NEG-004</code></td><td>密码错误登录 → 422/40001 且不返回 token</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>AUTH-NEG-005</code></td><td>注册参数校验：用户名过短/含非法字符、密码过短、重复用户名</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>AUTH-NEG-006</code></td><td>GET /auth/captcha 返回 SVG 验证码结构</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>AUTHZ-001</code></td><td>普通用户访问管理后台接口 → 403/40301</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>AUTHZ-002</code></td><td>越权删除/修改他人动态 → 403 或 404（不泄露也不生效）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>AUTHZ-003</code></td><td>越权删除他人评价 → 404（归属过滤）；本人可删</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>AUTHZ-004</code></td><td>不能关注/取关自己 → 422/40001</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>AUTHZ-005</code></td><td>未登录访客访问可选登录接口正常，写操作被拒</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>CONTENT-NEG-001</code></td><td>不存在的资源统一 404/40401（点位/菜品/档口/评价/动态/用户/打卡）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>CONTENT-NEG-002</code></td><td>非法 id 格式 → 422/40001</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>CONTENT-NEG-003</code></td><td>未知路由 / 方法不匹配统一 404/40401 JSON</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>CONTENT-NEG-004</code></td><td>分页参数极端/非法值被收敛，不 500</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>CONTENT-NEG-005</code></td><td>非法枚举参数 → 422/40001 或空列表（不 500）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>CONTENT-NEG-006</code></td><td>筛选一致性：不存在的品类/关键词返回空集而非全量</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>REVIEW-NEG-001</code></td><td>发布点评参数校验：缺对象/对象不存在/维度缺失/维度越界/维度不适用</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>REVIEW-NEG-002</code></td><td>同一用户对同一对象重复点评 → 409/40402</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>REVIEW-NEG-003</code></td><td>敏感词机审分流：1 级打码直发 / 2 级转人工 / 3 级转人工</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>REVIEW-NEG-004</code></td><td>点赞 toggle 语义：首次赞 +1 / 再次取消 -1；不存在评价 404</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>REVIEW-NEG-005</code></td><td>投票值域校验 + 投票状态回显</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>SOCIAL-NEG-001</code></td><td>动态内容校验：空内容 / 超长 1000 字 → 422/40001</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>SOCIAL-NEG-002</code></td><td>评论校验：空评论 / 超 300 字 / 不存在的父对象</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>USER-NEG-001</code></td><td>收藏校验：subjectType 非法 / listType 非法 / 自定义分组缺 groupId</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>USER-NEG-002</code></td><td>收藏分组名称校验：空 / 超 32 字 → 422；正常创建删除</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>USER-NEG-003</code></td><td>打卡校验：缺对象 / 对象不存在 / visibility 非法</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>USER-NEG-004</code></td><td>草稿校验：缺 draftType → 422；不存在草稿 404</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>USER-NEG-005</code></td><td>手账归属校验：他人不可读/改/删我的手账 → 404</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>USER-NEG-006</code></td><td>任务/宠物/宠物名 校验：不存在任务 / 未完成领取 / 非法宠物名 / 不存在装扮</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>USER-NEG-007</code></td><td>AI 校验：空问题 → 422；自配模型缺密钥/缺地址 → 422；不存在模型 404</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>USER-NEG-008</code></td><td>AI 提问未配置密钥走降级规则推荐（degraded=true 且回答非空）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>USER-NEG-009</code></td><td>举报 / 点位提交 参数校验</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>ADMIN-NEG-001</code></td><td>管理员接口参数校验：空敏感词 / 不存在提交 / 非法状态 / 处置缺理由</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>ADMIN-NEG-002</code></td><td>敏感词新增 → 列表可见 → 删除（闭环清理）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>SEC-001</code></td><td>SQL 注入载荷无效：搜索 / 品类筛选 / 排序参数</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>SEC-002</code></td><td>XSS 载荷按纯文本存储（不转义成实体、原样回显由前端转义）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>SEC-003</code></td><td>上传校验：非图片字节 422 / 超过 5MB 413 / 空请求 422</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>SEC-004</code></td><td>响应不泄露敏感信息：错误信息无堆栈/SQL、用户接口无密码字段、密钥掩码</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>FZU-NEG-001</code></td><td>福大 CAS 演示桩模式：cas/mode 回 demo；cas/login 未配置 real 时 422</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>FZU-NEG-002</code></td><td>福大 SSO 演示桩：ticket 模式拒绝 / 学号格式非法 / 口令错误 → 422</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>FZU-NEG-003</code></td><td>绑定统一身份：口令错误 422；未绑定账号改口令 422；解绑未绑定账号幂等 200</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>MGR-NEG-001</code></td><td>档口负责人接口：非负责人（含管理员）访问 → 403/40301</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>ADMIN-NEG-003</code></td><td>管理端写操作参数校验：状态非法 / 用户不存在 / 举报不存在 / 平台模型不存在</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>ADMIN-NEG-004</code></td><td>管理端闭环（自建数据）：禁言用户 → 写操作 40302 → 恢复；举报处置；用户内容；推送；贴纸同步</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>CLEAN-001</code></td><td>收尾：清理测试账号及其派生数据</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+</tbody></table></div></details>
+<details ><summary><span class="dot" style="background:var(--ok)"></span>并发 / 幂等 / 余额一致性<span class="sub">12 通过 / 0 失败</span><span class="bar"><i style="width:100.0%;background:var(--ok)"></i></span></summary><div class="inner"><table><thead><tr><th style="width:220px">编号</th><th>用例</th><th style="width:70px">结果</th><th>备注</th></tr></thead><tbody>
+<tr><td><code>CONC-001</code></td><td>并发签到 12 次：恰好 1 次成功，其余 409，0 个 5xx；金币只加一次</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>CONC-002</code></td><td>并发领取同一每日任务 12 次：恰好 1 次成功，金币不超发</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>CONC-003</code></td><td>并发同一地点打卡 12 次：恰好 1 次成功，其余 409</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>CONC-004</code></td><td>并发对同一菜品发点评 12 次：恰好 1 条落库，其余 409</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>CONC-005</code></td><td>并发喂食 12 次（仅 1 个道具、0 金币）：不 5xx、不超扣，成功数 = 可用资源数</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>CONC-006</code></td><td>并发点赞同一条评价 12 次：不 5xx，like_count 与 review_like 真实行数一致</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>CONC-007</code></td><td>并发点赞同一条动态 12 次：不 409/5xx，like_count 与 post_like 真实行数一致</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>CONC-008</code></td><td>并发收藏同一对象 12 次：不 5xx，favorite 表唯一一行（一人一对象一条）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>CONC-009</code></td><td>并发关注同一用户 12 次：不 5xx，follow_relation 唯一一行</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>CONC-010</code></td><td>并发评论同一条动态 12 次：全部落库，comment_count = 评论真实行数</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>CONC-011</code></td><td>并发创建收藏分组 12 次：全部成功且分组独立（无主键冲突）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>CLEAN-001</code></td><td>收尾：清理并发测试账号及其派生数据</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+</tbody></table></div></details>
+<details ><summary><span class="dot" style="background:var(--ok)"></span>Playwright UI 冒烟（桌面 + 移动 + 平板）<span class="sub">10 通过 / 0 失败</span><span class="bar"><i style="width:100.0%;background:var(--ok)"></i></span></summary><div class="inner"><table><thead><tr><th style="width:220px">编号</th><th>用例</th><th style="width:70px">结果</th><th>备注</th></tr></thead><tbody>
+<tr><td><code>UI-001</code></td><td>首页：品牌顶栏 + 就餐场景四格 + 推荐菜品卡渲染，无 JS 异常</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>UI-002</code></td><td>登录流程：/login 填演示账号 + 验证码（拦截 captcha 响应取 debugCode）→ 跳转首页并写入 token</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>UI-003</code></td><td>搜索：顶栏搜索框 → 统一搜索弹窗输入「闽菜」回车 → /search 结果网格出现菜品卡</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>UI-004</code></td><td>地图：/map 重定向 /search 地图态，气泡标记 ≥10；点「食堂」筛选后标记收敛</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>UI-005</code></td><td>点位详情：/canteen/:id 标题与写评价入口存在，地图回链跳 /search?focus=</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>UI-006</code></td><td>社区 /circle：热门/最新/关注 三个排序 tab，动态卡片 ≥1 且可点进详情</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>UI-007</code></td><td>登录态主流程：我的页两行工具 + 四 Tab；宠物页舞台与投喂入口；AI 页提问得到降级回答</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>UI-008</code></td><td>管理后台：管理员进入 /admin/dashboard 渲染 6 个 KPI 卡；普通用户访问 /admin 被守卫重定向</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>UI-009</code></td><td>移动端 390×844：首页/地图/社区/宠物/我的 无横向溢出、无 JS 异常；搜索页顶栏隐藏</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>UI-010</code></td><td>平板 768×1024：首页/地图/搜索 无横向溢出、无 JS 异常</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+</tbody></table></div></details>
+<details ><summary><span class="dot" style="background:var(--ok)"></span>全量接口冒烟（full-smoke，125 项）<span class="sub">125 通过 / 0 失败</span><span class="bar"><i style="width:100.0%;background:var(--ok)"></i></span></summary><div class="inner"><table><thead><tr><th style="width:220px">编号</th><th>用例</th><th style="width:70px">结果</th><th>备注</th></tr></thead><tbody>
+<tr><td><code>smoke-1</code></td><td>注册临时测试账号</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-2</code></td><td>管理员登录</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-3</code></td><td>GET /api/health</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-4</code></td><td>GET /api/canteens</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-5</code></td><td>GET /api/points</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-6</code></td><td>GET /api/points/map</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-7</code></td><td>GET /api/stations</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-8</code></td><td>GET /api/dishes</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-9</code></td><td>GET /api/categories</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-10</code></td><td>GET /api/search?q=%E7%AE%A1%E7%90%86%E5%91%98</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-11</code></td><td>GET /api/search 含 users 分组</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-12</code></td><td>GET /api/users/1/follows</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-13</code></td><td>GET /api/search?q=饭</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-14</code></td><td>GET /api/search/hot</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-15</code></td><td>GET /api/recommendations</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-16</code></td><td>GET /api/rankings</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-17</code></td><td>GET /api/dimensions?type=0</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-18</code></td><td>GET /api/filters/options</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-19</code></td><td>GET /api/filters/keywords</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-20</code></td><td>GET /api/reviews?page=1&amp;size=5</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-21</code></td><td>GET /api/community/feed</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-22</code></td><td>GET /api/posts</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-23</code></td><td>GET /api/pet/community</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-24</code></td><td>GET /api/canteens/23</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-25</code></td><td>GET /api/points/23</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-26</code></td><td>GET /api/points/23/reviews</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-27</code></td><td>GET /api/dishes?page=1&amp;size=5</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-28</code></td><td>GET /api/dishes/23</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-29</code></td><td>GET /api/stations</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-30</code></td><td>GET /api/stations/1</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-31</code></td><td>GET /api/stations/compare?ids=1,2</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-32</code></td><td>GET /api/reviews?page=1&amp;size=5</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-33</code></td><td>GET /api/reviews/426</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-34</code></td><td>GET /api/reviews/426/comments</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-35</code></td><td>GET /api/auth/me (期望 401)</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-36</code></td><td>GET /api/me/reviews (期望 401)</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-37</code></td><td>GET /api/me/favorites (期望 401)</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-38</code></td><td>GET /api/me/pet (期望 401)</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-39</code></td><td>GET /api/notifications (期望 401)</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-40</code></td><td>POST /api/reviews (期望 401)</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-41</code></td><td>GET /api/admin/dashboard (期望 401)</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-42</code></td><td>GET /api/auth/me</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-43</code></td><td>GET /api/me/reviews</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-44</code></td><td>GET /api/me/favorites</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-45</code></td><td>GET /api/me/favorite-groups</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-46</code></td><td>GET /api/me/point-submits</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-47</code></td><td>GET /api/me/reports</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-48</code></td><td>GET /api/me/stats</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-49</code></td><td>GET /api/me/privacy</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-50</code></td><td>GET /api/me/follows</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-51</code></td><td>GET /api/me/drafts</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-52</code></td><td>GET /api/me/tasks</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-53</code></td><td>GET /api/me/pet</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-54</code></td><td>GET /api/me/taste-profile</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-55</code></td><td>GET /api/notifications</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-56</code></td><td>GET /api/ai/models</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-57</code></td><td>GET /api/ai/providers</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-58</code></td><td>GET /api/ai/history</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-59</code></td><td>GET /api/signin/status</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-60</code></td><td>GET /api/checkin</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-61</code></td><td>GET /api/checkin/calendar?month=2026-12</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-62</code></td><td>GET /api/checkin/stats</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-63</code></td><td>GET /api/journal</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-64</code></td><td>GET /api/stickers</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-65</code></td><td>GET /api/me/export</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-66</code></td><td>POST /api/favorites</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-67</code></td><td>GET /api/favorites/status?targetType=0&amp;targetId=23</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-68</code></td><td>DELETE /api/favorites/0/23</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-69</code></td><td>POST /api/signin</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-70</code></td><td>POST /api/me/drafts</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-71</code></td><td>GET /api/me/drafts/525</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-72</code></td><td>PUT /api/me/drafts/525</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-73</code></td><td>DELETE /api/me/drafts/525</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-74</code></td><td>POST /api/me/favorite-groups</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-75</code></td><td>PUT /api/me/favorite-groups/85</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-76</code></td><td>DELETE /api/me/favorite-groups/85</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-77</code></td><td>GET /api/dimensions?type=2</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-78</code></td><td>POST /api/reviews</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-79</code></td><td>POST /api/posts</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-80</code></td><td>GET /api/posts/88</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-81</code></td><td>POST /api/posts/88/like</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-82</code></td><td>POST /api/posts/88/comments</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-83</code></td><td>PUT /api/posts/88</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-84</code></td><td>DELETE /api/posts/88</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-85</code></td><td>POST /api/checkin</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-86</code></td><td>GET /api/checkin/76</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-87</code></td><td>DELETE /api/checkin/76</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-88</code></td><td>POST /api/journal</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-89</code></td><td>GET /api/journal/31</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-90</code></td><td>PUT /api/journal/31</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-91</code></td><td>DELETE /api/journal/31</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-92</code></td><td>POST /api/ai/ask</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-93</code></td><td>PUT /api/me/pet/name</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-94</code></td><td>POST /api/me/pet/feed</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-95</code></td><td>GET /api/me/pet</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-96</code></td><td>POST /api/me/pet/dress（金币约束生效）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-97</code></td><td>POST /api/notifications/read</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-98</code></td><td>PUT /api/me/privacy</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-99</code></td><td>POST /api/stickers/extract（源图 020ba0952512f2b2.png）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-100</code></td><td>返回贴纸 URL: /img/sticker/202612/cb3bcf08-cc37-447f-88af-1ffdc7b56ff5.png</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-101</code></td><td>DELETE /api/stickers/180</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-102</code></td><td>GET /api/admin/dashboard</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-103</code></td><td>GET /api/admin/audit/pending</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-104</code></td><td>GET /api/admin/point-submits</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-105</code></td><td>GET /api/admin/canteens</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-106</code></td><td>GET /api/admin/stations</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-107</code></td><td>GET /api/admin/dishes</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-108</code></td><td>GET /api/admin/users</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-109</code></td><td>GET /api/admin/reports</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-110</code></td><td>GET /api/admin/reviews</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-111</code></td><td>GET /api/admin/checkins</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-112</code></td><td>GET /api/admin/words</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-113</code></td><td>GET /api/admin/dimensions</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-114</code></td><td>GET /api/admin/filter-groups</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-115</code></td><td>GET /api/admin/filter-options</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-116</code></td><td>GET /api/admin/filter-presets</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-117</code></td><td>GET /api/admin/ai-providers</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-118</code></td><td>GET /api/admin/platform-models</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-119</code></td><td>GET /api/admin/community/posts</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-120</code></td><td>GET /api/admin/posts</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-121</code></td><td>GET /api/admin/fzu-accounts</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-122</code></td><td>POST /api/admin/maintenance/recalc</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-123</code></td><td>GET /api/admin/dashboard (期望 403)</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-124</code></td><td>DELETE /api/me/data</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>smoke-125</code></td><td>删除临时账号 it_smoke_mxsm59or</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+</tbody></table></div></details>
+<details ><summary><span class="dot" style="background:var(--ok)"></span>业务闭环集成（api-integration）<span class="sub">37 通过 / 0 失败</span><span class="bar"><i style="width:100.0%;background:var(--ok)"></i></span></summary><div class="inner"><table><thead><tr><th style="width:220px">编号</th><th>用例</th><th style="width:70px">结果</th><th>备注</th></tr></thead><tbody>
+<tr><td><code>IT-B1</code></td><td>GET /health 健康检查 status=up</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-B2</code></td><td>POST /auth/register 随机测试用户注册成功并返回 token</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-B3</code></td><td>POST /auth/login 学生账号（本次注册）可登录</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-B4</code></td><td>POST /auth/login 种子管理员登录 role=1</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-R1</code></td><td>GET /canteens 点位列表含五类型 type 字段（0-4，含外卖 AC01）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-R2</code></td><td>GET /dishes 列表带 rating_avg 数字字段（普通平均聚合口径）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-R3</code></td><td>GET /canteens/:id 详情含 type 与 avg_price 契约字段</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-R4</code></td><td>GET /stations/:id 窗口详情聚合完整</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-C1</code></td><td>GET /categories 返回品类聚合且含已知品类</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-C2</code></td><td>GET /dishes?category=热门品类 全部命中该品类</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-C3</code></td><td>GET /dishes?category=不存在品类 返回空列表</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-C4</code></td><td>GET /dishes?canteenId 组合筛选全部命中该点位</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-C5</code></td><td>不带筛选时默认分页正常（回归）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-S1</code></td><td>GET /search 返回点位/档口/菜品/用户四分组结构</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-S1b</code></td><td>GET /search 可按昵称搜到测试账号（用户可搜索）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-S2</code></td><td>GET /recommendations 返回 top 与 forYou 两块</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-D1</code></td><td>GET /dimensions?type=0 校内食堂适用维度含口味</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-D2</code></td><td>维度适用性校验：校内食堂对象提交 delivery 维度应 4xx 失败</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-D3</code></td><td>POST /reviews 新契约发布（dimensions 全 5 → reviewId/status），响应后自删清理</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-U1</code></td><td>POST /favorites 想吃收藏 + GET /me/favorites 回显</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-U2</code></td><td>POST /reviews/:id/vote 有用投票</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-U3</code></td><td>GET /notifications 通知列表</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-U4</code></td><td>POST /reports 提交举报</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-U5</code></td><td>GET /users/:id/follows 任意用户列表 + viewer_followed</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-A1</code></td><td>POST /ai/models 新增 + GET 回显（掩码/选中）+ DELETE 清理（r46 模型列表口径）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-A2</code></td><td>POST /ai/ask 未配置密钥走降级规则推荐（degraded=true 且有推荐/回答）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-P1</code></td><td>POST /points-submit 提交 → admin 列表可见 → 驳回闭环</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-M1</code></td><td>GET /admin/audit/pending 待人工队列结构（list/total）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-M2</code></td><td>机审 2 级敏感词转人工 → admin 处置驳回闭环（pass/fold/ban）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-M3</code></td><td>GET /admin/dashboard 看板 v2.0 契约（totals 六指标 + 三图表数据）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-X1</code></td><td>GET /auth/captcha 验证码结构 + 一次性校验</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-X2</code></td><td>POST /auth/login 缺验证码被拒</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-X3</code></td><td>GET /users/:id/profile 他人个人主页（公开）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-X4</code></td><td>POST /reviews/:id/like 点赞 toggle（likeCount 1↔0）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-X5</code></td><td>收藏 status 查询 + 显式 DELETE 取消</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-X6</code></td><td>GET /points 文档口径分页 + sort 校验 + /points/map 分组</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>IT-CLEAN</code></td><td>收尾：删除本次注册的临时账号及其派生数据</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+</tbody></table></div></details>
+<details ><summary><span class="dot" style="background:var(--ok)"></span>端到端验收（e2e-verify，三视口）<span class="sub">11 通过 / 0 失败</span><span class="bar"><i style="width:100.0%;background:var(--ok)"></i></span></summary><div class="inner"><table><thead><tr><th style="width:220px">编号</th><th>用例</th><th style="width:70px">结果</th><th>备注</th></tr></thead><tbody>
+<tr><td><code>E2E-M1</code></td><td>/map（→/search 地图态）渲染全部点位气泡标记</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>E2E-M2</code></td><td>点击标记气泡直接跳转 /canteen/:id</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>E2E-M3</code></td><td>/search?focus=1 直达聚焦该点位</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>E2E-M4</code></td><td>食区详情页「在地图上查看」回链 → /search?focus=</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>E2E-C1</code></td><td>首页就餐场景四格渲染（校内食堂/学生街/周边/外卖）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>E2E-C2</code></td><td>点击「学生街」场景 → /list?type=2 列表有卡片</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>E2E-C3</code></td><td>顶部搜索框 → /search 且初始无品类筛选</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>E2E-C4</code></td><td>顶栏「地图」入口跳转统一搜索页地图态</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>E2E-V-m375</code></td><td>375x812 首页/地图/搜索无横向溢出且无 JS 报错</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>E2E-V-t768</code></td><td>768x1024 首页/地图/搜索无横向溢出且无 JS 报错</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>E2E-V-d1280</code></td><td>1280x800 首页/地图/搜索无横向溢出且无 JS 报错</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+</tbody></table></div></details>
+<details ><summary><span class="dot" style="background:var(--ok)"></span>十轮全量验收（rounds-10）<span class="sub">107 通过 / 0 失败</span><span class="bar"><i style="width:100.0%;background:var(--ok)"></i></span></summary><div class="inner"><table><thead><tr><th style="width:220px">编号</th><th>用例</th><th style="width:70px">结果</th><th>备注</th></tr></thead><tbody>
+<tr><td><code>R1-01</code></td><td>评分默认 0 星全灰（测试记录第 1 条）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R1-02</code></td><td>搜索页只有一个搜索入口（第 9 条）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R1-03</code></td><td>地图页有搜索入口 + 四类筛选可点（第 10 条）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R1-04</code></td><td>点评圈热门与最新双口径排序（第 11 条）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R1-05</code></td><td>饮食目标多选 + 自定义忌口（第 12/15 条）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R1-06</code></td><td>MBTI 12 题 / 16 型 / 分享网址（第 12/13/14 条）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R1-07</code></td><td>转盘按当前角算目标、结果与指针一致（第 14 条）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R1-08</code></td><td>成就页使用真实统计（第 16 条）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R1-09</code></td><td>设置页账号安全走弹层、档口走独立页（第 17/18/19/20 条）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R1-10</code></td><td>档口入驻提交 submitType=3（第 18 条）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R1-11</code></td><td>宠物广场取真实总数，无 1207 假数据（第 4 条）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R1-12</code></td><td>20 张宠物表情均为透明 PNG（第 8 条）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R1-13</code></td><td>前端源码无 1207/1208/127 天等假数据常量</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R1-14</code></td><td>History 路由 + 档口入驻路由已注册</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R1-15</code></td><td>菜品卡展示价格单位与估算角标</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R1-16</code></td><td>任务中心领取后按 coin_balance 刷新</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R1-17</code></td><td>宠物页点亮天数取接口字段、无包子底部装饰（第 6/7 条）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R1-18</code></td><td>动态详情支持 p- 前缀并分流评论/点赞</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R1-19</code></td><td>我的页响应 ?dialog= 打开对应弹层（第 17 条）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R1-20</code></td><td>首页/点评/地图无页内假数据数组</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R2-00</code></td><td>重建验证库：init.sql 建表 + seed + beta-gaps</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R2-01</code></td><td>线上库 88 张表（含 r80 fzu_account 与 migration 001~010）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R2-02</code></td><td>全新库 init.sql 建表 88 张且空库</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R2-03</code></td><td>全新库 seed 结果与线上一致（68/78/184）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R2-04</code></td><td>迁移 007 幂等（重复执行不报错）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R2-05</code></td><td>回滚 007 幂等并可重新升级</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R2-06</code></td><td>线上库营业时间列与 60 条真实值</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R2-07</code></td><td>核心引用完整性（孤儿行 = 0）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R2-08</code></td><td>索引与唯一键规模（&gt;= 60 个索引）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R3-01</code></td><td>点位 68 / 档口 78 / 菜品 184（含外卖补充）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R3-02</code></td><td>全部 184 道为估算价，45 道带源码“估算演示价”标识</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R3-03</code></td><td>68 个点位坐标与新 PR 05_collected_map_locations.sql 一致（容差 1e-6）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R3-04</code></td><td>全部坐标落在旗山校区范围（26.0~26.1 / 119.1~119.25）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R3-05</code></td><td>真实营业时间 60 条 / 人均价 53 条</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R3-06</code></td><td>无伪造「默认档口」，档口名均为真实店名</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R3-07</code></td><td>real-data.json 自身口径正确，且库内 = JSON + beta-gaps 补充</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R3-08</code></td><td>API 菜品带 price_unit 与 is_estimated</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R3-09</code></td><td>无档口点位结构合理（4 食堂 + 6 门店）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R4-01</code></td><td>验证码接口返回 captchaId（DEBUG 回显 debugCode）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R4-02</code></td><td>注册参数校验（用户名/密码）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R4-03</code></td><td>注册成功并签发 JWT</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R4-04</code></td><td>重复用户名注册 → 409</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R4-05</code></td><td>错误密码登录 → 422</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R4-06</code></td><td>正确登录成功且可读取 /auth/me</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R4-07</code></td><td>未带 token 访问 /auth/me → 401</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R4-08</code></td><td>普通用户访问后台审核队列 → 403</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R4-09</code></td><td>管理员登录（admin）角色为 1</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R4-10</code></td><td>资料修改非法昵称 → 422</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R4-11</code></td><td>删除他人动态 → 403（越权防护）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R5-01</code></td><td>新账号点亮 1 天、金币 0、无道具</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R5-02</code></td><td>任务中心 12 条（6 每日 + 6 成长）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R5-03</code></td><td>无道具无金币时喂食被拒（不再死循环）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R5-04</code></td><td>首次签到成功并发放 1 个道具</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R5-05</code></td><td>喂食消耗道具并累计喂养次数</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R5-06</code></td><td>打卡/喂食任务可领取并加金币</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R5-07</code></td><td>重复领取同一任务 → 409</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R5-08</code></td><td>金币不足购买装扮 → 422</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R5-09</code></td><td>注入足额金币后购买装扮成功并扣费</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R5-10</code></td><td>已拥有装扮再次切换不再扣费</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R5-11</code></td><td>未拥有且金币不足装扮 → 422</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R5-12</code></td><td>全服福宝数 = 数据库真实计数</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R6-01</code></td><td>发布动态成功</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R6-02</code></td><td>推荐/最新列表均包含新动态</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R6-03</code></td><td>推荐与最新排序口径不同（人气优先 vs 时间优先）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R6-04</code></td><td>点赞为幂等切换，计数同步</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R6-05</code></td><td>评论写入并同步 comment_count</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R6-06</code></td><td>动态详情可读取作者与内容</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R6-07</code></td><td>删除本人动态成功且详情 404</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R7-01</code></td><td>全站点评流可读（hot/new）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R7-02</code></td><td>按维度分项打分发布点评成功</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R7-03</code></td><td>同一对象重复点评被拒（4xx）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R7-04</code></td><td>点评进入对象列表并刷新聚合摘要</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R7-05</code></td><td>点评点赞幂等切换</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R7-06</code></td><td>点评评论可写入并读取</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R7-07</code></td><td>缺对象的分项排序 → 422</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R7-08</code></td><td>删除本人点评后聚合回落</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R8-01</code></td><td>不存在资源统一 404</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R8-02</code></td><td>非法 id 格式 → 422</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R8-03</code></td><td>分页参数极端值被收敛（不 500）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R8-04</code></td><td>非法枚举参数 → 422</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R8-05</code></td><td>未登录写接口 → 401</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R8-06</code></td><td>档口入驻申请字段校验（手机号/店名）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R8-07</code></td><td>搜索关键词 SQL 注入无效</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R8-08</code></td><td>超长内容被截断/拒绝且不 500</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R8-09</code></td><td>XSS 载荷按纯文本存储</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R8-10</code></td><td>健康检查与未知路由</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R9-01</code></td><td>①评分默认灰色（0 星 + 未评分文案 + 灰度样式）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R9-02</code></td><td>②任务中心喂养闭环（打卡得道具 → 喂食成功）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R9-03</code></td><td>③收藏/分享任务进度随行为更新</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R9-04</code></td><td>④⑤⑥全服福宝数与点亮天数均为真实值（非 1207 / 127 天）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R9-05</code></td><td>⑦宠物页无「包子底托」装饰层</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R9-06</code></td><td>⑧表情透明抠图 + 装扮购买扣币（R5-09 实测）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R9-07</code></td><td>⑨搜索页仅一个搜索框（顶栏隐藏）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R9-08</code></td><td>⑩地图四类筛选与搜索框可用</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R9-09</code></td><td>⑪推荐流与最新流排序不同（R6-03 实测）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R9-10</code></td><td>⑫饮食目标多选 + MBTI 12 题</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R9-11</code></td><td>⑬MBTI 结果命名与 4 字母代码（16 型）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R9-12</code></td><td>⑭分享文案带测试网址（MBTI / 动态）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R9-13</code></td><td>⑮忌口支持自定义新增</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R9-14</code></td><td>⑯成就进度取真实统计</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R9-15</code></td><td>⑰设置-账号与安全跳转到我的页弹层</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R9-16</code></td><td>⑱档口入驻申请真实落库（待审核）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R9-17</code></td><td>⑲⑳设置分组不重复、举报记录单一入口</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R10-01</code></td><td>关键页面无未捕获 JS 异常</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R10-02</code></td><td>首页渲染真实口碑榜而非空壳</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>R10-03</code></td><td>移动端关键页横向不溢出（列表/点评圈/宠物）</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>C-01</code></td><td>删除测试账号及其全部关联数据</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+</tbody></table></div></details>
+<details ><summary><span class="dot" style="background:var(--ok)"></span>合并页/我的页定点回归（verify-consolidation）<span class="sub">27 通过 / 0 失败</span><span class="bar"><i style="width:100.0%;background:var(--ok)"></i></span></summary><div class="inner"><table><thead><tr><th style="width:220px">编号</th><th>用例</th><th style="width:70px">结果</th><th>备注</th></tr></thead><tbody>
+<tr><td><code>普通账号已登录</code></td><td></td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>管理员登录</code></td><td></td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>/cobuild</code></td><td>→ /contribute?type=point</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>/menu-collect</code></td><td>→ /contribute?type=dish</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>/vendor/apply</code></td><td>→ /contribute?type=vendor</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>切换「新点位」</code></td><td></td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>切换「新档口」</code></td><td></td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>切换「补菜品」</code></td><td></td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>切换「档口入驻」</code></td><td></td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>切换「信息纠错」</code></td><td></td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>只有一块「我的提交记录」</code></td><td></td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>工具区为两行</code></td><td></td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>行名正确</code></td><td></td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>第一行固定</code></td><td>4 个高频入口</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>第二行为分页结构</code></td><td></td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>分页圆点与页数一致</code></td><td></td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>点圆点可翻到第</code></td><td>2 页</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>/collection</code></td><td>使用 PageHeader</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>/drafts</code></td><td>使用 PageHeader</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>/follows</code></td><td>使用 PageHeader</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>--dur-fast</code></td><td>已定义</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>后台无「组件未注册」报错</code></td><td></td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>五个标签齐全</code></td><td></td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>/admin/audit</code></td><td>→ ?tab=audit</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>/admin/community</code></td><td>→ ?tab=content</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>/admin/governance</code></td><td>→ ?tab=reports</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>?tab=content</code></td><td>首屏即加载数据</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>单选组样式已生效</code></td><td></td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+<tr><td><code>无</code></td><td>JS 运行时错误</td><td><span class="badge b-ok">PASS</span></td><td></td></tr>
+</tbody></table></div></details>
+
+<h2>五、页面截图（Playwright 实拍）</h2><div class="shots"><figure><img src="screenshots/ui-admin-desktop.png" alt="ui-admin-desktop.png" loading="lazy"><figcaption>ui-admin-desktop.png</figcaption></figure>
+<figure><img src="screenshots/ui-ai-desktop.png" alt="ui-ai-desktop.png" loading="lazy"><figcaption>ui-ai-desktop.png</figcaption></figure>
+<figure><img src="screenshots/ui-detail-desktop.png" alt="ui-detail-desktop.png" loading="lazy"><figcaption>ui-detail-desktop.png</figcaption></figure>
+<figure><img src="screenshots/ui-home-desktop.png" alt="ui-home-desktop.png" loading="lazy"><figcaption>ui-home-desktop.png</figcaption></figure>
+<figure><img src="screenshots/ui-map-desktop.png" alt="ui-map-desktop.png" loading="lazy"><figcaption>ui-map-desktop.png</figcaption></figure>
+<figure><img src="screenshots/ui-me-desktop.png" alt="ui-me-desktop.png" loading="lazy"><figcaption>ui-me-desktop.png</figcaption></figure>
+<figure><img src="screenshots/ui-mobile-home.png" alt="ui-mobile-home.png" loading="lazy"><figcaption>ui-mobile-home.png</figcaption></figure>
+<figure><img src="screenshots/ui-mobile-search.png" alt="ui-mobile-search.png" loading="lazy"><figcaption>ui-mobile-search.png</figcaption></figure>
+<figure><img src="screenshots/ui-pet-desktop.png" alt="ui-pet-desktop.png" loading="lazy"><figcaption>ui-pet-desktop.png</figcaption></figure></div>
+
+<div class="foot">本报告由 <code>code/tests/report.mjs</code> 自动生成，数字来自真实运行结果；原始日志见 <code>report/logs/</code>，机器可读数据见 <code>report/report.json</code>。</div>
+</div></body></html>

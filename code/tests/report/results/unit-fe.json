@@ -1,0 +1,515 @@
+{
+  "key": "unit-fe",
+  "title": "前端纯工具单元测试（vitest）",
+  "layer": "单元",
+  "pass": 63,
+  "fail": 0,
+  "skip": 0,
+  "duration_ms": 1188,
+  "cases": [
+    {
+      "id": "filter-groups › ALL_TYPE_OPTIONS 覆盖五种点位类型",
+      "desc": "常量 ALL_TYPE_OPTIONS 覆盖五种点位类型",
+      "ok": true,
+      "msg": "",
+      "group": "filter-groups.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "filter-groups › SORT_OPTIONS 含综合/最新/热门/价格升降",
+      "desc": "常量 SORT_OPTIONS 含综合/最新/热门/价格升降",
+      "ok": true,
+      "msg": "",
+      "group": "filter-groups.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "filter-groups › 区间常量",
+      "desc": "常量 区间常量",
+      "ok": true,
+      "msg": "",
+      "group": "filter-groups.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "filter-groups › default_layout 含 7 个分组 key",
+      "desc": "常量 default_layout 含 7 个分组 key",
+      "ok": true,
+      "msg": "",
+      "group": "filter-groups.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "filter-groups › 接口缺字段时回落内置默认档位",
+      "desc": "normalize_presets 接口缺字段时回落内置默认档位",
+      "ok": true,
+      "msg": "",
+      "group": "filter-groups.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "filter-groups › 接口下发时按数值化归一",
+      "desc": "normalize_presets 接口下发时按数值化归一",
+      "ok": true,
+      "msg": "",
+      "group": "filter-groups.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "filter-groups › 默认含口味与忌口两组",
+      "desc": "default_keyword_groups 默认含口味与忌口两组",
+      "ok": true,
+      "msg": "",
+      "group": "filter-groups.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "filter-groups › 按默认布局顺序输出分组",
+      "desc": "build_filter_groups 按默认布局顺序输出分组",
+      "ok": true,
+      "msg": "",
+      "group": "filter-groups.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "filter-groups › 点位类型分组带「不限」且按当前值标记 on",
+      "desc": "build_filter_groups 点位类型分组带「不限」且按当前值标记 on",
+      "ok": true,
+      "msg": "",
+      "group": "filter-groups.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "filter-groups › 关键词分组按已选值标记 on 与 picked",
+      "desc": "build_filter_groups 关键词分组按已选值标记 on 与 picked",
+      "ok": true,
+      "msg": "",
+      "group": "filter-groups.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "filter-groups › 价格/评分区间：默认未选，偏离边界才算 picked",
+      "desc": "build_filter_groups 价格/评分区间：默认未选，偏离边界才算 picked",
+      "ok": true,
+      "msg": "",
+      "group": "filter-groups.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "filter-groups › 评分档位带数量后缀，且首项为「不限」",
+      "desc": "build_filter_groups 评分档位带数量后缀，且首项为「不限」",
+      "ok": true,
+      "msg": "",
+      "group": "filter-groups.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "filter-groups › 排序分组：综合不视为已选，其他值视为已选",
+      "desc": "build_filter_groups 排序分组：综合不视为已选，其他值视为已选",
+      "ok": true,
+      "msg": "",
+      "group": "filter-groups.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "filter-groups › 后台布局可改顺序 / 改名 / 隐藏分组",
+      "desc": "build_filter_groups 后台布局可改顺序 / 改名 / 隐藏分组",
+      "ok": true,
+      "msg": "",
+      "group": "filter-groups.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "filter-groups › 未传选项时至少仍有价格与评分两个区间分组",
+      "desc": "build_filter_groups 未传选项时至少仍有价格与评分两个区间分组",
+      "ok": true,
+      "msg": "",
+      "group": "filter-groups.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "format › SUBJECT_TYPE_NAME 覆盖 菜品/窗口/食堂",
+      "desc": "常量映射 SUBJECT_TYPE_NAME 覆盖 菜品/窗口/食堂",
+      "ok": true,
+      "msg": "",
+      "group": "format.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "format › CANTEEN_TYPE_NAME 覆盖五种点位类型（含外卖）",
+      "desc": "常量映射 CANTEEN_TYPE_NAME 覆盖五种点位类型（含外卖）",
+      "ok": true,
+      "msg": "",
+      "group": "format.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "format › REVIEW_STATUS 四种审核状态都有文案与类型",
+      "desc": "常量映射 REVIEW_STATUS 四种审核状态都有文案与类型",
+      "ok": true,
+      "msg": "",
+      "group": "format.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "format › 正常分数保留 1 位小数（字符串数字也兼容）",
+      "desc": "fmt_score 正常分数保留 1 位小数（字符串数字也兼容）",
+      "ok": true,
+      "msg": "",
+      "group": "format.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "format › null / undefined / 空串 / 0 / 负数 / 非数字 返回 —",
+      "desc": "fmt_score null / undefined / 空串 / 0 / 负数 / 非数字 返回 —",
+      "ok": true,
+      "msg": "",
+      "group": "format.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "format › ≥4.5 绿 / 3.5~4.5 橙 / <3.5 红",
+      "desc": "score_color ≥4.5 绿 / 3.5~4.5 橙 / <3.5 红",
+      "ok": true,
+      "msg": "",
+      "group": "format.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "format › cover_url：MinIO objectKey → /img/ 前缀",
+      "desc": "图片 URL 拼接 cover_url：MinIO objectKey → /img/ 前缀",
+      "ok": true,
+      "msg": "",
+      "group": "format.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "format › cover_url：preset: 前缀 → /preset-cover/ 静态 SVG",
+      "desc": "图片 URL 拼接 cover_url：preset: 前缀 → /preset-cover/ 静态 SVG",
+      "ok": true,
+      "msg": "",
+      "group": "format.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "format › cover_url / img_url：空值返回空串",
+      "desc": "图片 URL 拼接 cover_url / img_url：空值返回空串",
+      "ok": true,
+      "msg": "",
+      "group": "format.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "format › avatar_url：空 → 默认头像；绝对路径原样；裸 objectKey 补 /img/",
+      "desc": "图片 URL 拼接 avatar_url：空 → 默认头像；绝对路径原样；裸 objectKey 补 /img/",
+      "ok": true,
+      "msg": "",
+      "group": "format.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "format › 不足 6 位或空 → 0（未达）",
+      "desc": "pwd_strength 不足 6 位或空 → 0（未达）",
+      "ok": true,
+      "msg": "",
+      "group": "format.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "format › 弱 / 中 / 强三档",
+      "desc": "pwd_strength 弱 / 中 / 强三档",
+      "ok": true,
+      "msg": "",
+      "group": "format.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "format › PWD_STRENGTH_TEXT 与档位对齐",
+      "desc": "pwd_strength PWD_STRENGTH_TEXT 与档位对齐",
+      "ok": true,
+      "msg": "",
+      "group": "format.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "format › 空值或非法时间返回空串",
+      "desc": "time_ago 空值或非法时间返回空串",
+      "ok": true,
+      "msg": "",
+      "group": "format.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "format › 1 小时内 → 刚刚；24 小时内 → N 小时前；7 天内 → N 天前；更早 → M-D",
+      "desc": "time_ago 1 小时内 → 刚刚；24 小时内 → N 小时前；7 天内 → N 天前；更早 → M-D",
+      "ok": true,
+      "msg": "",
+      "group": "format.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "format › 兼容 YYYY-MM-DD HH:mm:ss 形态",
+      "desc": "time_ago 兼容 YYYY-MM-DD HH:mm:ss 形态",
+      "ok": true,
+      "msg": "",
+      "group": "format.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "pet-face › 投喂动画期间恒为 100",
+      "desc": "pet_satiety 饱腹度 投喂动画期间恒为 100",
+      "ok": true,
+      "msg": "",
+      "group": "pet-face.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "pet-face › 从未投喂 → 待机值 60",
+      "desc": "pet_satiety 饱腹度 从未投喂 → 待机值 60",
+      "ok": true,
+      "msg": "",
+      "group": "pet-face.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "pet-face › 未来时间（时钟偏差）→ 100",
+      "desc": "pet_satiety 饱腹度 未来时间（时钟偏差）→ 100",
+      "ok": true,
+      "msg": "",
+      "group": "pet-face.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "pet-face › 0h=100 → 6h=80 → 12h=60 → 24h=25 → 48h=0",
+      "desc": "pet_satiety 饱腹度 0h=100 → 6h=80 → 12h=60 → 24h=25 → 48h=0",
+      "ok": true,
+      "msg": "",
+      "group": "pet-face.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "pet-face › 分段线性：12~24h 与 24~48h 单调不增",
+      "desc": "pet_satiety 饱腹度 分段线性：12~24h 与 24~48h 单调不增",
+      "ok": true,
+      "msg": "",
+      "group": "pet-face.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "pet-face › 白天按饱腹度分档：满/开心/平静/撇嘴/生气/哭/飘魂/飘起",
+      "desc": "pet_state_key 表情状态机 白天按饱腹度分档：满/开心/平静/撇嘴/生气/哭/飘魂/飘起",
+      "ok": true,
+      "msg": "",
+      "group": "pet-face.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "pet-face › 夜间（22 点后）且饱腹度 55~75 → e-sleep；饱腹度 ≥90 仍 e-full；<55 不犯困",
+      "desc": "pet_state_key 表情状态机 夜间（22 点后）且饱腹度 55~75 → e-sleep；饱腹度 ≥90 仍 e-full；<55 不犯困",
+      "ok": true,
+      "msg": "",
+      "group": "pet-face.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "pet-face › 投喂动画期间直接 e-full",
+      "desc": "pet_state_key 表情状态机 投喂动画期间直接 e-full",
+      "ok": true,
+      "msg": "",
+      "group": "pet-face.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "pet-face › 每个状态都有中文标签",
+      "desc": "pet_state_key 表情状态机 每个状态都有中文标签",
+      "ok": true,
+      "msg": "",
+      "group": "pet-face.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "pet-face › base 状态用初始形象 /assets/pet/base.png，无版本串",
+      "desc": "pet_face_src / pet_badge_src / pet_look_src base 状态用初始形象 /assets/pet/base.png，无版本串",
+      "ok": true,
+      "msg": "",
+      "group": "pet-face.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "pet-face › 其他表情图带缓存版本串",
+      "desc": "pet_face_src / pet_badge_src / pet_look_src 其他表情图带缓存版本串",
+      "ok": true,
+      "msg": "",
+      "group": "pet-face.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "pet-face › 角标图路径按状态生成",
+      "desc": "pet_face_src / pet_badge_src / pet_look_src 角标图路径按状态生成",
+      "ok": true,
+      "msg": "",
+      "group": "pet-face.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "pet-face › 身份形象：有装扮显示装扮图，否则初始形象",
+      "desc": "pet_face_src / pet_badge_src / pet_look_src 身份形象：有装扮显示装扮图，否则初始形象",
+      "ok": true,
+      "msg": "",
+      "group": "pet-face.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "pet-face › 等级表覆盖 d1~d38 共 38 件",
+      "desc": "装扮解锁规则 等级表覆盖 d1~d38 共 38 件",
+      "ok": true,
+      "msg": "",
+      "group": "pet-face.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "pet-face › unlock_level_of：表中优先，否则回落后端 min_level / 1",
+      "desc": "装扮解锁规则 unlock_level_of：表中优先，否则回落后端 min_level / 1",
+      "ok": true,
+      "msg": "",
+      "group": "pet-face.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "pet-face › apply_unlock_rules：未拥有且等级不足才锁定；已拥有的不因掉级失效",
+      "desc": "装扮解锁规则 apply_unlock_rules：未拥有且等级不足才锁定；已拥有的不因掉级失效",
+      "ok": true,
+      "msg": "",
+      "group": "pet-face.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "pet-face › 默认参数不报错",
+      "desc": "装扮解锁规则 默认参数不报错",
+      "ok": true,
+      "msg": "",
+      "group": "pet-face.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "storage-asset-cache › save_json → load_json 往返",
+      "desc": "storage.js（localStorage JSON 读写） save_json → load_json 往返",
+      "ok": true,
+      "msg": "",
+      "group": "storage-asset-cache.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "storage-asset-cache › 键不存在返回 fallback",
+      "desc": "storage.js（localStorage JSON 读写） 键不存在返回 fallback",
+      "ok": true,
+      "msg": "",
+      "group": "storage-asset-cache.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "storage-asset-cache › 内容损坏（非法 JSON）返回 fallback 不抛错",
+      "desc": "storage.js（localStorage JSON 读写） 内容损坏（非法 JSON）返回 fallback 不抛错",
+      "ok": true,
+      "msg": "",
+      "group": "storage-asset-cache.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "storage-asset-cache › remove_key 删除后回落 fallback",
+      "desc": "storage.js（localStorage JSON 读写） remove_key 删除后回落 fallback",
+      "ok": true,
+      "msg": "",
+      "group": "storage-asset-cache.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "storage-asset-cache › Web 部署未注入构建变量时 ASSET_BASE / SITE_ORIGIN 为空",
+      "desc": "asset-base.js（资源根 / 站点根） Web 部署未注入构建变量时 ASSET_BASE / SITE_ORIGIN 为空",
+      "ok": true,
+      "msg": "",
+      "group": "storage-asset-cache.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "storage-asset-cache › 未配置资源根时 abs_url / asset_url 原样返回",
+      "desc": "asset-base.js（资源根 / 站点根） 未配置资源根时 abs_url / asset_url 原样返回",
+      "ok": true,
+      "msg": "",
+      "group": "storage-asset-cache.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "storage-asset-cache › site_url 以 / 开头路径拼站点根；非 / 开头自动补 /",
+      "desc": "asset-base.js（资源根 / 站点根） site_url 以 / 开头路径拼站点根；非 / 开头自动补 /",
+      "ok": true,
+      "msg": "",
+      "group": "storage-asset-cache.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "storage-asset-cache › site_origin 在无 window 时返回空串，不抛错",
+      "desc": "asset-base.js（资源根 / 站点根） site_origin 在无 window 时返回空串，不抛错",
+      "ok": true,
+      "msg": "",
+      "group": "storage-asset-cache.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "storage-asset-cache › page_version 初始为 0；invalidate_page 让目标页版本 +1",
+      "desc": "page-cache.js（keep-alive 页面缓存版本 / 滚动记忆） page_version 初始为 0；invalidate_page 让目标页版本 +1",
+      "ok": true,
+      "msg": "",
+      "group": "storage-asset-cache.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "storage-asset-cache › invalidate_page 不影响其他页面版本",
+      "desc": "page-cache.js（keep-alive 页面缓存版本 / 滚动记忆） invalidate_page 不影响其他页面版本",
+      "ok": true,
+      "msg": "",
+      "group": "storage-asset-cache.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "storage-asset-cache › save_scroll / get_scroll：按 fullPath 记忆，未记录返回 null，含 0",
+      "desc": "page-cache.js（keep-alive 页面缓存版本 / 滚动记忆） save_scroll / get_scroll：按 fullPath 记忆，未记录返回 null，含 0",
+      "ok": true,
+      "msg": "",
+      "group": "storage-asset-cache.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "storage-asset-cache › save_scroll 负数/小数归一为 0 与取整",
+      "desc": "page-cache.js（keep-alive 页面缓存版本 / 滚动记忆） save_scroll 负数/小数归一为 0 与取整",
+      "ok": true,
+      "msg": "",
+      "group": "storage-asset-cache.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "storage-asset-cache › 内部滚动容器：save_inner_scroll / get_inner_scroll 按路由+元素记录",
+      "desc": "page-cache.js（keep-alive 页面缓存版本 / 滚动记忆） 内部滚动容器：save_inner_scroll / get_inner_scroll 按路由+元素记录",
+      "ok": true,
+      "msg": "",
+      "group": "storage-asset-cache.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "storage-asset-cache › track_inner / snapshot_inner_scroll：不可见容器跳过、未连接元素被剔除",
+      "desc": "page-cache.js（keep-alive 页面缓存版本 / 滚动记忆） track_inner / snapshot_inner_scroll：不可见容器跳过、未连接元素被剔除",
+      "ok": true,
+      "msg": "",
+      "group": "storage-asset-cache.test.js",
+      "priority": "P1"
+    },
+    {
+      "id": "storage-asset-cache › snapshot_inner_scroll 会兜底扫描已滚动且可见的内部容器",
+      "desc": "page-cache.js（keep-alive 页面缓存版本 / 滚动记忆） snapshot_inner_scroll 会兜底扫描已滚动且可见的内部容器",
+      "ok": true,
+      "msg": "",
+      "group": "storage-asset-cache.test.js",
+      "priority": "P1"
+    }
+  ]
+}

@@ -43,7 +43,7 @@ const MYSQL_PWD = 'dafu_root_2026';
  * 数值均由实测库反查确认（2026-11-17）。
  */
 const BASE_DATA = {
-    tables: 37,          // init.sql（含 migration 001~010 并入）
+    tables: 88,          // init.sql（旧链 44 + db3 独有 44，见 init.sql 头部口径）
     canteen: 68,         // 60 真实采集 + 8 外卖配送点位
     station: 78,         // 70 真实采集 + 8 外卖档口
     dish: 184,           // 158 真实采集 + 26 外卖菜品
@@ -198,27 +198,38 @@ function rebuild_verify_db(db) {
  * @param {string} db - 目标库
  */
 function run_seed_in_backend(module_path, fn_name, db) {
-    /* 用文件而非 -e 内联，避免 shell 转义地狱。
-     * ⚠ 落点必须是系统临时目录：早期写在仓库内 .tmp-seed/ 且用完不清理，
-     *   每跑一次回归就在工作区留一个未跟踪目录，污染 git status、干扰时间戳重写等操作。
-     */
-    const tmp = path.join(os.tmpdir(), 'dafu-seed', `run_${fn_name}.js`);
-    fs.mkdirSync(path.dirname(tmp), { recursive: true });
-    fs.writeFileSync(tmp,
-        `require('${module_path}').${fn_name}()`
+    /* Go 后端镜像只含二进制、不带 Node 种子逻辑（见 deploy/deploy.md），
+     * 种子脚本要跑在独立的 dafu-seed 镜像里（Node 后端源码 + 种子脚本），
+     * 通过 dafu_default 网络连同一套 mysql/redis/minio，用 DB_NAME 指向验证库。
+     * 若本机没有 dafu-seed 镜像，则回退尝试在 dafu-backend 容器里直接跑（Node 回退版镜像可用）。 */
+    const envArgs = [
+        '-e', 'DB_HOST=mysql', '-e', 'DB_PORT=3306', '-e', 'DB_USER=root',
+        '-e', 'DB_PASSWORD=dafu_root_2026', '-e', `DB_NAME=${db}`,
+        '-e', 'REDIS_HOST=redis', '-e', 'REDIS_PORT=6379',
+        '-e', 'MINIO_HOST=minio', '-e', 'MINIO_PORT=9000',
+        '-e', 'MINIO_USER=dafu-minio', '-e', 'MINIO_PASSWORD=dafu-minio-2026',
+        '-e', 'MINIO_BUCKET=dafu-images', '-e', 'JWT_SECRET=dafu-jwt-secret-2026', '-e', 'TZ=Asia/Shanghai',
+    ];
+    const code = `require('${module_path}').${fn_name}()`
         + `.then(() => { console.log('OK'); process.exit(0); })`
-        + `.catch((e) => { console.error('ERR', e && e.message); process.exit(1); });`,
-        'utf8');
-    const dockerCp = execFileSync('docker', ['cp', tmp, `dafu-backend:/tmp/${fn_name}.js`], { encoding: 'utf8' });
-    void dockerCp;
-    const out = execFileSync(
+        + `.catch((e) => { console.error('ERR', e && e.message); process.exit(1); });`;
+    let hasSeed = false;
+    try {
+        execFileSync('docker', ['image', 'inspect', 'dafu-seed:v1.0-alpha'], { stdio: 'ignore' });
+        hasSeed = true;
+    } catch { /* 没有 seed 镜像 */ }
+    if (hasSeed) {
+        return execFileSync(
+            'docker',
+            ['run', '--rm', '--network', 'dafu_default', ...envArgs, 'dafu-seed:v1.0-alpha', 'node', '-e', code],
+            { encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] }
+        );
+    }
+    return execFileSync(
         'docker',
-        ['exec', '-e', `DB_NAME=${db}`, 'dafu-backend', 'node', `/tmp/${fn_name}.js`],
+        ['exec', ...envArgs, 'dafu-backend', 'node', '-e', code],
         { encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] }
     );
-    // 用完即删：临时脚本只在这一次 docker cp 里有意义
-    try { fs.rmSync(path.dirname(tmp), { recursive: true, force: true }); } catch { /* 忽略 */ }
-    return out;
 }
 
 /**
@@ -332,23 +343,23 @@ async function main() {
     });
 
     await case_it('R1-03', '地图页有搜索入口 + 四类筛选可点（第 10 条）', async () => {
-        const s = read_front('views/map-view.vue');
-        assert(/set_type/.test(s), '缺少 set_type（类型筛选切换）');
-        assert(/FILTERS/.test(s), '缺少筛选分组');
-        assert(/keyword/.test(s), '缺少关键词搜索');
-        // 四类筛选的标签必须齐（全部 / 食堂 / 学生街 / 周边）
-        const labels = (s.match(/label:\s*'([^']+)'/g) || []).map((x) => x.split("'")[1]);
-        for (const need of ['全部', '食堂', '学生街', '周边']) {
+        // 合仓后地图并入统一搜索页 search-view.vue（/map 重定向 /search 地图态）：
+        // 区域筛选 chip 由 AREAS + set_area 驱动（推荐/食堂/永嘉/学生街），搜索统一走全站弹窗。
+        const s = read_front('views/search-view.vue');
+        assert(/const AREAS = \[/.test(s), '缺少区域筛选 AREAS');
+        assert(/function set_area/.test(s), '缺少 set_area（类型筛选切换）');
+        assert(/open_search/.test(s), '缺少统一搜索入口 open_search');
+        const labels = (s.match(/\{ key: '[a-z]+', label: '([^']+)', type: /g) || []).map((x) => x.match(/label: '([^']+)'/)[1]);
+        for (const need of ['推荐', '食堂', '学生街']) {
             assert(labels.includes(need), `筛选分类缺少「${need}」（现有：${labels.join('/')}）`);
         }
-        // 关键词过滤必须真的参与可见点位计算
-        assert(/visible_pins/.test(s) && /hay\.includes\(kw\)/.test(s),
-            '关键词未参与点位过滤');
+        // 区域筛选必须真的参与地图标记计算
+        assert(/area_pins/.test(s) && /function set_area/.test(s), '区域筛选未参与地图标记计算');
     });
 
-    await case_it('R1-04', '点评圈推荐与最新双口径排序（第 11 条）', async () => {
+    await case_it('R1-04', '点评圈热门与最新双口径排序（第 11 条）', async () => {
         const s = read_front('views/circle-view.vue');
-        assert(/recommend_score/.test(s), '缺少推荐分');
+        assert(/key: 'hot'/.test(s) && /key: 'latest'/.test(s), '缺少热门/最新排序口径');
         assert(/p-\$\{/.test(s), '动态 id 需 p- 前缀');
     });
 
@@ -368,7 +379,7 @@ async function main() {
         const types = (s.match(/[A-Z]{4}/g) || []).length;
         assert(types >= 16, `16 型代码应至少出现 16 次，实际 ${types}`);
         assert(/share_url/.test(s), '缺少分享网址');
-        assert(/location\.origin/.test(s), '分享网址需带站点域名');
+        assert(/site_origin\(\)/.test(s), '分享网址需带站点域名（site_origin）');
         assert(/\/ai\/mbti/.test(s), '分享应指向 /ai/mbti');
     });
 
@@ -376,7 +387,7 @@ async function main() {
         const s = read_front('views/wheel-view.vue');
         assert(/const cur = \(\(deg\.value % 360\) \+ 360\) % 360/.test(s), '缺少当前角度归一');
         assert(/const target = \(\(360 - seg \* SEG\.value\) % 360 \+ 360\) % 360/.test(s), '缺少目标角度计算');
-        assert(/load_real_items/.test(s), '轮盘需取真实菜品');
+        assert(/load_rank_items/.test(s), '轮盘需取真实榜单菜品');
         assert(/api_content/.test(s), '轮盘应调用真实接口');
     });
 
@@ -390,14 +401,16 @@ async function main() {
     await case_it('R1-09', '设置页账号安全走弹层、档口走独立页（第 17/18/19/20 条）', async () => {
         const s = read_front('views/settings-view.vue');
         assert(/dialog: kind/.test(s), '账号安全应通过 ?dialog= 打开弹层');
-        assert(/\/vendor\/apply/.test(s), '缺少档口入驻入口');
+        assert(/\/contribute/.test(s) && /type: 'vendor'/.test(s), '缺少档口入驻入口（/contribute?type=vendor）');
         const report_blocks = (s.match(/举报记录/g) || []).length;
         assert(report_blocks <= 1, `举报记录分组不应重复，实际 ${report_blocks}`);
     });
 
-    await case_it('R1-10', '档口入驻页提交 submitType=3（第 18 条）', async () => {
-        const s = read_front('views/vendor-apply-view.vue');
-        assert(/submitType: 3/.test(s), '缺少 submitType: 3');
+    await case_it('R1-10', '档口入驻提交 submitType=3（第 18 条）', async () => {
+        // 合仓后三个旧页（/cobuild /menu-collect /vendor/apply）合并为 contribute-view.vue，
+        // 按 KIND_BY_KEY[kind].submit 分派 submitType：vendor → 3
+        const s = read_front('views/contribute-view.vue');
+        assert(/key: 'vendor', name: '档口入驻', submit: 3/.test(s), '缺少 submitType: 3（vendor 档口入驻）');
         assert(/submit_point/.test(s), '缺少提交接口');
         assert(/1\\d\{10\}/.test(s) || /test\(phone\)/.test(s), '缺少手机号校验');
     });
@@ -473,7 +486,7 @@ async function main() {
         assert(/\^p-\\d\+/.test(s), '缺少 p- 动态 id 识别');
         assert(/api_post\.comments/.test(s), '缺少动态评论接口');
         assert(/api_review\.comments/.test(s), '缺少点评评论接口');
-        assert(/location\.origin/.test(s), '分享链接需带域名');
+        assert(/site_origin\(\)/.test(s), '分享链接需带域名（site_origin）');
     });
 
     await case_it('R1-19', '我的页响应 ?dialog= 打开对应弹层（第 17 条）', async () => {
@@ -486,8 +499,9 @@ async function main() {
         const home = read_front('views/home-view.vue');
         assert(!/MOCK|FAKE_/.test(home), '首页不应有 MOCK 数据');
         assert(/rec-empty/.test(home), '无数据应有空态');
-        const map = read_front('views/map-view.vue');
-        assert(!/MOCK|FAKE_/.test(map), '地图不应有 MOCK 数据');
+        // 地图并入统一搜索页：搜索页/地图态同样不得含假数据数组
+        const search = read_front('views/search-view.vue');
+        assert(!/MOCK|FAKE_/.test(search), '搜索/地图页不应有 MOCK 数据');
     });
 
     /* ---------- R2 数据库结构与迁移 ---------- */
@@ -860,13 +874,12 @@ async function main() {
         assert(r.status >= 400 && r.status < 500, `喂食状态 ${r.status}`);
     });
 
-    await case_it('R5-04', '首次打卡成功并发放 1 个道具', async () => {
-        const canteens = await api_get('/canteens');
-        assert(canteens.length > 0, '无点位');
-        const r = await req('POST', '/checkin', { canteenId: canteens[0].id }, token);
-        assert_eq(r.status, 200, `打卡状态（${JSON.stringify(r.body).slice(0, 160)}）`);
+    await case_it('R5-04', '首次签到成功并发放 1 个道具', async () => {
+        // Go 版口径：喂食道具由「每日签到」发放（POST /signin）；打卡是独立行为（不直接发道具）
+        const r = await req('POST', '/signin', {}, token);
+        assert_eq(r.status, 200, `签到状态（${JSON.stringify(r.body).slice(0, 160)}）`);
         const pet = await api_get('/me/pet', token);
-        assert(pet.props >= 1, `打卡后道具应 >=1，实际 ${pet.props}`);
+        assert(pet.props >= 1, `签到后道具应 >=1，实际 ${pet.props}`);
     });
 
     await case_it('R5-05', '喂食消耗道具并累计喂养次数', async () => {
@@ -1308,12 +1321,13 @@ async function main() {
         assert(desk.pill_search === false, '桌面端页面内胶囊搜索应隐藏（避免重复）');
         assert_eq(desk.visible_total, 1, '桌面端可见搜索入口数');
 
-        // 移动端：顶栏整条隐藏，页面内胶囊可见 → 合计 1
+        // 移动端：整条顶栏不渲染（v-if show_topbar），页面内胶囊可见 → 合计 1
         const m = await browser.newPage({ viewport: { width: 390, height: 844 } });
         await m.goto(`${BASE}/search`, { waitUntil: 'networkidle', timeout: 30000 });
         await m.waitForTimeout(500);
         const mob = await count_entries(m);
-        assert(mob.topbar_display === 'none', '移动端搜索页顶栏应隐藏（fullbleed）');
+        assert(mob.topbar_display === 'none' || mob.topbar_display === null,
+            `移动端搜索页顶栏应隐藏（fullbleed），实际 display=${mob.topbar_display}`);
         assert(mob.pill_search === true, '移动端页面内胶囊搜索应可见');
         assert_eq(mob.visible_total, 1, '移动端可见搜索入口数');
 
@@ -1324,11 +1338,11 @@ async function main() {
     });
 
     await case_it('R9-08', '⑩地图四类筛选与搜索框可用', async () => {
-        const s = read_front('views/map-view.vue');
-        assert(/FILTERS/.test(s) && /set_type/.test(s) && /keyword/.test(s), '地图筛选/搜索缺失');
-        // 筛选分类必须是四类且齐
-        const labels = (s.match(/label:\s*'([^']+)'/g) || []).map((x) => x.split("'")[1]);
-        for (const need of ['全部', '食堂', '学生街', '周边']) {
+        // 地图并入统一搜索页 search-view.vue：区域 chip 由 AREAS 驱动（推荐/食堂/永嘉/学生街）
+        const s = read_front('views/search-view.vue');
+        assert(/const AREAS = \[/.test(s) && /function set_area/.test(s) && /open_search/.test(s), '地图筛选/搜索缺失');
+        const labels = (s.match(/\{ key: '[a-z]+', label: '([^']+)', type: /g) || []).map((x) => x.match(/label: '([^']+)'/)[1]);
+        for (const need of ['推荐', '食堂', '学生街']) {
             assert(labels.includes(need), `筛选分类缺少「${need}」`);
         }
         // 接口层：区域数组 + 点位坐标完整
@@ -1344,20 +1358,20 @@ async function main() {
         const browser = await chromium.launch({ executablePath: exe, headless: true });
         const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
         await page.goto(`${BASE}/map`, { waitUntil: 'networkidle', timeout: 30000 });
-        await page.waitForSelector('.legend .legend-chip', { timeout: 10000 });
+        await page.waitForSelector('.pill-chips .pill-chip', { timeout: 10000 });
         await page.waitForTimeout(500);
         const before = await page.evaluate(() => ({
-            chips: document.querySelectorAll('.legend .legend-chip').length,
+            chips: document.querySelectorAll('.pill-chips .pill-chip').length,
             pins: document.querySelectorAll('.tmap-pin').length,
-            on: document.querySelector('.legend-chip.on')?.innerText.replace(/\s+/g, ' ').trim() || '',
+            on: document.querySelector('.pill-chip.on')?.innerText.replace(/\s+/g, ' ').trim() || '',
         }));
         assert_eq(before.chips, 4, '地图筛选 chip 数');
         assert(before.pins >= 60, `地图初始标记应 >=60，实际 ${before.pins}`);
-        await page.click('.legend-chip:has-text("食堂")');
+        await page.click('.pill-chip:has-text("食堂")');
         await page.waitForTimeout(700);
         const after = await page.evaluate(() => ({
             pins: document.querySelectorAll('.tmap-pin').length,
-            on: document.querySelector('.legend-chip.on')?.innerText.replace(/\s+/g, ' ').trim() || '',
+            on: document.querySelector('.pill-chip.on')?.innerText.replace(/\s+/g, ' ').trim() || '',
         }));
         assert(after.on.includes('食堂'), `筛选选中态未切到食堂（当前 ${after.on}）`);
         assert(after.pins < before.pins && after.pins > 0,
@@ -1385,10 +1399,11 @@ async function main() {
     });
 
     await case_it('R9-12', '⑭分享文案带测试网址（MBTI / 动态）', async () => {
+        // 分享网址统一走 utils/asset-base 的 site_origin()（Web 端取 location.origin，App 内取构建注入的线上站点）
         const mbti = read_front('views/mbti-view.vue');
-        assert(/location\.origin/.test(mbti) && /\/ai\/mbti/.test(mbti), 'MBTI 分享网址缺失');
+        assert(/(site_origin|location\.origin)/.test(mbti) && /\/ai\/mbti/.test(mbti), 'MBTI 分享网址缺失');
         const post = read_front('views/post-detail-view.vue');
-        assert(/location\.origin/.test(post) && /\/post\//.test(post), '动态分享网址缺失');
+        assert(/(site_origin|location\.origin)/.test(post) && /\/post\//.test(post), '动态分享网址缺失');
     });
 
     await case_it('R9-13', '⑮忌口支持自定义新增', async () => {
@@ -1431,7 +1446,7 @@ async function main() {
         assert((s.match(/举报记录/g) || []).length <= 1, '举报记录重复');
         const groups = (s.match(/class="card group/g) || []).length;
         assert(groups >= 3, `设置分组过少 ${groups}`);
-        assert(/\/vendor\/apply/.test(s), '档口入口缺失');
+        assert(/\/contribute/.test(s) && /type: 'vendor'/.test(s), '档口入口缺失（/contribute?type=vendor）');
     });
 
     /* ---------- R10 浏览器运行时 / 响应式 ---------- */
@@ -1476,31 +1491,30 @@ async function main() {
         const browser = await chromium.launch({ executablePath: exe, headless: true });
         const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
         await page.goto(`${BASE}/`, { waitUntil: 'networkidle', timeout: 30000 });
+        await page.waitForSelector('.scene-card', { timeout: 10000 });
         await page.waitForTimeout(600);
-        const text = await page.innerText('body');
-        assert(text.includes('热门档口'), '缺少热门档口');
-
-        const rank = await page.evaluate(() => {
-            const chips = Array.from(document.querySelectorAll('.rank-grid .rank-chip')).map((c) => ({
-                name: (c.querySelector('.chip-name')?.textContent || '').trim(),
-                board: (c.querySelector('.rank-right .bd')?.textContent || '').trim(),
-                rank: (c.querySelector('.rank-right .rank-no')?.textContent || '').trim(),
-            }));
-            return {
-                grid: !!document.querySelector('.rank-grid'),
-                chips,
-                panel_head: (document.querySelector('.combo-panel .panel-head b')?.textContent || '').trim(),
-                empty_state: !!document.querySelector('.combo-panel .rec-empty'),
-            };
-        });
-        assert(rank.grid, '缺少口碑榜卡片网格（.rank-grid）');
-        assert(!rank.empty_state, '口碑榜为空壳（命中空态文案，接口无数据）');
-        assert(rank.chips.length >= 3, `口碑榜卡片应 >=3 张，实际 ${rank.chips.length}`);
-        for (const c of rank.chips) {
-            assert(c.name.length > 0, '口碑榜卡片缺少名称');
-            assert(c.board.length > 0, `口碑榜卡片「${c.name}」缺少所属榜单标注`);
-            assert(/第\s*\d+\s*名/.test(c.rank), `口碑榜卡片「${c.name}」缺少名次（实为「${c.rank}」）`);
-        }
+        // 默认「菜品」栏：为你推荐 + 热门推荐（真实接口）
+        const dish_cards = await page.locator('.dishcard').count();
+        assert(dish_cards >= 6, `首页菜品卡应 >=6 张，实际 ${dish_cards}`);
+        // 切到「榜单」栏，再选「总」周期（种子评价早于近 7 天，日/周榜为空属数据窗口正常现象）
+        await page.locator('.seg [role=tab]', { hasText: '榜单' }).click();
+        await page.waitForTimeout(400);
+        await page.locator('.cycle span', { hasText: '总' }).click();
+        await page.waitForTimeout(900);
+        const rank = await page.evaluate(() => ({
+            first: (document.querySelector('.rank-list .rank-first .r-main b')?.textContent || '').trim(),
+            first_score: (document.querySelector('.rank-list .rank-first .r-score')?.textContent || '').trim(),
+            rest: document.querySelectorAll('.rank-list .rank-row').length,
+            boards: Array.from(document.querySelectorAll('.boards span')).map((x) => x.textContent.trim()),
+            cycles: Array.from(document.querySelectorAll('.cycle span')).map((x) => x.textContent.trim()),
+            empty: !!document.querySelector('.rec-empty'),
+        }));
+        assert(!rank.empty, '榜单为空壳（命中空态文案，接口无数据）');
+        assert(rank.first.length > 0, '榜单第一名缺少名称');
+        assert(rank.first_score.length > 0, '榜单第一名缺少分数');
+        assert(rank.rest >= 2, `榜单应有 >=3 行，实际 1+${rank.rest}`);
+        assert(rank.boards.length === 3, `榜单维度应 3 个，实际 ${rank.boards.join('/')}`);
+        assert(rank.cycles.length === 4, `榜单周期应 4 个，实际 ${rank.cycles.join('/')}`);
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         await browser.close();
         assert(overflow <= 2, `移动端横向溢出 ${overflow}px`);

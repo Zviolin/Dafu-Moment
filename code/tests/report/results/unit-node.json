@@ -1,0 +1,227 @@
+{
+  "key": "unit-node",
+  "title": "Node 回退版单元测试（node --test）",
+  "layer": "单元",
+  "pass": 27,
+  "fail": 0,
+  "skip": 0,
+  "duration_ms": 146,
+  "cases": [
+    {
+      "id": "node-1",
+      "desc": "assert: 条件不成立时抛出 422",
+      "ok": true,
+      "msg": "",
+      "group": "Node 回退版",
+      "priority": "P1"
+    },
+    {
+      "id": "node-2",
+      "desc": "assert: 条件成立时静默通过",
+      "ok": true,
+      "msg": "",
+      "group": "Node 回退版",
+      "priority": "P1"
+    },
+    {
+      "id": "node-3",
+      "desc": "assert_star: 只接受 1-5 的整数",
+      "ok": true,
+      "msg": "",
+      "group": "Node 回退版",
+      "priority": "P1"
+    },
+    {
+      "id": "node-4",
+      "desc": "assert_str: 拒绝空串和超长，返回值会 trim",
+      "ok": true,
+      "msg": "",
+      "group": "Node 回退版",
+      "priority": "P1"
+    },
+    {
+      "id": "node-5",
+      "desc": "page_int: 非法值回落默认值",
+      "ok": true,
+      "msg": "",
+      "group": "Node 回退版",
+      "priority": "P1"
+    },
+    {
+      "id": "node-6",
+      "desc": "dfa: 未建词库时原样返回，不误伤",
+      "ok": true,
+      "msg": "",
+      "group": "Node 回退版",
+      "priority": "P1"
+    },
+    {
+      "id": "node-7",
+      "desc": "dfa: 命中后打码，且命中词被替换为等长星号",
+      "ok": true,
+      "msg": "",
+      "group": "Node 回退版",
+      "priority": "P1"
+    },
+    {
+      "id": "node-8",
+      "desc": "dfa: 大小写不敏感",
+      "ok": true,
+      "msg": "",
+      "group": "Node 回退版",
+      "priority": "P1"
+    },
+    {
+      "id": "node-9",
+      "desc": "dfa: 同一段文本多个敏感词全部命中",
+      "ok": true,
+      "msg": "",
+      "group": "Node 回退版",
+      "priority": "P1"
+    },
+    {
+      "id": "node-10",
+      "desc": "dfa: 取最长匹配（不因短词命中而漏掉长词）",
+      "ok": true,
+      "msg": "",
+      "group": "Node 回退版",
+      "priority": "P1"
+    },
+    {
+      "id": "node-11",
+      "desc": "dfa: 空文本与 null 不崩",
+      "ok": true,
+      "msg": "",
+      "group": "Node 回退版",
+      "priority": "P1"
+    },
+    {
+      "id": "node-12",
+      "desc": "guard: 无敏感词 → 直接发布（status=0）",
+      "ok": true,
+      "msg": "",
+      "group": "Node 回退版",
+      "priority": "P1"
+    },
+    {
+      "id": "node-13",
+      "desc": "guard: 1 级词 → 打码后直接发布（status=0）",
+      "ok": true,
+      "msg": "",
+      "group": "Node 回退版",
+      "priority": "P1"
+    },
+    {
+      "id": "node-14",
+      "desc": "guard: 2 级词 → 转人工（status=1）",
+      "ok": true,
+      "msg": "",
+      "group": "Node 回退版",
+      "priority": "P1"
+    },
+    {
+      "id": "node-15",
+      "desc": "guard: 3 级词 → 转人工（status=1）",
+      "ok": true,
+      "msg": "",
+      "group": "Node 回退版",
+      "priority": "P1"
+    },
+    {
+      "id": "node-16",
+      "desc": "guard: 同时命中 1 级和 2 级 → 转人工（取最严）",
+      "ok": true,
+      "msg": "",
+      "group": "Node 回退版",
+      "priority": "P1"
+    },
+    {
+      "id": "node-17",
+      "desc": "guard: 空输入不崩",
+      "ok": true,
+      "msg": "",
+      "group": "Node 回退版",
+      "priority": "P1"
+    },
+    {
+      "id": "node-18",
+      "desc": "err: 每个工厂产出的 HTTP 码与业务码正确",
+      "ok": true,
+      "msg": "",
+      "group": "Node 回退版",
+      "priority": "P1"
+    },
+    {
+      "id": "node-19",
+      "desc": "err.conflict: 可携带业务数据",
+      "ok": true,
+      "msg": "",
+      "group": "Node 回退版",
+      "priority": "P1"
+    },
+    {
+      "id": "node-20",
+      "desc": "ok: 成功响应信封",
+      "ok": true,
+      "msg": "",
+      "group": "Node 回退版",
+      "priority": "P1"
+    },
+    {
+      "id": "node-21",
+      "desc": "secret-box: 加密后可正确解密",
+      "ok": true,
+      "msg": "",
+      "group": "Node 回退版",
+      "priority": "P1"
+    },
+    {
+      "id": "node-22",
+      "desc": "secret-box: 同一明文两次加密结果不同（随机 IV）",
+      "ok": true,
+      "msg": "",
+      "group": "Node 回退版",
+      "priority": "P1"
+    },
+    {
+      "id": "node-23",
+      "desc": "secret-box: 密文被篡改时解密返回空串（不抛，走降级）",
+      "ok": true,
+      "msg": "",
+      "group": "Node 回退版",
+      "priority": "P1"
+    },
+    {
+      "id": "node-24",
+      "desc": "secret-box: 翻转密文体任意一字节同样解不开",
+      "ok": true,
+      "msg": "",
+      "group": "Node 回退版",
+      "priority": "P1"
+    },
+    {
+      "id": "node-25",
+      "desc": "secret-box: 空值原样返回，不崩",
+      "ok": true,
+      "msg": "",
+      "group": "Node 回退版",
+      "priority": "P1"
+    },
+    {
+      "id": "node-26",
+      "desc": "secret-box: 换主密钥后旧密文解不开（安全属性）",
+      "ok": true,
+      "msg": "",
+      "group": "Node 回退版",
+      "priority": "P1"
+    },
+    {
+      "id": "node-27",
+      "desc": "logger: 能取到带前缀的 logger，且不崩",
+      "ok": true,
+      "msg": "",
+      "group": "Node 回退版",
+      "priority": "P1"
+    }
+  ]
+}

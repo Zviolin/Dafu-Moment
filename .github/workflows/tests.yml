@@ -1,0 +1,143 @@
+name: tests
+
+# 大福食刻 · 自动化测试 CI
+# 触发：push / pull_request（只跑与代码、测试、构建相关的路径）
+# 作业：
+#   1. unit         —— 离线单元层：Go gofmt/build/vet/test、Node 回退版 npm test、前端 vitest、前端 verify:ui + build
+#   2. integration  —— 起完整 compose 栈（mysql/redis/minio/matting/backend/frontend）+ 种子，跑接口/并发/UI 套件并上传报告
+on:
+  push:
+    paths:
+      - 'code/**'
+      - '.github/workflows/tests.yml'
+  pull_request:
+    paths:
+      - 'code/**'
+      - '.github/workflows/tests.yml'
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    name: 单元层（Go / Node / 前端）
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: code/go-backend/go.mod
+          cache-dependency-path: code/go-backend/go.sum
+
+      - name: Go fmt / build / vet / test
+        working-directory: code/go-backend
+        run: |
+          unformatted="$(gofmt -l ./cmd ./internal)"
+          if [ -n "$unformatted" ]; then echo "以下文件未 gofmt："; echo "$unformatted"; exit 1; fi
+          go build ./...
+          go vet ./...
+          go test -count=1 ./...
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Node 回退版单元测试
+        working-directory: code/backend
+        run: node --test test/
+
+      - name: 前端依赖 + verify:ui + build
+        working-directory: code/frontend
+        run: |
+          npm ci --registry=https://registry.npmmirror.com
+          npm run verify:ui
+          npm run build
+
+      - name: 前端纯工具单元测试（vitest）
+        working-directory: code/tests
+        run: |
+          npm ci
+          npx vitest run
+
+  integration:
+    name: 集成层（compose 全栈 + 接口/并发/UI）
+    runs-on: ubuntu-latest
+    needs: unit
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 准备 .env（测试环境：DEBUG=true 仅用于验证码明文）
+        working-directory: code
+        run: |
+          cp .env.example .env
+          sed -i 's/^DEBUG=.*/DEBUG=true/' .env || true
+          echo "DEBUG=true" >> .env
+
+      - name: 启动 compose 栈（matting 用轻量模型跳过模型下载；无 Key 走 AI 降级）
+        working-directory: code
+        run: |
+          DOCKER_BUILDKIT=0 docker compose up -d --build mysql redis minio backend frontend
+          for i in $(seq 1 60); do
+            if curl -fsS --max-time 3 http://localhost:8095/api/health >/dev/null 2>&1; then break; fi
+            sleep 3
+          done
+          curl -fsS http://localhost:8095/api/health
+
+      - name: 导入种子数据（dafu-seed 镜像一次性执行）
+        working-directory: code
+        run: |
+          DOCKER_BUILDKIT=0 docker build -t dafu-seed:ci ./backend
+          docker run --rm --network dafu_default \
+            -e DB_HOST=mysql -e DB_PORT=3306 -e DB_USER=root -e DB_PASSWORD=dafu_root_2026 -e DB_NAME=dafu \
+            -e REDIS_HOST=redis -e REDIS_PORT=6379 -e MINIO_HOST=minio -e MINIO_PORT=9000 \
+            -e MINIO_USER=dafu-minio -e MINIO_PASSWORD=dafu-minio-2026 -e MINIO_BUCKET=dafu-images \
+            -e JWT_SECRET=dafu-jwt-secret-2026 -e TZ=Asia/Shanghai \
+            dafu-seed:ci node src/seed-cli.js
+
+      - name: 安装测试依赖 + Playwright chromium
+        working-directory: code/tests
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: 接口 / 并发 / UI 套件 + 统一报告
+        working-directory: code/tests
+        env:
+          LB_BASE: http://localhost:8095
+        run: |
+          node full-smoke.mjs || true
+          node api-integration.test.mjs || true
+          node api-negative.test.mjs || true
+          node concurrency.test.mjs || true
+          node ui-smoke.test.mjs || true
+          node report.mjs --no-unit
+
+      - name: 上传测试报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: |
+            code/tests/report/report.html
+            code/tests/report/report.json
+            code/tests/report/SUMMARY.md
+            code/tests/report/results/
+            code/tests/report/logs/
+            code/tests/report/screenshots/
+          if-no-files-found: warn
+
+      - name: 失败时输出容器日志
+        if: failure()
+        working-directory: code
+        run: docker compose logs --tail 200 backend frontend mysql || true

@@ -78,9 +78,14 @@ export function cleanup_fixtures(opts) {
         const uids = user_ids.join(',');
         for (const t of ['post_like', 'post_comment', 'post', 'check_in', 'favorite', 'favorite_group',
             'feed_record', 'journal', 'notification', 'task_claim', 'coin_transaction',
-            'ai_conversation', 'user_dress', 'sticker', 'pet', 'fzu_account']) {
+            'ai_conversation', 'user_dress', 'sticker', 'pet', 'fzu_account',
+            'review_like', 'review_vote', 'review_reply', 'user_signin', 'draft', 'ai_model',
+            'privacy_setting', 'taste_profile', 'dietary_profile', 'diet_plan', 'user_achievement',
+            'search_history', 'browse_event', 'footprint', 'recommendation', 'preference_analysis',
+            'campus_auth', 'review_appeal']) {
             sql_exec(`DELETE FROM dafu.${t} WHERE user_id IN (${uids});`);
         }
+        sql_exec(`DELETE FROM dafu.follow_relation WHERE follower_id IN (${uids}) OR followee_id IN (${uids});`);
         sql_exec(`DELETE FROM dafu.point_submit WHERE submitter_id IN (${uids});`);
         // 举报记录：按举报人回收（被举报对象可能是真实点位，不能按对象删）
         sql_exec(`DELETE FROM dafu.report WHERE reporter_id IN (${uids});`);
@@ -141,6 +146,13 @@ export function cleanup_orphans() {
         ['report', 'reporter_id'],
         ['point_submit', 'submitter_id'],
         ['station_post', 'author_id'],
+        ['review_vote', 'user_id'],
+        ['user_signin', 'user_id'],
+        ['draft', 'user_id'],
+        ['ai_model', 'user_id'],
+        ['privacy_setting', 'user_id'],
+        ['taste_profile', 'user_id'],
+        ['user_achievement', 'user_id'],
     ];
     for (const [table, col] of rules) {
         const n = sql_exec(

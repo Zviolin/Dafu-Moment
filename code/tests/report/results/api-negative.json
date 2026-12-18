@@ -1,0 +1,381 @@
+{
+  "key": "api-negative",
+  "title": "接口异常路径与安全（负向集成）",
+  "layer": "API",
+  "base": "http://localhost:8095",
+  "started_at": "2026-12-18T06:57:37.589Z",
+  "duration_ms": 16880,
+  "pass": 46,
+  "fail": 0,
+  "skip": 0,
+  "cases": [
+    {
+      "id": "AUTH-NEG-001",
+      "desc": "未带 token 访问受保护接口统一 401/40101",
+      "group": "认证",
+      "priority": "P0",
+      "ok": true,
+      "ms": 17
+    },
+    {
+      "id": "AUTH-NEG-002",
+      "desc": "伪造/非法 JWT 视为未登录 → 401/40101",
+      "group": "认证",
+      "priority": "P0",
+      "ok": true,
+      "ms": 3
+    },
+    {
+      "id": "AUTH-NEG-003",
+      "desc": "登录缺验证码 / 验证码错误 / 验证码重放 均被拒",
+      "group": "认证",
+      "priority": "P0",
+      "ok": true,
+      "ms": 6
+    },
+    {
+      "id": "AUTH-NEG-004",
+      "desc": "密码错误登录 → 422/40001 且不返回 token",
+      "group": "认证",
+      "priority": "P0",
+      "ok": true,
+      "ms": 50
+    },
+    {
+      "id": "AUTH-NEG-005",
+      "desc": "注册参数校验：用户名过短/含非法字符、密码过短、重复用户名",
+      "group": "认证",
+      "priority": "P0",
+      "ok": true,
+      "ms": 376
+    },
+    {
+      "id": "AUTH-NEG-006",
+      "desc": "GET /auth/captcha 返回 SVG 验证码结构",
+      "group": "认证",
+      "priority": "P1",
+      "ok": true,
+      "ms": 2
+    },
+    {
+      "id": "AUTHZ-001",
+      "desc": "普通用户访问管理后台接口 → 403/40301",
+      "group": "权限",
+      "priority": "P0",
+      "ok": true,
+      "ms": 11
+    },
+    {
+      "id": "AUTHZ-002",
+      "desc": "越权删除/修改他人动态 → 403 或 404（不泄露也不生效）",
+      "group": "权限",
+      "priority": "P0",
+      "ok": true,
+      "ms": 25
+    },
+    {
+      "id": "AUTHZ-003",
+      "desc": "越权删除他人评价 → 404（归属过滤）；本人可删",
+      "group": "权限",
+      "priority": "P0",
+      "ok": true,
+      "ms": 41
+    },
+    {
+      "id": "AUTHZ-004",
+      "desc": "不能关注/取关自己 → 422/40001",
+      "group": "权限",
+      "priority": "P1",
+      "ok": true,
+      "ms": 4
+    },
+    {
+      "id": "AUTHZ-005",
+      "desc": "未登录访客访问可选登录接口正常，写操作被拒",
+      "group": "权限",
+      "priority": "P1",
+      "ok": true,
+      "ms": 6
+    },
+    {
+      "id": "CONTENT-NEG-001",
+      "desc": "不存在的资源统一 404/40401（点位/菜品/档口/评价/动态/用户/打卡）",
+      "group": "内容",
+      "priority": "P0",
+      "ok": true,
+      "ms": 16
+    },
+    {
+      "id": "CONTENT-NEG-002",
+      "desc": "非法 id 格式 → 422/40001",
+      "group": "内容",
+      "priority": "P1",
+      "ok": true,
+      "ms": 7
+    },
+    {
+      "id": "CONTENT-NEG-003",
+      "desc": "未知路由 / 方法不匹配统一 404/40401 JSON",
+      "group": "内容",
+      "priority": "P1",
+      "ok": true,
+      "ms": 2
+    },
+    {
+      "id": "CONTENT-NEG-004",
+      "desc": "分页参数极端/非法值被收敛，不 500",
+      "group": "内容",
+      "priority": "P1",
+      "ok": true,
+      "ms": 13
+    },
+    {
+      "id": "CONTENT-NEG-005",
+      "desc": "非法枚举参数 → 422/40001 或空列表（不 500）",
+      "group": "内容",
+      "priority": "P1",
+      "ok": true,
+      "ms": 9
+    },
+    {
+      "id": "CONTENT-NEG-006",
+      "desc": "筛选一致性：不存在的品类/关键词返回空集而非全量",
+      "group": "内容",
+      "priority": "P2",
+      "ok": true,
+      "ms": 8
+    },
+    {
+      "id": "REVIEW-NEG-001",
+      "desc": "发布点评参数校验：缺对象/对象不存在/维度缺失/维度越界/维度不适用",
+      "group": "点评",
+      "priority": "P0",
+      "ok": true,
+      "ms": 385
+    },
+    {
+      "id": "REVIEW-NEG-002",
+      "desc": "同一用户对同一对象重复点评 → 409/40402",
+      "group": "点评",
+      "priority": "P0",
+      "ok": true,
+      "ms": 407
+    },
+    {
+      "id": "REVIEW-NEG-003",
+      "desc": "敏感词机审分流：1 级打码直发 / 2 级转人工 / 3 级转人工",
+      "group": "点评",
+      "priority": "P0",
+      "ok": true,
+      "ms": 490
+    },
+    {
+      "id": "REVIEW-NEG-004",
+      "desc": "点赞 toggle 语义：首次赞 +1 / 再次取消 -1；不存在评价 404",
+      "group": "点评",
+      "priority": "P1",
+      "ok": true,
+      "ms": 443
+    },
+    {
+      "id": "REVIEW-NEG-005",
+      "desc": "投票值域校验 + 投票状态回显",
+      "group": "点评",
+      "priority": "P2",
+      "ok": true,
+      "ms": 35
+    },
+    {
+      "id": "SOCIAL-NEG-001",
+      "desc": "动态内容校验：空内容 / 超长 1000 字 → 422/40001",
+      "group": "社交",
+      "priority": "P1",
+      "ok": true,
+      "ms": 23
+    },
+    {
+      "id": "SOCIAL-NEG-002",
+      "desc": "评论校验：空评论 / 超 300 字 / 不存在的父对象",
+      "group": "社交",
+      "priority": "P1",
+      "ok": true,
+      "ms": 79
+    },
+    {
+      "id": "USER-NEG-001",
+      "desc": "收藏校验：subjectType 非法 / listType 非法 / 自定义分组缺 groupId",
+      "group": "用户",
+      "priority": "P1",
+      "ok": true,
+      "ms": 6
+    },
+    {
+      "id": "USER-NEG-002",
+      "desc": "收藏分组名称校验：空 / 超 32 字 → 422；正常创建删除",
+      "group": "用户",
+      "priority": "P2",
+      "ok": true,
+      "ms": 21
+    },
+    {
+      "id": "USER-NEG-003",
+      "desc": "打卡校验：缺对象 / 对象不存在 / visibility 非法",
+      "group": "用户",
+      "priority": "P1",
+      "ok": true,
+      "ms": 5
+    },
+    {
+      "id": "USER-NEG-004",
+      "desc": "草稿校验：缺 draftType → 422；不存在草稿 404",
+      "group": "用户",
+      "priority": "P2",
+      "ok": true,
+      "ms": 8
+    },
+    {
+      "id": "USER-NEG-005",
+      "desc": "手账归属校验：他人不可读/改/删我的手账 → 404",
+      "group": "用户",
+      "priority": "P1",
+      "ok": true,
+      "ms": 24
+    },
+    {
+      "id": "USER-NEG-006",
+      "desc": "任务/宠物/宠物名 校验：不存在任务 / 未完成领取 / 非法宠物名 / 不存在装扮",
+      "group": "用户",
+      "priority": "P1",
+      "ok": true,
+      "ms": 15
+    },
+    {
+      "id": "USER-NEG-007",
+      "desc": "AI 校验：空问题 → 422；自配模型缺密钥/缺地址 → 422；不存在模型 404",
+      "group": "用户",
+      "priority": "P1",
+      "ok": true,
+      "ms": 7
+    },
+    {
+      "id": "USER-NEG-008",
+      "desc": "AI 提问未配置密钥走降级规则推荐（degraded=true 且回答非空）",
+      "group": "用户",
+      "priority": "P1",
+      "ok": true,
+      "ms": 12
+    },
+    {
+      "id": "USER-NEG-009",
+      "desc": "举报 / 点位提交 参数校验",
+      "group": "用户",
+      "priority": "P2",
+      "ok": true,
+      "ms": 5
+    },
+    {
+      "id": "ADMIN-NEG-001",
+      "desc": "管理员接口参数校验：空敏感词 / 不存在提交 / 非法状态 / 处置缺理由",
+      "group": "管理端",
+      "priority": "P1",
+      "ok": true,
+      "ms": 5
+    },
+    {
+      "id": "ADMIN-NEG-002",
+      "desc": "敏感词新增 → 列表可见 → 删除（闭环清理）",
+      "group": "管理端",
+      "priority": "P1",
+      "ok": true,
+      "ms": 25
+    },
+    {
+      "id": "SEC-001",
+      "desc": "SQL 注入载荷无效：搜索 / 品类筛选 / 排序参数",
+      "group": "安全",
+      "priority": "P0",
+      "ok": true,
+      "ms": 10
+    },
+    {
+      "id": "SEC-002",
+      "desc": "XSS 载荷按纯文本存储（不转义成实体、原样回显由前端转义）",
+      "group": "安全",
+      "priority": "P1",
+      "ok": true,
+      "ms": 20
+    },
+    {
+      "id": "SEC-003",
+      "desc": "上传校验：非图片字节 422 / 超过 5MB 413 / 空请求 422",
+      "group": "安全",
+      "priority": "P1",
+      "ok": true,
+      "ms": 85
+    },
+    {
+      "id": "SEC-004",
+      "desc": "响应不泄露敏感信息：错误信息无堆栈/SQL、用户接口无密码字段、密钥掩码",
+      "group": "安全",
+      "priority": "P0",
+      "ok": true,
+      "ms": 26
+    },
+    {
+      "id": "FZU-NEG-001",
+      "desc": "福大 CAS 演示桩模式：cas/mode 回 demo；cas/login 未配置 real 时 422",
+      "group": "统一身份",
+      "priority": "P1",
+      "ok": true,
+      "ms": 2
+    },
+    {
+      "id": "FZU-NEG-002",
+      "desc": "福大 SSO 演示桩：ticket 模式拒绝 / 学号格式非法 / 口令错误 → 422",
+      "group": "统一身份",
+      "priority": "P1",
+      "ok": true,
+      "ms": 238
+    },
+    {
+      "id": "FZU-NEG-003",
+      "desc": "绑定统一身份：口令错误 422；未绑定账号改口令 422；解绑未绑定账号幂等 200",
+      "group": "统一身份",
+      "priority": "P1",
+      "ok": true,
+      "ms": 420
+    },
+    {
+      "id": "MGR-NEG-001",
+      "desc": "档口负责人接口：非负责人（含管理员）访问 → 403/40301",
+      "group": "档口负责人",
+      "priority": "P1",
+      "ok": true,
+      "ms": 5
+    },
+    {
+      "id": "ADMIN-NEG-003",
+      "desc": "管理端写操作参数校验：状态非法 / 用户不存在 / 举报不存在 / 平台模型不存在",
+      "group": "管理端",
+      "priority": "P1",
+      "ok": true,
+      "ms": 12
+    },
+    {
+      "id": "ADMIN-NEG-004",
+      "desc": "管理端闭环（自建数据）：禁言用户 → 写操作 40302 → 恢复；举报处置；用户内容；推送；贴纸同步",
+      "group": "管理端",
+      "priority": "P1",
+      "ok": true,
+      "ms": 1087
+    },
+    {
+      "id": "CLEAN-001",
+      "desc": "收尾：清理测试账号及其派生数据",
+      "group": "清理",
+      "priority": "P1",
+      "ok": true,
+      "ms": 9333
+    }
+  ]
+}

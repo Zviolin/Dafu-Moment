@@ -1,0 +1,899 @@
+{
+  "key": "unit-go",
+  "title": "Go 后端单元测试（go test）",
+  "layer": "单元",
+  "pass": 111,
+  "fail": 0,
+  "skip": 0,
+  "duration_ms": 2753,
+  "cases": [
+    {
+      "id": "config/TestLoadDefaults",
+      "desc": "TestLoadDefaults",
+      "ok": true,
+      "msg": "",
+      "group": "internal/config",
+      "priority": "P1"
+    },
+    {
+      "id": "config/TestLoadNumberConstants",
+      "desc": "TestLoadNumberConstants",
+      "ok": true,
+      "msg": "",
+      "group": "internal/config",
+      "priority": "P1"
+    },
+    {
+      "id": "config/TestLoadOverrides",
+      "desc": "TestLoadOverrides",
+      "ok": true,
+      "msg": "",
+      "group": "internal/config",
+      "priority": "P1"
+    },
+    {
+      "id": "config/TestEnvIntInvalidFallsBack",
+      "desc": "TestEnvIntInvalidFallsBack",
+      "ok": true,
+      "msg": "",
+      "group": "internal/config",
+      "priority": "P1"
+    },
+    {
+      "id": "config/TestEnvBoolOnlyTrue",
+      "desc": "TestEnvBoolOnlyTrue",
+      "ok": true,
+      "msg": "",
+      "group": "internal/config",
+      "priority": "P1"
+    },
+    {
+      "id": "model/TestNewPageQueryDefaultsAndClamp",
+      "desc": "TestNewPageQueryDefaultsAndClamp",
+      "ok": true,
+      "msg": "",
+      "group": "internal/model",
+      "priority": "P1"
+    },
+    {
+      "id": "model/TestOffset",
+      "desc": "TestOffset",
+      "ok": true,
+      "msg": "",
+      "group": "internal/model",
+      "priority": "P1"
+    },
+    {
+      "id": "model/TestNewPageResult",
+      "desc": "TestNewPageResult",
+      "ok": true,
+      "msg": "",
+      "group": "internal/model",
+      "priority": "P1"
+    },
+    {
+      "id": "secretbox/TestEncryptDecryptRoundTrip",
+      "desc": "TestEncryptDecryptRoundTrip",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/secretbox",
+      "priority": "P1"
+    },
+    {
+      "id": "secretbox/TestEncryptEmptyPlain",
+      "desc": "TestEncryptEmptyPlain",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/secretbox",
+      "priority": "P1"
+    },
+    {
+      "id": "secretbox/TestEncryptRandomIV",
+      "desc": "TestEncryptRandomIV",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/secretbox",
+      "priority": "P1"
+    },
+    {
+      "id": "secretbox/TestDecryptTamperedReturnsEmpty",
+      "desc": "TestDecryptTamperedReturnsEmpty",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/secretbox",
+      "priority": "P1"
+    },
+    {
+      "id": "secretbox/TestDecryptMalformedInputs",
+      "desc": "TestDecryptMalformedInputs",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/secretbox",
+      "priority": "P1"
+    },
+    {
+      "id": "secretbox/TestDifferentKeyCannotDecrypt",
+      "desc": "TestDifferentKeyCannotDecrypt",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/secretbox",
+      "priority": "P1"
+    },
+    {
+      "id": "secretbox/TestEncKeyFallsBackToJWTSecret",
+      "desc": "TestEncKeyFallsBackToJWTSecret",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/secretbox",
+      "priority": "P1"
+    },
+    {
+      "id": "imagehash/TestSniffFormats",
+      "desc": "TestSniffFormats",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/imagehash",
+      "priority": "P1"
+    },
+    {
+      "id": "imagehash/TestDHashDeterministic",
+      "desc": "TestDHashDeterministic",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/imagehash",
+      "priority": "P1"
+    },
+    {
+      "id": "imagehash/TestDHashDifferentImages",
+      "desc": "TestDHashDifferentImages",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/imagehash",
+      "priority": "P1"
+    },
+    {
+      "id": "imagehash/TestDHashInvalidBytes",
+      "desc": "TestDHashInvalidBytes",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/imagehash",
+      "priority": "P1"
+    },
+    {
+      "id": "imagehash/TestHammingBitCount",
+      "desc": "TestHammingBitCount",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/imagehash",
+      "priority": "P1"
+    },
+    {
+      "id": "response/TestOKEnvelope",
+      "desc": "TestOKEnvelope",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/response",
+      "priority": "P1"
+    },
+    {
+      "id": "response/TestOKNoTrailingNewline",
+      "desc": "TestOKNoTrailingNewline",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/response",
+      "priority": "P1"
+    },
+    {
+      "id": "response/TestOKNilDataStillPresent",
+      "desc": "TestOKNilDataStillPresent",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/response",
+      "priority": "P1"
+    },
+    {
+      "id": "response/TestFailAPIErrorCodes/invalid",
+      "desc": "TestFailAPIErrorCodes/invalid",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/response",
+      "priority": "P1"
+    },
+    {
+      "id": "response/TestFailAPIErrorCodes/invalid_custom",
+      "desc": "TestFailAPIErrorCodes/invalid_custom",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/response",
+      "priority": "P1"
+    },
+    {
+      "id": "response/TestFailAPIErrorCodes/unauthorized",
+      "desc": "TestFailAPIErrorCodes/unauthorized",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/response",
+      "priority": "P1"
+    },
+    {
+      "id": "response/TestFailAPIErrorCodes/forbidden",
+      "desc": "TestFailAPIErrorCodes/forbidden",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/response",
+      "priority": "P1"
+    },
+    {
+      "id": "response/TestFailAPIErrorCodes/banned",
+      "desc": "TestFailAPIErrorCodes/banned",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/response",
+      "priority": "P1"
+    },
+    {
+      "id": "response/TestFailAPIErrorCodes/notfound",
+      "desc": "TestFailAPIErrorCodes/notfound",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/response",
+      "priority": "P1"
+    },
+    {
+      "id": "response/TestFailAPIErrorCodes/conflict",
+      "desc": "TestFailAPIErrorCodes/conflict",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/response",
+      "priority": "P1"
+    },
+    {
+      "id": "response/TestFailAPIErrorCodes/toomany",
+      "desc": "TestFailAPIErrorCodes/toomany",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/response",
+      "priority": "P1"
+    },
+    {
+      "id": "response/TestFailAPIErrorCodes/unavailable",
+      "desc": "TestFailAPIErrorCodes/unavailable",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/response",
+      "priority": "P1"
+    },
+    {
+      "id": "response/TestFailAPIErrorCodes/image_too_large",
+      "desc": "TestFailAPIErrorCodes/image_too_large",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/response",
+      "priority": "P1"
+    },
+    {
+      "id": "response/TestFailAPIErrorCodes",
+      "desc": "TestFailAPIErrorCodes",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/response",
+      "priority": "P1"
+    },
+    {
+      "id": "response/TestFailConflictCarriesData",
+      "desc": "TestFailConflictCarriesData",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/response",
+      "priority": "P1"
+    },
+    {
+      "id": "response/TestFailDuplicateKeyMapsTo409",
+      "desc": "TestFailDuplicateKeyMapsTo409",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/response",
+      "priority": "P1"
+    },
+    {
+      "id": "response/TestFailUnknownErrorMapsTo500",
+      "desc": "TestFailUnknownErrorMapsTo500",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/response",
+      "priority": "P1"
+    },
+    {
+      "id": "response/TestAPIErrorImplementsError",
+      "desc": "TestAPIErrorImplementsError",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/response",
+      "priority": "P1"
+    },
+    {
+      "id": "dfa/TestScanEmptyText",
+      "desc": "TestScanEmptyText",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/dfa",
+      "priority": "P1"
+    },
+    {
+      "id": "dfa/TestScanEmptyDictPassThrough",
+      "desc": "TestScanEmptyDictPassThrough",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/dfa",
+      "priority": "P1"
+    },
+    {
+      "id": "dfa/TestScanLevel1Masks",
+      "desc": "TestScanLevel1Masks",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/dfa",
+      "priority": "P1"
+    },
+    {
+      "id": "dfa/TestScanLongestMatch",
+      "desc": "TestScanLongestMatch",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/dfa",
+      "priority": "P1"
+    },
+    {
+      "id": "dfa/TestScanCaseInsensitive",
+      "desc": "TestScanCaseInsensitive",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/dfa",
+      "priority": "P1"
+    },
+    {
+      "id": "dfa/TestScanMultipleHits",
+      "desc": "TestScanMultipleHits",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/dfa",
+      "priority": "P1"
+    },
+    {
+      "id": "dfa/TestScanNoMatchUnchanged",
+      "desc": "TestScanNoMatchUnchanged",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/dfa",
+      "priority": "P1"
+    },
+    {
+      "id": "dfa/TestRebuildReplacesDictionary",
+      "desc": "TestRebuildReplacesDictionary",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/dfa",
+      "priority": "P1"
+    },
+    {
+      "id": "dfa/TestRebuildSkipsEmptyWord",
+      "desc": "TestRebuildSkipsEmptyWord",
+      "ok": true,
+      "msg": "",
+      "group": "internal/pkg/dfa",
+      "priority": "P1"
+    },
+    {
+      "id": "handler/TestHealthEnvelope",
+      "desc": "TestHealthEnvelope",
+      "ok": true,
+      "msg": "",
+      "group": "internal/handler",
+      "priority": "P1"
+    },
+    {
+      "id": "handler/TestPageInt",
+      "desc": "TestPageInt",
+      "ok": true,
+      "msg": "",
+      "group": "internal/handler",
+      "priority": "P1"
+    },
+    {
+      "id": "handler/TestParseNumberValue",
+      "desc": "TestParseNumberValue",
+      "ok": true,
+      "msg": "",
+      "group": "internal/handler",
+      "priority": "P1"
+    },
+    {
+      "id": "handler/TestIsInteger",
+      "desc": "TestIsInteger",
+      "ok": true,
+      "msg": "",
+      "group": "internal/handler",
+      "priority": "P1"
+    },
+    {
+      "id": "handler/TestTruthy",
+      "desc": "TestTruthy",
+      "ok": true,
+      "msg": "",
+      "group": "internal/handler",
+      "priority": "P1"
+    },
+    {
+      "id": "handler/TestStringValueAndList",
+      "desc": "TestStringValueAndList",
+      "ok": true,
+      "msg": "",
+      "group": "internal/handler",
+      "priority": "P1"
+    },
+    {
+      "id": "handler/TestTruncateRune",
+      "desc": "TestTruncateRune",
+      "ok": true,
+      "msg": "",
+      "group": "internal/handler",
+      "priority": "P1"
+    },
+    {
+      "id": "handler/TestStrOrEmptyAndNumValue",
+      "desc": "TestStrOrEmptyAndNumValue",
+      "ok": true,
+      "msg": "",
+      "group": "internal/handler",
+      "priority": "P1"
+    },
+    {
+      "id": "handler/TestToInt64",
+      "desc": "TestToInt64",
+      "ok": true,
+      "msg": "",
+      "group": "internal/handler",
+      "priority": "P1"
+    },
+    {
+      "id": "handler/TestStatusOf",
+      "desc": "TestStatusOf",
+      "ok": true,
+      "msg": "",
+      "group": "internal/handler",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestParseConditionsPriceRange",
+      "desc": "TestParseConditionsPriceRange",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestParseConditionsPriceMaxAndMin",
+      "desc": "TestParseConditionsPriceMaxAndMin",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestParseConditionsCheapDefaultMax",
+      "desc": "TestParseConditionsCheapDefaultMax",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestParseConditionsTaboo",
+      "desc": "TestParseConditionsTaboo",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestParseConditionsDeliveryAndCategory",
+      "desc": "TestParseConditionsDeliveryAndCategory",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestParseConditionsTruncatesLongQuestion",
+      "desc": "TestParseConditionsTruncatesLongQuestion",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestRuleAnswerWithDishes",
+      "desc": "TestRuleAnswerWithDishes",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestRuleAnswerStationsFallback",
+      "desc": "TestRuleAnswerStationsFallback",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestRuleAnswerEmpty",
+      "desc": "TestRuleAnswerEmpty",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestMaskKey",
+      "desc": "TestMaskKey",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestNormalizeProtocol",
+      "desc": "TestNormalizeProtocol",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestTypeText",
+      "desc": "TestTypeText",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestCandidatePayload",
+      "desc": "TestCandidatePayload",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestLevelOf",
+      "desc": "TestLevelOf",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestMoodOf",
+      "desc": "TestMoodOf",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestRewardOf",
+      "desc": "TestRewardOf",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestJSONNumber",
+      "desc": "TestJSONNumber",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestContainsStrAndTrimList",
+      "desc": "TestContainsStrAndTrimList",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestClampAndClampDefault",
+      "desc": "TestClampAndClampDefault",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestSafeDate",
+      "desc": "TestSafeDate",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestSafeLayoutSanitizes",
+      "desc": "TestSafeLayoutSanitizes",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestSafeLayoutCapsAt60",
+      "desc": "TestSafeLayoutCapsAt60",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestNormalizeDimensionConfig",
+      "desc": "TestNormalizeDimensionConfig",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestNormalizeGroupInput",
+      "desc": "TestNormalizeGroupInput",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestNormalizePresetInput",
+      "desc": "TestNormalizePresetInput",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestPresetBound",
+      "desc": "TestPresetBound",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestBoolish",
+      "desc": "TestBoolish",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestHotScore",
+      "desc": "TestHotScore",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestParseTime",
+      "desc": "TestParseTime",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestImageURL",
+      "desc": "TestImageURL",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestRefIDAndToNum",
+      "desc": "TestRefIDAndToNum",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestRefsOf",
+      "desc": "TestRefsOf",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestMediaOfPrefersMediaAndMergesLegacyJournals",
+      "desc": "TestMediaOfPrefersMediaAndMergesLegacyJournals",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestNormalizeTopics",
+      "desc": "TestNormalizeTopics",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestParseJSONObject",
+      "desc": "TestParseJSONObject",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestAsHelpers",
+      "desc": "TestAsHelpers",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestMergeAndListHelpers",
+      "desc": "TestMergeAndListHelpers",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestTodayStrAndPrevDay",
+      "desc": "TestTodayStrAndPrevDay",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestParseArr",
+      "desc": "TestParseArr",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestOneOfIntsAndIsInt",
+      "desc": "TestOneOfIntsAndIsInt",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestToNumber",
+      "desc": "TestToNumber",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestAsPositiveInt",
+      "desc": "TestAsPositiveInt",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestStrAndFormat",
+      "desc": "TestStrAndFormat",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestSplitCSVAndSliceN",
+      "desc": "TestSplitCSVAndSliceN",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestStrconvAndParseIntArray",
+      "desc": "TestStrconvAndParseIntArray",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestAsFloatZeroAndIsDuplicateKey",
+      "desc": "TestAsFloatZeroAndIsDuplicateKey",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestPushWeekKey",
+      "desc": "TestPushWeekKey",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestParseScopes",
+      "desc": "TestParseScopes",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestNormalizeTags",
+      "desc": "TestNormalizeTags",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestPresent",
+      "desc": "TestPresent",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestDecodeJSONRows",
+      "desc": "TestDecodeJSONRows",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestPushScheduleTick",
+      "desc": "TestPushScheduleTick",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestPushScheduleTickRetryOnFailure",
+      "desc": "TestPushScheduleTickRetryOnFailure",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    },
+    {
+      "id": "service/TestRecommendedBit",
+      "desc": "TestRecommendedBit",
+      "ok": true,
+      "msg": "",
+      "group": "internal/service",
+      "priority": "P1"
+    }
+  ]
+}

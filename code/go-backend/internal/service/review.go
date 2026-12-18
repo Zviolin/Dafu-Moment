@@ -318,49 +318,55 @@ func (s *ReviewService) Vote(ctx context.Context, userID, reviewID int64, desire
 }
 
 // ToggleLike 点赞 toggle：未赞 → 赞并 +1；已赞 → 取消并 -1
+// 并发安全：同一评价的点赞串行化（行锁），like_count 以 review_like 真实计数回写，
+// 避免并发 toggle 把计数改乱或触发唯一键/死锁导致 500。
 func (s *ReviewService) ToggleLike(userID, reviewID int64) (map[string]interface{}, error) {
-	r, err := s.db.QueryOne("SELECT id, user_id, like_count FROM review WHERE id = ?", reviewID)
+	tx, err := s.db.BeginTx(context.Background())
 	if err != nil {
 		return nil, err
 	}
-	if r == nil {
+	var authorID int64
+	var likeCount int
+	if err := tx.QueryRowContext(context.Background(),
+		"SELECT user_id, like_count FROM review WHERE id = ? FOR UPDATE", reviewID).Scan(&authorID, &likeCount); err != nil {
+		_ = tx.Rollback()
 		return nil, response.NotFound("评价不存在")
 	}
-	res, err := s.db.Exec("INSERT IGNORE INTO review_like (user_id, review_id) VALUES (?, ?)", userID, reviewID)
+	res, err := tx.ExecContext(context.Background(),
+		"INSERT IGNORE INTO review_like (user_id, review_id) VALUES (?, ?)", userID, reviewID)
 	if err != nil {
+		_ = tx.Rollback()
 		return nil, err
 	}
 	affected, _ := res.RowsAffected()
 	liked := affected > 0
-	if liked {
-		if _, err := s.db.Exec("UPDATE review SET like_count = like_count + 1 WHERE id = ?", reviewID); err != nil {
-			return nil, err
-		}
-		if store.ToInt(r["user_id"]) != int(userID) {
-			liker, _ := s.db.QueryOne("SELECT nickname FROM `user` WHERE id = ?", userID)
-			nickname := "有同学"
-			if liker != nil {
-				nickname = asString(liker["nickname"])
-			}
-			authorID := int64(store.ToInt(r["user_id"]))
-			_ = CreateNotification(s.db, authorID, "like", "收到新的点赞",
-				nickname+" 赞了你的评价", "review", reviewID)
-		}
-	} else {
-		if _, err := s.db.Exec("DELETE FROM review_like WHERE user_id = ? AND review_id = ?", userID, reviewID); err != nil {
-			return nil, err
-		}
-		if _, err := s.db.Exec("UPDATE review SET like_count = GREATEST(0, like_count - 1) WHERE id = ?", reviewID); err != nil {
+	if !liked {
+		if _, err := tx.ExecContext(context.Background(),
+			"DELETE FROM review_like WHERE user_id = ? AND review_id = ?", userID, reviewID); err != nil {
+			_ = tx.Rollback()
 			return nil, err
 		}
 	}
-	fresh, err := s.db.QueryOne("SELECT like_count FROM review WHERE id = ?", reviewID)
-	if err != nil {
+	if err := tx.QueryRowContext(context.Background(),
+		"SELECT COUNT(*) FROM review_like WHERE review_id = ?", reviewID).Scan(&likeCount); err != nil {
+		_ = tx.Rollback()
 		return nil, err
 	}
-	likeCount := 0
-	if fresh != nil {
-		likeCount = store.ToInt(fresh["like_count"])
+	if _, err := tx.ExecContext(context.Background(),
+		"UPDATE review SET like_count = ? WHERE id = ?", likeCount, reviewID); err != nil {
+		_ = tx.Rollback()
+		return nil, err
+	}
+	if err := tx.Commit(); err != nil {
+		return nil, err
+	}
+	if liked && authorID != userID {
+		nickname := "有同学"
+		if liker, _ := s.db.QueryOne("SELECT nickname FROM `user` WHERE id = ?", userID); liker != nil {
+			nickname = asString(liker["nickname"])
+		}
+		_ = CreateNotification(s.db, authorID, "like", "收到新的点赞",
+			nickname+" 赞了你的评价", "review", reviewID)
 	}
 	return map[string]interface{}{"liked": liked, "likeCount": likeCount}, nil
 }

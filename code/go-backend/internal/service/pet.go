@@ -140,16 +140,17 @@ func (s *PetService) State(userID int64) (map[string]interface{}, error) {
 
 // Feed 喂食（道具优先；无道具扣 10 金币）
 func (s *PetService) Feed(ctx context.Context, userID int64) (map[string]interface{}, error) {
+	// 宠物行先以自动提交方式懒创建：若放在事务里 INSERT IGNORE，会先持有共享锁再升级排他锁，
+	// 并发喂食时互相等待形成死锁（50001）。
+	if _, err := s.db.Exec("INSERT IGNORE INTO pet (user_id) VALUES (?)", userID); err != nil {
+		return nil, err
+	}
 	tx, err := s.db.BeginTx(ctx)
 	if err != nil {
 		return nil, err
 	}
 	costType := "prop"
 	costAmount := 1
-	if _, err := tx.ExecContext(ctx, "INSERT IGNORE INTO pet (user_id) VALUES (?)", userID); err != nil {
-		_ = tx.Rollback()
-		return nil, err
-	}
 	var props, exp, feedTotal int
 	row := tx.QueryRowContext(ctx, "SELECT props, exp, feed_total FROM pet WHERE user_id = ? FOR UPDATE", userID)
 	if err := row.Scan(&props, &exp, &feedTotal); err != nil {
@@ -228,7 +229,9 @@ func (s *PetService) WearDress(ctx context.Context, userID int64, dressID string
 		return nil, err
 	}
 	level := levelOf(exp)
-	var ownedID int64
+	// user_dress.dress_id 是 VARCHAR（如 d1~d38），不能扫描进 int64——否则已拥有的装扮会被判为未拥有，
+	// 再次切换时重复 INSERT 触发唯一键冲突（409）。
+	var ownedID string
 	owned := tx.QueryRowContext(ctx,
 		"SELECT dress_id FROM user_dress WHERE user_id = ? AND dress_id = ?", userID, dressID).Scan(&ownedID) == nil
 	bought := false

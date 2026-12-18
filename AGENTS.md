@@ -105,7 +105,7 @@ Go backend :3000（默认；code/go-backend）
 5. `code/frontend/src/api/http.js`、`api/index.js` —— JWT 注入、响应解包、按域请求；
 6. `code/frontend/src/views/home-view.vue`、`search-view.vue` —— 首页与地图搜索两个主场景；
 7. `code/frontend/src/styles/global.css` —— 设计 token 与全局样式；
-8. `code/tests/full-smoke.mjs` —— 当前接口行为的可执行清单（124 项）。
+8. `code/tests/full-smoke.mjs` —— 当前接口行为的可执行清单（125 项）。
 
 遇到不确定的域，先在 `app.go` 找路由，再顺着 `handler → service → store` 读；
 前端则从 `router` 找页面，再顺着 `view → component → api → store` 读。
@@ -316,7 +316,7 @@ MinIO objectKey（如 cover/202610/xxx.jpg）
 - 接口先行：先改 `开发文档/03-接口文档.md`，再改代码；Go 版再生成 OpenAPI。
 - 改表结构同步 `04-数据库设计.md`；改 UI 规范/token 同步 `13/14/15`。
 - 测试结果写 `code/tests/report/`；不要手改历史报告，新增“复跑更新”说明。
-- 文档里的历史数字（如 121 项）保留基线，但必须注明当前值（124 项）。
+- 文档里的历史数字（如 121 项）保留基线，但必须注明当前值（125 项）。
 
 ### 7.4 安全底线
 
@@ -364,15 +364,24 @@ npm run build
 cd ../go-backend
 bash scripts/verify.sh
 
-# 接口与浏览器回归（需 compose 服务健康）
+# 自动化测试（需 compose 服务健康 + 后端 DEBUG=true 读验证码明文）
 cd ../tests
-node full-smoke.mjs              # 当前 124 项
-node api-integration.test.mjs    # 当前 37 项
-node e2e-verify.test.mjs         # 当前 11 项（需 Playwright/Chromium）
+bash run-all.sh                  # 一键全量：接口/并发/UI/验收 + 单元层 → report/report.html、report.json、SUMMARY.md
+bash run-all.sh --fast           # 跳过 e2e-verify 与 rounds-10
+node full-smoke.mjs              # 全量接口冒烟 125 项
+node api-integration.test.mjs    # 业务闭环集成 37 项
+node api-negative.test.mjs       # 异常路径与安全 40 项（401/403/404/409/422 + SQL 注入/XSS/上传/泄露）
+node concurrency.test.mjs        # 并发 / 幂等 / 余额一致性 12 项（12 并发）
+node ui-smoke.test.mjs           # Playwright UI 冒烟 10 项（桌面 1280 / 移动 390 / 平板 768，失败截图+trace）
+node e2e-verify.test.mjs         # 端到端验收 + 三视口 11 项
+node rounds-10-acceptance.test.mjs # 十轮全量验收 107 项（需 dafu-seed 镜像做全新安装验证）
+node report.mjs                  # 只重跑单元层（go test / node --test / vitest）并汇总报告
 ```
 
-最近一次基线（2026-12-11）：`verify:ui` 0 违规；full-smoke 124/124；
-api-integration 37/37；E2E 11/11。
+测试计划（被测对象梳理 / 范围 / 用例表 / 缺陷清单 / DoD）：`code/tests/test-plan.md`；
+本次发现并修复的 5 个真实缺陷（并发喂食死锁、任务金币超发、评价/动态点赞并发 500/409、已拥有装扮再次穿戴 409）：`code/tests/report/bugs-found.md`。
+
+最近一次基线（2026-12-18）：`verify:ui` 0 违规；单元 Go 111 / Node 27 / 前端 63；接口 full-smoke 125/125、api-integration 37/37、api-negative 46/46、并发 12/12；UI ui-smoke 10/10、e2e-verify 11/11；rounds-10 107/107（数字以 `code/tests/report/SUMMARY.md` 为准）。
 
 ### 8.2 常见起不来
 
@@ -477,7 +486,7 @@ api-integration 37/37；E2E 11/11。
 - Capacitor 安卓真机未接入自动化：返回键与原生插件（Clipboard/Filesystem/Share）用 Playwright + 真实 `native-bridge.js` 模拟原生桥验证；keystore 丢失会导致升级包不可用。
 - 安卓包不入交付 zip（`*.apk` 已排除）：源码与原生工程在 `code/frontend/android/`，按 `code/docs/Capacitor打包APK说明.md` 自建（当前版本 1.0.11 / versionCode 112）；适配见变更记录 19/20。
 - `开发文档/10-全量功能测试报告.md` 的 121 项是 2026-12-09 历史基线；
-  当前脚本 124 项，顶部已注明复跑结果。
+  当前脚本 125 项，顶部已注明复跑结果。
 - `开发文档/03-接口文档.md` 是业务清单；机器可读的 202 条以 OpenAPI 为准。
 
 ---
