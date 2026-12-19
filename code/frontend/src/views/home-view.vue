@@ -25,11 +25,10 @@
                 <template v-if="rec_display.length">
                     <div class="subhead">为你推荐</div>
                     <div class="dishgrid">
-                        <article v-for="r in rec_display" :key="`rec_${r.id}`" class="dishcard" @click="r.is_dish ? go_dish(r) : go_station(r.id)">
+                        <article v-for="r in rec_display" :key="`rec_${r.id}`" class="dishcard" :class="r.is_dish ? 'kind-dish' : 'kind-station'" role="button" tabindex="0" :aria-label="'查看：'+r.name" @click="r.is_dish ? go_dish(r) : go_station(r.id)" @keydown.enter="r.is_dish ? go_dish(r) : go_station(r.id)" @keydown.space.prevent="r.is_dish ? go_dish(r) : go_station(r.id)">
                             <div class="dcover" :class="{ fallback: !r.img }">
                                 <img v-if="r.img" :src="r.img" loading="lazy" alt="">
                                 <span v-else class="fallback-char">{{ r.name.slice(0, 1) }}</span>
-                                <span class="dbadge">推荐</span>
                             </div>
                             <div class="dbody">
                                 <b class="dname">{{ r.name }}</b>
@@ -37,6 +36,10 @@
                                 <div class="dmeta">
                                     <span class="dscore">★ {{ fmt_score(r.score) }}</span>
                                     <span class="dcnt">{{ r.count ? r.count + ' 条' : '暂无点评' }}</span>
+                                    <span v-if="r.is_dish && r.price != null" class="dprice">¥{{ r.price }}</span>
+                                </div>
+                                <div v-if="r.is_dish && r.tags && r.tags.length" class="dtags">
+                                    <span v-for="t in r.tags" :key="t">{{ t }}</span>
                                 </div>
                             </div>
                         </article>
@@ -45,11 +48,10 @@
 
                 <div class="subhead">热门推荐<span>口碑越高越靠前</span></div>
                 <div v-if="dish_rows.length" class="dishgrid">
-                    <article v-for="d in dish_rows" :key="d.id" class="dishcard" @click="go_dish(d)">
+                    <article v-for="d in dish_rows" :key="d.id" class="dishcard" role="button" tabindex="0" :aria-label="'查看：'+d.name" @click="go_dish(d)" @keydown.enter="go_dish(d)" @keydown.space.prevent="go_dish(d)">
                         <div class="dcover" :class="{ fallback: !d.img }">
                             <img v-if="d.img" :src="d.img" loading="lazy" alt="">
                             <span v-else class="fallback-char">{{ d.name.slice(0, 1) }}</span>
-                            <span v-if="d.reco" class="dbadge">推荐</span>
                         </div>
                         <div class="dbody">
                             <b class="dname">{{ d.name }}</b>
@@ -69,7 +71,7 @@
                 <!-- 滚动到底哨兵：进入视口即自动加载下一页 -->
                 <div ref="load_more_ref" class="load-sentinel" aria-hidden="true"></div>
                 <div v-if="dish_rows.length" class="feed-end">
-                    {{ dishes_loading ? '加载中…' : (has_more ? '上滑加载更多' : '已经到底啦') }}
+                    {{ dishes_loading ? '正在为你加载更多…' : (has_more ? '继续上滑，为你加载更多' : '已经到底啦') }}
                 </div>
             </div>
 
@@ -92,14 +94,13 @@
 
                 <div v-if="rank_loading" class="rec-empty">加载中…</div>
                 <div v-else-if="rank_rows.length" class="rank-list">
-                    <div class="rank-first" @click="go_station(rank_rows[0].id)">
+                    <div class="rank-first" role="button" tabindex="0" :aria-label="'查看榜单第一：'+rank_rows[0].name" @click="go_station(rank_rows[0].id)" @keydown.enter="go_station(rank_rows[0].id)" @keydown.space.prevent="go_station(rank_rows[0].id)">
                         <span class="no gold">1</span>
                         <div class="r-pic rk-1">
                             <div class="r-cover">
                                 <img v-if="rank_rows[0].cover" :src="rank_rows[0].cover" loading="lazy" alt="">
                                 <span v-else class="fallback-char">{{ rank_rows[0].name.slice(0, 1) }}</span>
                             </div>
-                            <i class="rk-badge">一</i>
                         </div>
                         <div class="r-main">
                             <b>{{ rank_rows[0].name }}</b>
@@ -107,14 +108,13 @@
                         </div>
                         <b class="r-score">{{ rank_rows[0].score }}</b>
                     </div>
-                    <div v-for="(r, i) in rank_rest" :key="r.id" class="rank-row" @click="go_station(r.id)">
+                    <div v-for="(r, i) in rank_rest" :key="r.id" class="rank-row" role="button" tabindex="0" :aria-label="'查看：'+r.name" @click="go_station(r.id)" @keydown.enter="go_station(r.id)" @keydown.space.prevent="go_station(r.id)">
                         <span class="no" :class="no_cls(i + 2)">{{ i + 2 }}</span>
                         <div class="r-pic" :class="i + 2 <= 3 ? 'rk-' + (i + 2) : ''">
                             <div class="r-cover">
                                 <img v-if="r.cover" :src="r.cover" loading="lazy" alt="">
                                 <span v-else class="fallback-char">{{ r.name.slice(0, 1) }}</span>
                             </div>
-                            <i v-if="i + 2 <= 3" class="rk-badge">{{ ['一', '二', '三'][i + 1] }}</i>
                         </div>
                         <div class="r-main">
                             <b>{{ r.name }}</b>
@@ -388,22 +388,25 @@ onBeforeUnmount(() => {
 }
 .scene-card { text-align: center; cursor: pointer; }
 .scene-card .simg {
-    width: 58px;
-    height: 58px;
+    width: 64px;
+    height: 64px;
     margin: 0 auto;
     border-radius: var(--radius-sm);
-    background: linear-gradient(180deg, var(--paper), #FAF2DE);
-    border: 1px solid rgba(201, 138, 30, .10);
-    box-shadow: 0 1px 3px rgba(140, 110, 60, .07);
+    /* 暖琥珀底，让四个入口从灰调里跳出来，和下面菜品卡同一色系 */
+    background: linear-gradient(180deg, #FDF3DC, #F5E3BC);
+    border: 1px solid rgba(201, 138, 30, .22);
+    box-shadow: 0 2px 6px rgba(140, 110, 60, .10);
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    transition: transform var(--dur-fast) var(--ease-out);
+    transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
 .scene-card:hover .simg { transform: translateY(-2px); }
-.scene-card .simg img { width: 44px; height: 44px; object-fit: contain; }
-.scene-card .t { font-size: var(--text-xs); margin-top: var(--sp-2); font-weight: 700; }
+/* 移动端触摸反馈：按下时轻微缩放，替代 hover */
+.scene-card:active .simg { transform: scale(.94); box-shadow: 0 1px 3px rgba(140, 110, 60, .10); }
+.scene-card .simg img { width: 52px; height: 52px; object-fit: contain; }
+.scene-card .t { font-size: var(--text-sm); margin-top: var(--sp-2); font-weight: 700; }
 
 /* ===== 推荐区：标题 + 右上角「菜品 / 榜单」分段切换 ===== */
 .feed { margin-top: var(--sp-4); }
@@ -456,12 +459,6 @@ onBeforeUnmount(() => {
     width: 100%; height: 100%;
     display: flex; align-items: center; justify-content: center;
     font-size: var(--text-2xl); color: var(--ink-3); font-weight: 800;
-}
-.dbadge {
-    position: absolute; left: 6px; top: 6px;
-    padding: 1px var(--sp-2); border-radius: var(--radius-6);
-    background: rgba(58, 46, 26, .66);
-    color: var(--paper); font-size: var(--text-xs); font-weight: 700;
 }
 .dbody { padding: var(--sp-2) var(--sp-3) var(--sp-3); }
 .dname {
@@ -528,21 +525,6 @@ onBeforeUnmount(() => {
 .r-pic.rk-1 .r-cover { border: 2px solid #D9A62E; border-radius: var(--radius-12); box-shadow: 0 0 0 2px rgba(217, 166, 46, .18); }
 .r-pic.rk-2 .r-cover { border: 2px solid #B9B2A3; border-radius: var(--radius-12); box-shadow: 0 0 0 2px rgba(185, 178, 163, .20); }
 .r-pic.rk-3 .r-cover { border: 2px solid #BE8253; border-radius: var(--radius-12); box-shadow: 0 0 0 2px rgba(190, 130, 83, .18); }
-/* 图片上外边缘的名次角标：一 / 二 / 三 */
-.rk-badge {
-    position: absolute; top: -7px; left: 50%; transform: translateX(-50%);
-    z-index: 1;
-    min-width: 15px; height: 14px; padding: 0 var(--sp-1);
-    display: flex; align-items: center; justify-content: center;
-    font-style: normal; font-size: var(--text-xs); font-weight: 800; line-height: 1;
-    color: var(--paper);
-    border-radius: var(--radius-8);
-    border: 1px solid var(--paper);
-    box-shadow: 0 1px 2px rgba(140, 110, 60, .22);
-}
-.rk-1 .rk-badge { background: #D9A62E; }
-.rk-2 .rk-badge { background: #A9A294; }
-.rk-3 .rk-badge { background: #BE8253; }
 .r-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .r-cover .fallback-char {
     width: 100%; height: 100%;
@@ -583,5 +565,13 @@ onBeforeUnmount(() => {
     /* 桌面端固定 6 列：为你推荐 / 热门推荐均一行 6 个，不因宽度变化掉行 */
     .dishgrid { gap: var(--sp-3); grid-template-columns: repeat(6, minmax(0, 1fr)); }
     .subhead { font-size: var(--text-sm); }
+}
+
+/* ===== 移动端榜单控件：周期、三榜各占一行铺满，按钮平分宽度 =====
+   放在文件末尾，避免被上面的 .boards{margin-left:auto} 等同名规则覆盖 */
+@media (max-width: 768px) {
+    .rank-controls { flex-direction: column; align-items: stretch; gap: var(--sp-2); }
+    .boards { margin-left: 0; width: 100%; }
+    .cycle span, .boards span { flex: 1; text-align: center; }
 }
 </style>
