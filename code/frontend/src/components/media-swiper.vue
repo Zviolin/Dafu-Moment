@@ -2,8 +2,8 @@
   <!-- 动态媒体轮播：图片 + 手账图统一按顺序展示，小红书式左右滑动 -->
   <div
     class="ms"
-    :class="{ max: sizeMode === 'max', rounded }"
-    :style="{ '--media-ratio': ratio, '--media-h': box_height ? box_height + 'px' : null }"
+    :class="{ max: sizeMode === 'max', rounded, 'fixed-h': coverHeight > 0 }"
+    :style="{ '--media-ratio': ratio, '--media-h': box_height ? box_height + 'px' : null, '--cover-h': coverHeight ? coverHeight + 'px' : null }"
     role="group" aria-roledescription="carousel" aria-label="动态图片"
     @pointerdown="on_down" @pointermove="on_move" @click="on_click"
   >
@@ -48,6 +48,11 @@ const props = defineProps({
     sizeMode: { type: String, default: 'cover' },
     // 是否加圆润外框（详情页使用）
     rounded: { type: Boolean, default: false },
+    // 固定封面比例为 3:4（社区瀑布流用）：开启后不按图片原始比例变高，
+    // 每张卡封面高度一致，配合等高卡片让两列列底齐平。图片走 object-fit:cover 裁剪，不失真。
+    fixedRatio: { type: Boolean, default: false },
+    // 固定封面高度（px）：等高网格卡片用，图片 object-fit:cover 裁切填满，不随原图比例变高
+    coverHeight: { type: Number, default: 0 },
 });
 const emit = defineEmits(['open']);
 
@@ -109,6 +114,8 @@ let moved = false;
  * 限制在 0.62~1.65，避免超长图把卡片撑得过高
  */
 function compute_ratio() {
+    // 固定比例模式：社区等高卡片用，封面恒定 3:4，不按图片原始比例变高
+    if (props.fixedRatio) { ratio.value = '3 / 4'; return; }
     const first = list.value[0];
     if (!first) { ratio.value = '3 / 4'; return; }
     if (first.kind === 'journal') { ratio.value = '3 / 4'; return; }
@@ -245,6 +252,10 @@ function on_scroll(e) {
 /* 详情页：容器取所有图中最大尺寸，切换不跳动；图片完整显示 */
 .ms.max .ms-item { height: var(--media-h); aspect-ratio: auto; }
 .ms.max .ms-item img { object-fit: contain; }
+
+/* 等高网格卡片：封面固定高度，图片裁切填满，所有卡片封面一样大 */
+.ms.fixed-h .ms-item { aspect-ratio: auto; height: var(--cover-h); }
+.ms.fixed-h .ms-item img { object-fit: cover; }
 
 /* 详情页圆润外框：更大圆角、与页面背景区分更明显的底色、外投影 */
 .ms.rounded {
