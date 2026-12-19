@@ -8,7 +8,7 @@
             <header v-if="show_topbar" class="topbar">
             <div class="topbar-inner">
                 <!-- 消息位（铃铛）：拆成独立元素，移动端排到最左；桌面端用 order 放回头像旁 -->
-                <div class="msg-slot">
+                <div class="msg-slot" :class="{ 'not-login': !auth.is_login }">
                     <template v-if="auth.is_login">
                         <el-badge :value="unread" :hidden="unread === 0" @click="open_notify">
                             <el-icon :size="20" class="bell"><Bell /></el-icon>
@@ -437,6 +437,8 @@ onBeforeUnmount(() => {
     /* 移动端顶栏三段式：消息（左）→ 搜索（居中）→ 头像（右）。
        左右固定同宽，搜索框 flex 吃掉中间，保证视觉居中。 */
     .msg-slot { order: 1; width: 28px; justify-content: flex-start; }
+    /* 未登录时没有铃铛，收掉空占位，让搜索框真正居中 */
+    .msg-slot.not-login { display: none; }
     .search-box { order: 2; flex: 1; max-width: none; min-width: 0; padding: var(--sp-2) var(--sp-3); } /* min-width:0 允许收缩；移动端恢复 flex:1 吃掉中间 */
     .ph-tip { display: none; } /* 窄屏占位文案收短 */
     .nav-links { display: none; } /* 顶部链接由底部导航接管 */
