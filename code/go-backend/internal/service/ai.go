@@ -272,6 +272,10 @@ func ruleAnswer(dishes, stations []store.Row, conds AIConditions) string {
 				asString(st["name"]), asString(st["canteen_name"]), st["rating_avg"], store.ToInt(st["review_count"])))
 		}
 		parts = append(parts, "根据平台评分推荐（含演示样本，价格仅供参考）：\n"+strings.Join(tops, "\n"))
+	} else if len(conds.ExcludeIDs) > 0 {
+		parts = append(parts, "平台内符合该条件的推荐已经全部展示过了，可以换个口味或价格带再试试。")
+	} else if conds.Keyword != "" {
+		parts = append(parts, fmt.Sprintf("由于目前的数据库限制，暂未收录「%s」相关的评论数据，可以换个品类或换个问法再试试。", conds.Keyword))
 	} else {
 		parts = append(parts, "暂时没找到完全匹配的点位，可以换个口味或价格带再试试。")
 	}

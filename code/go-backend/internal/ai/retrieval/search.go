@@ -39,6 +39,12 @@ func Dishes(ctx context.Context, db Reader, limit int, conds intent.AIConditions
 		where = append(where, "d.id<>?")
 		params = append(params, conds.Exclude)
 	}
+	if len(conds.ExcludeIDs) > 0 {
+		where = append(where, "d.id NOT IN ("+strings.TrimSuffix(strings.Repeat("?,", len(conds.ExcludeIDs)), ",")+")")
+		for _, id := range conds.ExcludeIDs {
+			params = append(params, id)
+		}
+	}
 	if conds.CheaperThan > 0 {
 		where = append(where, "d.price < (SELECT price FROM dish WHERE id=? AND status=0)")
 		params = append(params, conds.CheaperThan)
@@ -61,6 +67,17 @@ func Dishes(ctx context.Context, db Reader, limit int, conds intent.AIConditions
 		where = append(where, `FIND_IN_SET(?, REPLACE(REPLACE(d.taboo_tags, " ", ""), "，", ",")) > 0`)
 		params = append(params, t)
 	}
+	for _, group := range conds.Taste {
+		// 口味筛选：组内任一标签命中即可（组间 AND）
+		ors := make([]string, 0, len(group))
+		for _, tag := range group {
+			ors = append(ors, `FIND_IN_SET(?, REPLACE(REPLACE(d.taste_tags, " ", ""), "，", ",")) > 0`)
+			params = append(params, tag)
+		}
+		if len(ors) > 0 {
+			where = append(where, "("+strings.Join(ors, " OR ")+")")
+		}
+	}
 	if conds.Mild {
 		where = append(where, "d.taste_tags LIKE ? AND d.taste_tags NOT LIKE ? AND d.name NOT LIKE ?")
 		params = append(params, "%清淡%", "%辣%", "%辣%")
@@ -72,6 +89,11 @@ func Dishes(ctx context.Context, db Reader, limit int, conds intent.AIConditions
 	if conds.WantDelivery {
 		where = append(where, "c.type > 0")
 	}
+	// 候选池放大 4 倍后打散（同分随机 + 跨档口去重），避免每次提问都固定命中同几道菜
+	poolSize := limit * 4
+	if poolSize < 24 {
+		poolSize = 24
+	}
 	dishes, err := db.RowsContext(ctx,
 		`SELECT d.id, d.name, d.price, d.taste_tags, d.taboo_tags, s.id AS station_id, s.name AS station_name,
                 c.id AS canteen_id, c.name AS canteen_name, c.type, c.avg_price,
@@ -81,12 +103,12 @@ func Dishes(ctx context.Context, db Reader, limit int, conds intent.AIConditions
          JOIN canteen c ON c.id = s.canteen_id
          JOIN review_summary sm ON sm.subject_type = 0 AND sm.subject_id = d.id
          WHERE `+strings.Join(where, " AND ")+`
-         ORDER BY sm.rating_avg DESC, sm.review_count DESC, d.id ASC
-         LIMIT ?`, append(params, limit)...)
+         ORDER BY sm.rating_avg DESC, sm.review_count DESC, RAND()
+         LIMIT ?`, append(params, poolSize)...)
 	if err != nil {
 		return nil, err
 	}
-	// Keep the highest-ranked dish per station, preserving stable SQL order.
+	// Keep the highest-ranked dish per station, preserving SQL order.
 	seen := map[int]bool{}
 	unique := dishes[:0]
 	for _, dish := range dishes {
@@ -97,12 +119,15 @@ func Dishes(ctx context.Context, db Reader, limit int, conds intent.AIConditions
 		}
 	}
 	dishes = unique
+	if len(dishes) > limit {
+		dishes = dishes[:limit]
+	}
 	return dishes, nil
 }
 
 func Stations(ctx context.Context, db Reader, limit int, c intent.AIConditions) ([]store.Row, error) {
-	// A station alone cannot prove a price or dietary constraint.
-	if len(c.Allowed) > 0 || c.PriceMin != nil || c.PriceMax != nil || len(c.Taboo) > 0 || c.Mild || c.RatingMin > 0 || c.WantDelivery || c.Keyword != "" || c.DishID > 0 || c.CheaperThan > 0 || c.Exclude > 0 {
+	// A station alone cannot prove a price, taste or dietary constraint.
+	if len(c.Allowed) > 0 || c.PriceMin != nil || c.PriceMax != nil || len(c.Taboo) > 0 || len(c.Taste) > 0 || c.Mild || c.RatingMin > 0 || c.WantDelivery || c.Keyword != "" || c.DishID > 0 || c.CheaperThan > 0 || c.Exclude > 0 || len(c.ExcludeIDs) > 0 {
 		return nil, nil
 	}
 	return db.RowsContext(ctx,
@@ -112,5 +137,5 @@ func Stations(ctx context.Context, db Reader, limit int, c intent.AIConditions) 
              JOIN canteen c ON c.id = s.canteen_id
              JOIN review_summary sm ON sm.subject_type = 1 AND sm.subject_id = s.id
              WHERE s.status < 2 AND c.enabled = 1 AND sm.review_count > 0
-             ORDER BY sm.rating_avg DESC, sm.review_count DESC, s.id ASC LIMIT ?`, limit)
+             ORDER BY sm.rating_avg DESC, sm.review_count DESC, RAND() LIMIT ?`, limit)
 }

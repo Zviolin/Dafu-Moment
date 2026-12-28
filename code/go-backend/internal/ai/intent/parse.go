@@ -18,10 +18,38 @@ var tabooPatterns = []struct {
 }
 
 var categoryHints = []string{
-	"麻辣烫", "麻辣香锅", "沙县", "兰州拉面", "黄焖鸡", "奶茶", "咖啡", "汉堡",
-	"炸鸡", "披萨", "饺子", "包子", "粥", "面", "米线", "螺蛳粉", "烤肉", "烧烤",
-	"水果", "轻食", "沙拉", "炒饭", "盖浇饭", "自选餐", "甜点", "蛋糕", "烧腊",
+	"麻辣烫", "麻辣香锅", "麻辣拌", "沙县", "兰州拉面", "黄焖鸡", "奶茶", "果茶", "水果茶",
+	"咖啡", "汉堡", "披萨", "炸鸡", "饺子", "包子", "馄饨", "扁肉", "粥", "米线",
+	"米粉", "河粉", "肠粉", "酸辣粉", "螺蛳粉", "土豆粉", "烤肉", "烧烤", "火锅", "冒菜",
+	"串串", "关东煮", "寿司", "日式", "日料", "韩式", "韩餐", "湘菜", "川菜", "粤菜",
+	"东北菜", "陕西菜", "闽菜", "家常菜", "快餐", "简餐", "铁板", "水果", "轻食", "沙拉",
+	"炒饭", "盖浇饭", "自选餐", "自选菜", "甜点", "甜品", "蛋糕", "面包", "烧腊", "小吃",
+	"面食", "面点", "米饭套餐", "粉面", "面",
 }
+
+// 同义说法 → 平台检索关键词（如「日料」对应库内档口品类「日式」）
+var categoryAliases = []struct {
+	re *regexp.Regexp
+	kw string
+}{
+	{regexp.MustCompile(`日料|日式料理`), "日式"},
+	{regexp.MustCompile(`韩料|韩餐|韩国菜`), "韩式"},
+}
+
+// 口味词 → dish.taste_tags 词表（组内 OR、组间 AND；麻/辣单独处理见 ParseConditions）
+var tasteGroups = []struct {
+	re   *regexp.Regexp
+	tags []string
+}{
+	{regexp.MustCompile(`清淡|少油|不油|清爽`), []string{"清淡", "少油"}},
+	{regexp.MustCompile(`酸甜|糖醋`), []string{"酸甜"}},
+	{regexp.MustCompile(`咸鲜|鲜香`), []string{"咸鲜"}},
+	{regexp.MustCompile(`爽口|开胃`), []string{"爽口"}},
+	{regexp.MustCompile(`浓郁|重口`), []string{"浓郁"}},
+}
+
+// 非口味语境里含「麻」的常见词：先剔除再扫口味词（避免「麻烦推荐一下」「麻酱」被当成要吃麻辣）
+var tasteNoise = regexp.MustCompile(`麻烦|麻酱|麻薯|麻花|芝麻|麻油|麻将|麻婆豆腐|麻豆|麻疹`)
 
 var (
 	budget         = regexp.MustCompile(`(?:只有|预算|最多|不超过|不高于|不多于|不超|上限|不贵于)\s*(\d+(?:\.\d+)?)\s*(?:块钱?|元)?`)
@@ -42,14 +70,16 @@ type AIConditions struct {
 	CheaperThan int   `json:"cheaperThan,omitempty"`
 	Exclude     int   `json:"exclude,omitempty"`
 
-	PriceMin       *float64 `json:"priceMin"`
-	PriceMax       *float64 `json:"priceMax"`
-	Taboo          []string `json:"taboo"`
-	Keyword        string   `json:"keyword"`
-	Mild           bool     `json:"mild,omitempty"`
-	RatingMin      float64  `json:"ratingMin,omitempty"`
-	WantDelivery   bool     `json:"wantDelivery"`
-	WantHighRating bool     `json:"wantHighRating"`
+	PriceMin       *float64   `json:"priceMin"`
+	PriceMax       *float64   `json:"priceMax"`
+	Taboo          []string   `json:"taboo"`
+	Keyword        string     `json:"keyword"`
+	Mild           bool       `json:"mild,omitempty"`
+	RatingMin      float64    `json:"ratingMin,omitempty"`
+	WantDelivery   bool       `json:"wantDelivery"`
+	WantHighRating bool       `json:"wantHighRating"`
+	Taste          [][]string `json:"taste,omitempty"`
+	ExcludeIDs     []int      `json:"excludeIds,omitempty"`
 }
 
 func ParseConditions(question string) AIConditions {
@@ -97,10 +127,43 @@ func ParseConditions(question string) AIConditions {
 	if reHighRating.MatchString(q) {
 		conds.WantHighRating = true
 	}
-	for _, c := range categoryHints {
-		if strings.Contains(q, c) {
-			conds.Keyword = c
+	// 品类关键词：同义说法优先，其次扩展词表
+	for _, a := range categoryAliases {
+		if a.re.MatchString(q) {
+			conds.Keyword = a.kw
 			break
+		}
+	}
+	if conds.Keyword == "" {
+		for _, c := range categoryHints {
+			if strings.Contains(q, c) {
+				conds.Keyword = c
+				break
+			}
+		}
+	}
+	// 口味：先剔除命中的品类词与「麻烦/麻酱」等干扰词，再扫口味词
+	tasteText := q
+	if conds.Keyword != "" {
+		tasteText = strings.ReplaceAll(tasteText, conds.Keyword, "")
+	}
+	tasteText = tasteNoise.ReplaceAllString(tasteText, "")
+	if !conds.Mild {
+		// 「麻辣」= 辣或麻任一命中即可；单独「麻」只认 微麻，单独「辣」认 偏辣/香辣
+		if strings.Contains(tasteText, "麻辣") {
+			conds.Taste = append(conds.Taste, []string{"偏辣", "香辣", "微麻"})
+		} else {
+			if strings.Contains(tasteText, "麻") {
+				conds.Taste = append(conds.Taste, []string{"微麻"})
+			}
+			if strings.Contains(tasteText, "辣") {
+				conds.Taste = append(conds.Taste, []string{"偏辣", "香辣"})
+			}
+		}
+	}
+	for _, g := range tasteGroups {
+		if g.re.MatchString(tasteText) {
+			conds.Taste = append(conds.Taste, g.tags)
 		}
 	}
 	return conds
