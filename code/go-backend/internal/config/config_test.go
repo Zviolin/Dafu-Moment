@@ -44,7 +44,7 @@ func TestLoadNumberConstants(t *testing.T) {
 	if n.CommentMaxLen != 300 || n.CheckinPhotosMax != 9 || n.FavoriteGroupMax != 20 || n.DraftMax != 100 {
 		t.Fatalf("业务上限常量异常: %+v", n)
 	}
-	if len(n.GrowthTargets) != 6 || n.GrowthTargets[1] != 10 || n.GrowthTargets[6] != 3 {
+	if len(n.GrowthTargets) != 6 || n.GrowthTargets[7] != 10 || n.GrowthTargets[6] != 3 {
 		t.Fatalf("GrowthTargets 异常: %+v", n.GrowthTargets)
 	}
 	if len(n.TitleTiers) != 5 || n.TitleTiers[0].Name != "美食新客" || n.TitleTiers[4].Min != 700 {

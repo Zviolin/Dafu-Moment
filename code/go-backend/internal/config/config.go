@@ -103,7 +103,7 @@ type Numbers struct {
 	DraftPayloadMax  int
 	DraftSummaryLen  int
 
-	// 成长任务目标（action_type → 累计目标）
+	// 成长任务目标（action_type → 累计目标）：1 签到（每日任务，无累计目标）/ 2 点评 / 3 喂食 / 4 收藏 / 5 互动 / 6 分享 / 7 探店打卡
 	GrowthTargets map[int]int
 	// 头衔贡献分权重
 	ContribReview   int
@@ -214,7 +214,7 @@ func Load() *Config {
 			DraftPayloadMax:  64 * 1024,
 			DraftSummaryLen:  80,
 
-			GrowthTargets:   map[int]int{1: 10, 2: 20, 3: 3, 4: 8, 5: 50, 6: 3},
+			GrowthTargets:   map[int]int{2: 20, 3: 3, 4: 8, 5: 50, 6: 3, 7: 10},
 			ContribReview:   10,
 			ContribLike:     2,
 			ContribFavorite: 1,

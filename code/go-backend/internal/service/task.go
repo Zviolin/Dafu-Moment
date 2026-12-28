@@ -62,21 +62,22 @@ func (s *TaskService) countRows(table string, userID int64, today bool, dateCol 
 	return store.ToInt(row["c"]), nil
 }
 
-// interactionCount 互动数：点过赞 + 发过评论
+// interactionCount 互动数：点过赞 + 动态评论 + 点评回复（与任务文案「点赞/评论/回复任意一次」一致）
 func (s *TaskService) interactionCount(userID int64, today bool) (int, error) {
 	total, err := s.countRows("review_like", userID, today, "", nil)
 	if err != nil {
 		return 0, err
 	}
-	commentTable := ""
 	if schema.HasTable(s.db, "post_comment") {
-		commentTable = "post_comment"
-	} else if schema.HasTable(s.db, "review_reply") && schema.HasColumn(s.db, "review_reply", "parent_type") {
-		commentTable = "review_reply"
-	}
-	if commentTable != "" {
 		zero := 0
-		n, err := s.countRows(commentTable, userID, today, "", &zero)
+		n, err := s.countRows("post_comment", userID, today, "", &zero)
+		if err != nil {
+			return 0, err
+		}
+		total += n
+	}
+	if schema.HasTable(s.db, "review_reply") {
+		n, err := s.countRows("review_reply", userID, today, "", nil)
 		if err != nil {
 			return 0, err
 		}
@@ -97,19 +98,21 @@ func (s *TaskService) shareCount(userID int64, today bool) (int, error) {
 // ProgressOf 某动作类型的完成度（今日 + 累计）
 func (s *TaskService) ProgressOf(userID int64, actionType int) (int, int, error) {
 	switch actionType {
-	case 1: // 打卡/签到
-		if schema.HasTable(s.db, "user_signin") {
-			total, err := s.db.QueryOne("SELECT COUNT(*) c FROM user_signin WHERE user_id = ?", userID)
-			if err != nil {
-				return 0, 0, err
-			}
-			today, err := s.db.QueryOne(
-				"SELECT COUNT(*) c FROM user_signin WHERE user_id = ? AND signin_date = CURDATE()", userID)
-			if err != nil {
-				return 0, 0, err
-			}
-			return store.ToInt(today["c"]), store.ToInt(total["c"]), nil
+	case 1: // 每日签到：统计 user_signin（签到与探店打卡已拆分，探店打卡走 action_type=7）
+		if !schema.HasTable(s.db, "user_signin") {
+			return 0, 0, nil
 		}
+		total, err := s.db.QueryOne("SELECT COUNT(*) c FROM user_signin WHERE user_id = ?", userID)
+		if err != nil {
+			return 0, 0, err
+		}
+		today, err := s.db.QueryOne(
+			"SELECT COUNT(*) c FROM user_signin WHERE user_id = ? AND signin_date = CURDATE()", userID)
+		if err != nil {
+			return 0, 0, err
+		}
+		return store.ToInt(today["c"]), store.ToInt(total["c"]), nil
+	case 7: // 探店打卡：统计 check_in（食堂/档口/菜品页一键打卡动作）
 		if !schema.HasTable(s.db, "check_in") {
 			return 0, 0, nil
 		}
@@ -376,27 +379,46 @@ func (s *TaskService) ClaimTask(ctx context.Context, userID, taskID int64) (map[
 
 	var claimID int64
 	var claimStatus int
-	cr := tx.QueryRowContext(ctx,
-		"SELECT id, status FROM task_claim WHERE user_id = ? AND task_id = ? AND claim_date = CURDATE()", userID, taskID)
-	hasClaim := cr.Scan(&claimID, &claimStatus) == nil
-	if hasClaim {
-		if claimStatus == 2 {
-			_ = tx.Rollback()
-			return nil, response.Conflict("今日已领取该任务", nil)
-		}
-		if _, err := tx.ExecContext(ctx,
-			"UPDATE task_claim SET status = 2, completed_at = COALESCE(completed_at, NOW()), claimed_at = NOW() WHERE id = ?",
-			claimID); err != nil {
-			_ = tx.Rollback()
-			return nil, err
+	if isDaily {
+		// 每日任务按当天 claim_date 复检
+		cr := tx.QueryRowContext(ctx,
+			"SELECT id, status FROM task_claim WHERE user_id = ? AND task_id = ? AND claim_date = CURDATE()", userID, taskID)
+		if cr.Scan(&claimID, &claimStatus) == nil {
+			if claimStatus == 2 {
+				_ = tx.Rollback()
+				return nil, response.Conflict("今日已领取该任务", nil)
+			}
+			if _, err := tx.ExecContext(ctx,
+				"UPDATE task_claim SET status = 2, completed_at = COALESCE(completed_at, NOW()), claimed_at = NOW() WHERE id = ?",
+				claimID); err != nil {
+				_ = tx.Rollback()
+				return nil, err
+			}
+		} else {
+			if _, err := tx.ExecContext(ctx,
+				"INSERT INTO task_claim (user_id, task_id, claim_date, status, completed_at, claimed_at) VALUES (?, ?, CURDATE(), 2, NOW(), NOW())",
+				userID, taskID); err != nil {
+				_ = tx.Rollback()
+				if isDuplicateKey(err) {
+					return nil, response.Conflict("今日已领取该任务", nil)
+				}
+				return nil, err
+			}
 		}
 	} else {
+		// 成长任务一次性：status=2 不限日期复检（否则跨午夜两个并发请求可各插一行领两次奖励）
+		cr := tx.QueryRowContext(ctx,
+			"SELECT id FROM task_claim WHERE user_id = ? AND task_id = ? AND status = 2 LIMIT 1", userID, taskID)
+		if cr.Scan(&claimID) == nil {
+			_ = tx.Rollback()
+			return nil, response.Conflict("该成长任务已领取", nil)
+		}
 		if _, err := tx.ExecContext(ctx,
 			"INSERT INTO task_claim (user_id, task_id, claim_date, status, completed_at, claimed_at) VALUES (?, ?, CURDATE(), 2, NOW(), NOW())",
 			userID, taskID); err != nil {
 			_ = tx.Rollback()
 			if isDuplicateKey(err) {
-				return nil, response.Conflict("今日已领取该任务", nil)
+				return nil, response.Conflict("该成长任务已领取", nil)
 			}
 			return nil, err
 		}

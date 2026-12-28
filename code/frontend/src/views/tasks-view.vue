@@ -100,17 +100,18 @@ const ICONS = {
     shirt: '<path d="M8.5 4L12 5.5 15.5 4l4.5 3.5-2.5 2.5-1.5-1V20h-8v-11l-1.5 1L4 7.5z"/>',
 };
 
-const ICON_BY_ACTION = { 1: 'cal', 2: 'starpen', 3: 'bowl', 4: 'mark', 5: 'chat', 6: 'up' };
+const ICON_BY_ACTION = { 1: 'cal', 2: 'starpen', 3: 'bowl', 4: 'mark', 5: 'chat', 6: 'up', 7: 'pin' };
 /* 动作类型 → 一句话说明。
  * 长度控制在 10 个汉字内：任务行是「图标 + 标题 + 金币 + 说明 + 按钮」四段横排，
  * 390px 手机上说明超过这个长度会被省略号截断（2026-12-14 收紧）。 */
 const DESC_BY_ACTION = {
-    1: '任意点位打卡一次',
+    1: '完成一次每日签到',
     2: '发布一条有效点评',
     3: '福宝小屋投喂一次',
     4: '收藏任意菜品档口',
     5: '点赞评论回复一次',
     6: '发布一条美食动态',
+    7: '到店探店打卡一次',
 };
 const tab = ref('daily');
 const loaded = ref(false);
@@ -134,12 +135,13 @@ function desc_of(action) { return DESC_BY_ACTION[action] || '完成任务'; }
  *   分享       → 发动态 */
 function route_of(action) {
     switch (Number(action)) {
-        case 1: return { path: '/list' };           // 打卡
+        case 1: return { path: '/checkin' };        // 签到
         case 2: return { path: '/list' };           // 点评
         case 3: return { path: '/pet' };            // 喂食
         case 4: return { path: '/search' };         // 收藏：先搜到目标
         case 5: return { path: '/circle' };         // 互动
         case 6: return { path: '/post-publish' };   // 分享
+        case 7: return { path: '/list' };           // 探店打卡（点位列表 → 详情页打卡）
         default: return { path: '/' };
     }
 }

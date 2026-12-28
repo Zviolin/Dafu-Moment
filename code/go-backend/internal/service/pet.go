@@ -149,6 +149,11 @@ func (s *PetService) Feed(ctx context.Context, userID int64) (map[string]interfa
 	if err != nil {
 		return nil, err
 	}
+	// 统一锁域：先锁 user 行（与任务领取/签到共用同一把锁），避免并发记账余额错乱
+	if _, err := tx.ExecContext(ctx, "SELECT id FROM `user` WHERE id = ? FOR UPDATE", userID); err != nil {
+		_ = tx.Rollback()
+		return nil, err
+	}
 	costType := "prop"
 	costAmount := 1
 	var props, exp, feedTotal int
@@ -216,6 +221,11 @@ func (s *PetService) WearDress(ctx context.Context, userID int64, dressID string
 	}
 	tx, err := s.db.BeginTx(ctx)
 	if err != nil {
+		return nil, err
+	}
+	// 统一锁域：先锁 user 行（与任务领取/签到/喂食共用同一把锁），避免并发记账余额错乱
+	if _, err := tx.ExecContext(ctx, "SELECT id FROM `user` WHERE id = ? FOR UPDATE", userID); err != nil {
+		_ = tx.Rollback()
 		return nil, err
 	}
 	if _, err := tx.ExecContext(ctx, "INSERT IGNORE INTO pet (user_id) VALUES (?)", userID); err != nil {
