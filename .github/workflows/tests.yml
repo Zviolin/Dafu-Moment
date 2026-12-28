@@ -52,7 +52,7 @@ jobs:
         working-directory: code/backend
         run: |
           npm ci
-          node --test test/
+          node --test test/*.test.js
 
       - name: 前端依赖 + verify:ui + build
         working-directory: code/frontend
