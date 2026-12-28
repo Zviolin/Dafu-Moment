@@ -1,7 +1,7 @@
 /**
  * 管理后台服务：审核队列 / 内容维护 / 举报处理 / 用户治理 / 敏感词 / 点位提交审核 / 看板
  */
-const { query, query_one } = require('../db/pool');
+const { query, query_one, get_conn } = require('../db/pool');
 const aggregation = require('./aggregation.service');
 const notification = require('./notification.service');
 const { load_dfa_from_db } = require('../utils/dfa');
@@ -223,16 +223,20 @@ async function set_dish_status(id, status) {
 /**
  * 举报列表
  */
-async function report_list(status = 'open') {
-    return query(
+async function report_list(status = 'open', page, size) {
+    const { p, s, off } = page_args(page, size);
+    const list = await query(
         `SELECT rp.*, u.nickname AS reporter_name,
                 r.content AS review_content, r.status AS review_status
          FROM report rp
          JOIN user u ON u.id = rp.reporter_id
          LEFT JOIN review r ON r.subject_type = 0 AND rp.subject_type = 0 AND r.id = rp.subject_id
-         WHERE rp.status = ? ORDER BY rp.created_at DESC LIMIT 100`,
-        [status]
+         WHERE rp.status = ? ORDER BY rp.created_at DESC, rp.id DESC LIMIT ? OFFSET ?`,
+        [status, page == null ? 100 : s, off]
     );
+    if (page == null) return list;
+    const total = await query_one("SELECT COUNT(*) c FROM report WHERE status = ?", [status]);
+    return { list, total: Number(total.c), page: p, size: s };
 }
 
 /**
@@ -273,7 +277,8 @@ async function handle_report(adminId, reportId, input) {
  * @param {number} status - audit_status：0 待审 / 1 通过 / 2 驳回
  * @returns {Promise<{list: Array, total: number}>}
  */
-async function point_submit_list(status = 0) {
+async function point_submit_list(status = 0, page, size) {
+    const { p, s, off } = page_args(page, size);
     const total = await query_one('SELECT COUNT(*) c FROM point_submit WHERE audit_status = ?', [Number(status)]);
     const list = await query(
         `SELECT ps.*, u.nickname AS submitter_name,
@@ -281,10 +286,11 @@ async function point_submit_list(status = 0) {
                                     WHEN 2 THEN (SELECT name FROM station WHERE id = ps.target_id)
                                     ELSE NULL END AS target_name
          FROM point_submit ps JOIN user u ON u.id = ps.submitter_id
-         WHERE ps.audit_status = ? ORDER BY ps.created_at ASC LIMIT 100`,
-        [Number(status)]
+         WHERE ps.audit_status = ? ORDER BY ps.created_at ASC, ps.id ASC LIMIT ? OFFSET ?`,
+        [Number(status), page == null ? 100 : s, off]
     );
-    return { list, total: Number(total.c) };
+    if (page == null) return { list, total: Number(total.c) };
+    return { list, total: Number(total.c), page: p, size: s };
 }
 
 /**
@@ -305,44 +311,42 @@ async function point_submit_approve(adminId, id, input = {}) {
     }
     payload = payload || {};
     const name = String(payload.name || '').trim();
-    let createdId = null;
-    if (Number(row.submit_type) === 0) {
-        // 新点位：type 取 payload.type（默认 0 校内食堂），人均可空；created_by 记提交人（03 §2 录入留痕）
-        const r = await query(
-            'INSERT INTO canteen (name, type, campus, location, avg_price, created_by) VALUES (?, ?, ?, ?, ?, ?)',
-            [name, Number(payload.type) || 0, '旗山校区', payload.location || '', payload.avgPrice ?? null, row.submitter_id]
-        );
-        createdId = r.insertId;
-    } else if (Number(row.submit_type) === 1) {
-        // 新档口：挂靠提交时校验过的点位
-        const r = await query(
-            'INSERT INTO station (canteen_id, name, category) VALUES (?, ?, ?)',
-            [row.target_id, name, payload.category || '']
-        );
-        createdId = r.insertId;
-    } else if (Number(row.submit_type) === 2) {
-        // 新菜品：挂靠提交时校验过的档口
-        const r = await query(
-            'INSERT INTO dish (station_id, name, price, taste_tags, taboo_tags, first_seen_at) VALUES (?, ?, ?, ?, ?, NOW())',
-            [row.target_id, name, payload.price || 0, payload.tasteTags || '', payload.tabooTags || '']
-        );
-        createdId = r.insertId;
-    } else {
-        // 档口入驻申请：仅回写审核结论，由运营线下开通档口后台账号
-        createdId = null;
-    }
-    await query(
-        'UPDATE point_submit SET audit_status = 1, auditor_id = ?, audit_comment = ? WHERE id = ?',
-        [adminId, String(input.comment || '').slice(0, 255), id]
-    );
-    const submit_type = Number(row.submit_type);
-    const pass_text = submit_type === 3
-        ? `你提交的「${name}」入驻申请已通过，运营会尽快联系你开通档口后台`
-        : submit_type === 4
-            ? `你提交的「${name}」纠错信息已通过，运营会尽快核对修正`
-            : `你提交的「${name}」已审核通过并上架`;
-    await notification.create(row.submitter_id, 'audit', '点位提交已通过', pass_text, 'point_submit', id);
-    return { id, createdId };
+    return with_point_submit_decision(row, adminId, 1, String(input.comment || '').slice(0, 255), async (write, notify) => {
+        let createdId = null;
+        if (Number(row.submit_type) === 0) {
+            // 新点位：type 取 payload.type（默认 0 校内食堂），人均可空；created_by 记提交人（03 §2 录入留痕）
+            const r = await write(
+                'INSERT INTO canteen (name, type, campus, location, avg_price, created_by) VALUES (?, ?, ?, ?, ?, ?)',
+                [name, Number(payload.type) || 0, '旗山校区', payload.location || '', payload.avgPrice ?? null, row.submitter_id]
+            );
+            createdId = r.insertId;
+        } else if (Number(row.submit_type) === 1) {
+            // 新档口：挂靠提交时校验过的点位
+            const r = await write(
+                'INSERT INTO station (canteen_id, name, category) VALUES (?, ?, ?)',
+                [row.target_id, name, payload.category || '']
+            );
+            createdId = r.insertId;
+        } else if (Number(row.submit_type) === 2) {
+            // 新菜品：挂靠提交时校验过的档口
+            const r = await write(
+                'INSERT INTO dish (station_id, name, price, taste_tags, taboo_tags, first_seen_at) VALUES (?, ?, ?, ?, ?, NOW())',
+                [row.target_id, name, payload.price || 0, payload.tasteTags || '', payload.tabooTags || '']
+            );
+            createdId = r.insertId;
+        } else {
+            // 档口入驻申请：仅回写审核结论，由运营线下开通档口后台账号
+            createdId = null;
+        }
+        const submit_type = Number(row.submit_type);
+        const pass_text = submit_type === 3
+            ? `你提交的「${name}」入驻申请已通过，运营会尽快联系你开通档口后台`
+            : submit_type === 4
+                ? `你提交的「${name}」纠错信息已通过，运营会尽快核对修正`
+                : `你提交的「${name}」已审核通过并上架`;
+        if (notify) await notification.insert(row.submitter_id, 'audit', '点位提交已通过', pass_text, 'point_submit', id, write);
+        return { id, createdId };
+    });
 }
 
 /**
@@ -357,18 +361,38 @@ async function point_submit_reject(adminId, id, input = {}) {
     const row = await query_one('SELECT * FROM point_submit WHERE id = ?', [id]);
     if (!row) throw err.not_found('提交不存在');
     if (Number(row.audit_status) !== 0) throw err.conflict('该提交已处理');
-    await query(
-        'UPDATE point_submit SET audit_status = 2, auditor_id = ?, audit_comment = ? WHERE id = ?',
-        [adminId, comment, id]
-    );
     // payload 仅用于取名称做通知文案，解析失败不影响驳回
     let payload = row.payload;
     if (typeof payload === 'string') {
         try { payload = JSON.parse(payload); } catch { payload = {}; }
     }
     const name = String((payload || {}).name || '内容').slice(0, 32);
-    await notification.create(row.submitter_id, 'audit', '点位提交未通过',
-        `你提交的「${name}」未通过审核。理由：${comment}`, 'point_submit', id);
+    await with_point_submit_decision(row, adminId, 2, comment, async (write, notify) => {
+        if (notify) await notification.insert(row.submitter_id, 'audit', '点位提交未通过',
+            `你提交的「${name}」未通过审核。理由：${comment}`, 'point_submit', id, write);
+    });
+}
+
+async function with_point_submit_decision(row, adminId, status, comment, apply) {
+    const notify = await notification.privacy_allowed(row.submitter_id, 'audit');
+    const conn = await get_conn();
+    try {
+        await conn.beginTransaction();
+        const write = async (sql, params) => (await conn.query(sql, params))[0];
+        const result = await write(
+            'UPDATE point_submit SET audit_status = ?, auditor_id = ?, audit_comment = ? WHERE id = ? AND audit_status = 0',
+            [status, adminId, comment, row.id]
+        );
+        if (!result.affectedRows) throw err.conflict('该提交已处理');
+        const data = await apply(write, notify);
+        await conn.commit();
+        return data;
+    } catch (error) {
+        await conn.rollback();
+        throw error;
+    } finally {
+        conn.release();
+    }
 }
 
 /* ---------------- 用户治理 ---------------- */

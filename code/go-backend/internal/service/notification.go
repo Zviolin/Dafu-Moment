@@ -3,6 +3,7 @@
 package service
 
 import (
+	"database/sql"
 	"time"
 
 	"github.com/dafu-shike/go-backend/internal/pkg/schema"
@@ -66,7 +67,11 @@ func CreateNotification(db *store.DB, userID int64, notifyType, title, content s
 	if !PrivacyAllowed(db, userID, notifyType) {
 		return nil
 	}
-	_, err := db.Exec(
+	return insertNotification(db.Exec, userID, notifyType, title, content, refType, refID)
+}
+
+func insertNotification(exec func(string, ...interface{}) (sql.Result, error), userID int64, notifyType, title, content string, refType, refID interface{}) error {
+	_, err := exec(
 		"INSERT INTO notification (user_id, type, title, content, ref_type, ref_id) VALUES (?, ?, ?, ?, ?, ?)",
 		userID, notifyType, title, content, refType, refID)
 	return err

@@ -112,7 +112,7 @@ func (h *AdminHandler) PointSubmits(w http.ResponseWriter, r *http.Request) {
 			status = n
 		}
 	}
-	data, err := h.admin.PointSubmitList(status)
+	data, err := h.admin.PointSubmitList(status, pageInt(r.URL.Query().Get("page"), 0), pageInt(r.URL.Query().Get("size"), 20))
 	if err != nil {
 		response.Fail(w, err)
 		return
@@ -122,7 +122,7 @@ func (h *AdminHandler) PointSubmits(w http.ResponseWriter, r *http.Request) {
 
 // PointApprove POST /api/admin/point-submits/{id}/approve
 func (h *AdminHandler) PointApprove(w http.ResponseWriter, r *http.Request) {
-	data, err := h.admin.PointSubmitApprove(adminID(r), pathID(r), bodyMap(r))
+	data, err := h.admin.PointSubmitApprove(r.Context(), adminID(r), pathID(r), bodyMap(r))
 	if err != nil {
 		response.Fail(w, err)
 		return
@@ -132,7 +132,7 @@ func (h *AdminHandler) PointApprove(w http.ResponseWriter, r *http.Request) {
 
 // PointReject POST /api/admin/point-submits/{id}/reject
 func (h *AdminHandler) PointReject(w http.ResponseWriter, r *http.Request) {
-	if err := h.admin.PointSubmitReject(adminID(r), pathID(r), bodyMap(r)); err != nil {
+	if err := h.admin.PointSubmitReject(r.Context(), adminID(r), pathID(r), bodyMap(r)); err != nil {
 		response.Fail(w, err)
 		return
 	}
@@ -548,7 +548,7 @@ func (h *AdminHandler) Reports(w http.ResponseWriter, r *http.Request) {
 	if status == "" {
 		status = "open"
 	}
-	data, err := h.admin.ReportList(status)
+	data, err := h.admin.ReportList(status, pageInt(r.URL.Query().Get("page"), 0), pageInt(r.URL.Query().Get("size"), 20))
 	if err != nil {
 		response.Fail(w, err)
 		return

@@ -1592,7 +1592,7 @@ admin.post('/audit/:reviewId', async (req, res, next) => {
 
 /* 点位提交审核 */
 admin.get('/point-submits', async (req, res, next) => {
-    try { ok(res, await adminSvc.point_submit_list(Number(req.query.status ?? 0))); } catch (e) { next(e); }
+    try { ok(res, await adminSvc.point_submit_list(Number(req.query.status ?? 0), req.query.page, req.query.size)); } catch (e) { next(e); }
 });
 admin.post('/point-submits/:id/approve', async (req, res, next) => {
     try { ok(res, await adminSvc.point_submit_approve(req.user.id, Number(req.params.id), req.body || {})); } catch (e) { next(e); }
@@ -1766,7 +1766,7 @@ admin.put('/dishes/:id/status', async (req, res, next) => {
 });
 
 admin.get('/reports', async (req, res, next) => {
-    try { ok(res, await adminSvc.report_list(req.query.status || 'open')); } catch (e) { next(e); }
+    try { ok(res, await adminSvc.report_list(req.query.status || 'open', req.query.page, req.query.size)); } catch (e) { next(e); }
 });
 admin.post('/reports/:id/handle', async (req, res, next) => {
     try { await adminSvc.handle_report(req.user.id, Number(req.params.id), req.body); ok(res); } catch (e) { next(e); }

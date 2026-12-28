@@ -3,6 +3,8 @@
 package service
 
 import (
+	"context"
+	"database/sql"
 	"encoding/json"
 	"math"
 	"strings"
@@ -463,17 +465,29 @@ func (s *AdminService) SetDishStatus(id int64, status interface{}) error {
 /* ---------------- 举报处理 ---------------- */
 
 // ReportList 举报列表
-func (s *AdminService) ReportList(status string) ([]store.Row, error) {
+func (s *AdminService) ReportList(status string, page, size int) (interface{}, error) {
 	if status == "" {
 		status = "open"
 	}
-	return s.db.Query(
+	q, offset := pageArgs(page, size)
+	if page == 0 {
+		q.Size = 100
+	}
+	list, err := s.db.Query(
 		"SELECT rp.*, u.nickname AS reporter_name,\n"+
 			"        r.content AS review_content, r.status AS review_status\n"+
 			" FROM report rp\n"+
 			" JOIN `user` u ON u.id = rp.reporter_id\n"+
 			" LEFT JOIN review r ON r.subject_type = 0 AND rp.subject_type = 0 AND r.id = rp.subject_id\n"+
-			" WHERE rp.status = ? ORDER BY rp.created_at DESC LIMIT 100", status)
+			" WHERE rp.status = ? ORDER BY rp.created_at DESC, rp.id DESC LIMIT ? OFFSET ?", status, q.Size, offset)
+	if err != nil || page == 0 {
+		return list, err
+	}
+	total, err := s.db.QueryOne("SELECT COUNT(*) c FROM report WHERE status = ?", status)
+	if err != nil {
+		return nil, err
+	}
+	return model.NewPageResult(list, store.ToInt(total["c"]), q), nil
 }
 
 // HandleReport 处理举报（resolved 可连带折叠评价 / rejected）
@@ -530,7 +544,11 @@ func (s *AdminService) HandleReport(adminID, reportID int64, input map[string]in
 /* ---------------- 点位提交审核 ---------------- */
 
 // PointSubmitList 点位提交列表（audit_status 0/1/2）
-func (s *AdminService) PointSubmitList(status int) (map[string]interface{}, error) {
+func (s *AdminService) PointSubmitList(status, page, size int) (interface{}, error) {
+	q, offset := pageArgs(page, size)
+	if page == 0 {
+		q.Size = 100
+	}
 	total, err := s.db.QueryOne("SELECT COUNT(*) c FROM point_submit WHERE audit_status = ?", status)
 	if err != nil {
 		return nil, err
@@ -541,11 +559,16 @@ func (s *AdminService) PointSubmitList(status int) (map[string]interface{}, erro
 			"                            WHEN 2 THEN (SELECT name FROM station WHERE id = ps.target_id)\n"+
 			"                            ELSE NULL END AS target_name\n"+
 			" FROM point_submit ps JOIN `user` u ON u.id = ps.submitter_id\n"+
-			" WHERE ps.audit_status = ? ORDER BY ps.created_at ASC LIMIT 100", status)
+			" WHERE ps.audit_status = ? ORDER BY ps.created_at ASC, ps.id ASC LIMIT ? OFFSET ?", status, q.Size, offset)
 	if err != nil {
 		return nil, err
 	}
-	return map[string]interface{}{"list": DecodeJSONRows(list, "payload"), "total": store.ToInt(total["c"])}, nil
+	decoded := DecodeJSONRows(list, "payload")
+	count := store.ToInt(total["c"])
+	if page == 0 {
+		return map[string]interface{}{"list": decoded, "total": count}, nil
+	}
+	return model.NewPageResult(decoded, count, q), nil
 }
 
 func parsePayload(v interface{}) map[string]interface{} {
@@ -567,7 +590,7 @@ func parsePayload(v interface{}) map[string]interface{} {
 }
 
 // PointSubmitApprove 通过点位提交（按 submit_type 写入主表并通知）
-func (s *AdminService) PointSubmitApprove(adminID, id int64, input map[string]interface{}) (map[string]interface{}, error) {
+func (s *AdminService) PointSubmitApprove(ctx context.Context, adminID, id int64, input map[string]interface{}) (map[string]interface{}, error) {
 	row, err := s.db.QueryOne("SELECT * FROM point_submit WHERE id = ?", id)
 	if err != nil {
 		return nil, err
@@ -577,6 +600,17 @@ func (s *AdminService) PointSubmitApprove(adminID, id int64, input map[string]in
 	}
 	if store.ToInt(row["audit_status"]) != 0 {
 		return nil, response.Conflict("该提交已处理", nil)
+	}
+	userID := asInt64(row["submitter_id"])
+	notify := PrivacyAllowed(s.db, userID, "audit")
+	tx, err := s.db.BeginTx(ctx)
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback()
+	comment := truncateRunes(asString(input["comment"]), 255)
+	if err := claimPointSubmit(ctx, tx, id, adminID, 1, comment); err != nil {
+		return nil, err
 	}
 	payload := parsePayload(row["payload"])
 	name := strings.TrimSpace(asString(payload["name"]))
@@ -593,7 +627,7 @@ func (s *AdminService) PointSubmitApprove(adminID, id int64, input map[string]in
 		if n, ok := toNumber(payload["avgPrice"]); ok {
 			avgPrice = n
 		}
-		res, err := s.db.Exec(
+		res, err := tx.ExecContext(ctx,
 			"INSERT INTO canteen (name, type, campus, location, avg_price, created_by) VALUES (?, ?, ?, ?, ?, ?)",
 			name, typ, "旗山校区", location, avgPrice, row["submitter_id"])
 		if err != nil {
@@ -602,7 +636,7 @@ func (s *AdminService) PointSubmitApprove(adminID, id int64, input map[string]in
 		cid, _ := res.LastInsertId()
 		createdID = cid
 	case 1:
-		res, err := s.db.Exec(
+		res, err := tx.ExecContext(ctx,
 			"INSERT INTO station (canteen_id, name, category) VALUES (?, ?, ?)",
 			row["target_id"], name, asString(payload["category"]))
 		if err != nil {
@@ -615,7 +649,7 @@ func (s *AdminService) PointSubmitApprove(adminID, id int64, input map[string]in
 		if n, ok := toNumber(payload["price"]); ok {
 			price = n
 		}
-		res, err := s.db.Exec(
+		res, err := tx.ExecContext(ctx,
 			"INSERT INTO dish (station_id, name, price, taste_tags, taboo_tags, first_seen_at) VALUES (?, ?, ?, ?, ?, NOW())",
 			row["target_id"], name, price, asString(payload["tasteTags"]), asString(payload["tabooTags"]))
 		if err != nil {
@@ -623,12 +657,6 @@ func (s *AdminService) PointSubmitApprove(adminID, id int64, input map[string]in
 		}
 		cid, _ := res.LastInsertId()
 		createdID = cid
-	}
-	comment := truncateRunes(asString(input["comment"]), 255)
-	if _, err := s.db.Exec(
-		"UPDATE point_submit SET audit_status = 1, auditor_id = ?, audit_comment = ? WHERE id = ?",
-		adminID, comment, id); err != nil {
-		return nil, err
 	}
 	var passText string
 	switch submitType {
@@ -639,15 +667,19 @@ func (s *AdminService) PointSubmitApprove(adminID, id int64, input map[string]in
 	default:
 		passText = "你提交的「" + name + "」已审核通过并上架"
 	}
-	if err := CreateNotification(s.db, asInt64(row["submitter_id"]), "audit", "点位提交已通过",
-		passText, "point_submit", id); err != nil {
+	if notify {
+		if err := insertNotification(tx.Exec, userID, "audit", "点位提交已通过", passText, "point_submit", id); err != nil {
+			return nil, err
+		}
+	}
+	if err := tx.Commit(); err != nil {
 		return nil, err
 	}
 	return map[string]interface{}{"id": id, "createdId": createdID}, nil
 }
 
 // PointSubmitReject 驳回点位提交（必须给出意见）
-func (s *AdminService) PointSubmitReject(adminID, id int64, input map[string]interface{}) error {
+func (s *AdminService) PointSubmitReject(ctx context.Context, adminID, id int64, input map[string]interface{}) error {
 	comment := strings.TrimSpace(asString(input["comment"]))
 	if n := len([]rune(comment)); n < 1 || n > 255 {
 		return response.Invalid("请填写驳回意见（1-255 字）")
@@ -662,9 +694,14 @@ func (s *AdminService) PointSubmitReject(adminID, id int64, input map[string]int
 	if store.ToInt(row["audit_status"]) != 0 {
 		return response.Conflict("该提交已处理", nil)
 	}
-	if _, err := s.db.Exec(
-		"UPDATE point_submit SET audit_status = 2, auditor_id = ?, audit_comment = ? WHERE id = ?",
-		adminID, comment, id); err != nil {
+	userID := asInt64(row["submitter_id"])
+	notify := PrivacyAllowed(s.db, userID, "audit")
+	tx, err := s.db.BeginTx(ctx)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	if err := claimPointSubmit(ctx, tx, id, adminID, 2, comment); err != nil {
 		return err
 	}
 	payload := parsePayload(row["payload"])
@@ -672,8 +709,29 @@ func (s *AdminService) PointSubmitReject(adminID, id int64, input map[string]int
 	if name == "" {
 		name = "内容"
 	}
-	return CreateNotification(s.db, asInt64(row["submitter_id"]), "audit", "点位提交未通过",
-		"你提交的「"+name+"」未通过审核。理由："+comment, "point_submit", id)
+	if notify {
+		if err := insertNotification(tx.Exec, userID, "audit", "点位提交未通过", "你提交的「"+name+"」未通过审核。理由："+comment, "point_submit", id); err != nil {
+			return err
+		}
+	}
+	return tx.Commit()
+}
+
+func claimPointSubmit(ctx context.Context, tx *sql.Tx, id, adminID int64, status int, comment string) error {
+	result, err := tx.ExecContext(ctx,
+		"UPDATE point_submit SET audit_status = ?, auditor_id = ?, audit_comment = ? WHERE id = ? AND audit_status = 0",
+		status, adminID, comment, id)
+	if err != nil {
+		return err
+	}
+	changed, err := result.RowsAffected()
+	if err != nil {
+		return err
+	}
+	if changed == 0 {
+		return response.Conflict("该提交已处理", nil)
+	}
+	return nil
 }
 
 /* ---------------- 用户治理 ---------------- */

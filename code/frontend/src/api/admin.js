@@ -14,7 +14,7 @@ export const api_admin = {
     audit_handle: (id, data) => http.post(`/admin/audit/${id}`, data),
 
     /* ---- 点位提交审核（v2.0 新增：用户众包报点位/档口/菜品） ---- */
-    point_submits: (status = 0) => http.get('/admin/point-submits', { params: { status } }),
+    point_submits: (status = 0, page, size) => http.get('/admin/point-submits', { params: { status, page, size } }),
     approve_point_submit: (id, comment) => http.post(`/admin/point-submits/${id}/approve`, { comment: comment || '' }),
     reject_point_submit: (id, comment) => http.post(`/admin/point-submits/${id}/reject`, { comment }),
 
@@ -69,7 +69,7 @@ export const api_admin = {
     delete_post: (id) => http.delete(`/admin/posts/${id}`),
 
     /* ---- 社区治理：举报处理 ---- */
-    reports: (status = 'open') => http.get('/admin/reports', { params: { status } }),
+    reports: (status = 'open', page, size) => http.get('/admin/reports', { params: { status, page, size } }),
     handle_report: (id, d) => http.post(`/admin/reports/${id}/handle`, d),
 
     /* ---- 社区治理：用户禁言/封禁/恢复 ---- */

@@ -7,7 +7,7 @@
             </div>
         </div>
 
-        <el-tabs v-model="tab" class="tabs" @tab-change="on_tab">
+        <el-tabs v-model="tab" class="tabs" @tab-change="select_tab">
             <!-- ============ 点位 ============ -->
             <el-tab-pane label="点位" name="canteens">
                 <div class="bar">
@@ -175,7 +175,7 @@
             <!-- ============ 点位提交审核 ============ -->
             <el-tab-pane label="点位提交" name="submits">
                 <div class="bar">
-                    <el-radio-group v-model="submit_status" size="small" @change="load_submits">
+                    <el-radio-group v-model="submit_status" size="small" @change="turn_submits(1)">
                         <el-radio-button :value="0">待审</el-radio-button>
                         <el-radio-button :value="1">已通过</el-radio-button>
                         <el-radio-button :value="2">已驳回</el-radio-button>
@@ -185,9 +185,12 @@
                     </div>
                 </div>
 
-                <p v-if="!busy.submits && !submits.length" class="empty">该状态下没有提交记录</p>
+                <p v-if="submit_error && !busy.submits" class="empty" role="alert">
+                    点位提交加载失败。<el-button link type="primary" @click="load_submits">重试</el-button>
+                </p>
+                <p v-else-if="!busy.submits && !submits.length" class="empty">该状态下没有提交记录</p>
 
-                <div class="submits">
+                <div class="submits" v-loading="busy.submits">
                     <article v-for="s in submits" :key="s.id" class="submit">
                         <header class="submit-head">
                             <div class="sh-left">
@@ -211,6 +214,12 @@
                         </footer>
                     </article>
                 </div>
+                <el-pagination
+                    v-if="!submit_error && submit_total > SUBMIT_SIZE"
+                    class="pager" layout="prev, pager, next, total"
+                    :current-page="submit_page" :page-size="SUBMIT_SIZE" :total="submit_total"
+                    @current-change="turn_submits"
+                />
             </el-tab-pane>
 
             <!-- ============ 排序维度（点位列表排序关键词） ============ -->
@@ -605,8 +614,8 @@
  *   dish:    { stationId, name, price, tasteTags[], tabooTags[], recommended }
  *   post:    { stationId, type, content, days }
  */
-import { ref, reactive, computed, onMounted } from 'vue';
-import { useRoute } from 'vue-router';
+import { ref, reactive, computed, onMounted, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import { api_admin } from '../../api/admin';
 // 点位五类型文案统一取自 utils/format（0 校内食堂 / 1 永嘉天地 / 2 学生街 / 3 周边其他 / 4 外卖）
@@ -622,6 +631,8 @@ const PAYLOAD_LABEL = {
 };
 
 const route = useRoute();
+const router = useRouter();
+const TABS = ['canteens', 'stations', 'dishes', 'posts', 'submits', 'dimensions', 'filter-options'];
 const tab = ref('canteens');
 
 const canteens = ref([]);
@@ -638,6 +649,11 @@ const SYSTEM_GROUP_KEYS = ['canteen_type', 'price', 'rating', 'sort', 'priority'
 const keyword_group_options = computed(() => filter_groups.value.filter((g) => !SYSTEM_GROUP_KEYS.includes(g.groupKey)));
 const dish_kw = ref('');
 const submit_status = ref(0);
+const submit_page = ref(1);
+const submit_total = ref(0);
+const submit_error = ref(false);
+const SUBMIT_SIZE = 20;
+let submit_request = 0;
 
 /** 排序维度适用点位类型（与 content.service 的 canteen.type 口径一致） */
 const DIM_TYPE = { 0: '校内食堂', 1: '永嘉天地', 2: '学生街', 3: '周边其他', 4: '外卖' };
@@ -673,8 +689,28 @@ async function load_posts() {
     try { posts.value = (await api_admin.posts()) || []; } catch (e) { /* 已提示 */ } finally { busy.posts = false; }
 }
 async function load_submits() {
+    const request = ++submit_request;
     busy.submits = true;
-    try { submits.value = (await api_admin.point_submits(submit_status.value)).list || []; } catch (e) { /* 已提示 */ } finally { busy.submits = false; }
+    submit_error.value = false;
+    submits.value = [];
+    try {
+        const { list, total } = await api_admin.point_submits(submit_status.value, submit_page.value, SUBMIT_SIZE);
+        if (request !== submit_request) return;
+        submit_total.value = total;
+        if (!list.length && submit_page.value > 1) {
+            const last_page = Math.ceil(total / SUBMIT_SIZE);
+            return await turn_submits(Math.max(1, Math.min(submit_page.value - 1, last_page)));
+        }
+        submits.value = list;
+    } catch {
+        if (request === submit_request) submit_error.value = true;
+    } finally {
+        if (request === submit_request) busy.submits = false;
+    }
+}
+function turn_submits(page) {
+    submit_page.value = page;
+    return load_submits();
 }
 async function load_dimensions() {
     busy.dimensions = true;
@@ -701,6 +737,11 @@ async function load_filter_options() {
 }
 
 /** 页签切换：按需懒加载（点位/档口是其他页签的下拉数据源，进页面时先取） */
+function select_tab(name) {
+    if (route.query.tab !== name) router.replace({ query: { ...route.query, tab: name } });
+    on_tab(name);
+}
+
 async function on_tab(name) {
     if (name === 'canteens' && !canteens.value.length) await load_canteens();
     if (name === 'stations') {
@@ -1201,9 +1242,16 @@ async function remove_filter_preset(row) {
 
 onMounted(async () => {
     const q = String(route.query.tab || '');
-    if (q && ['canteens', 'stations', 'dishes', 'posts', 'submits', 'dimensions', 'filter-options'].includes(q)) tab.value = q;
+    if (q && TABS.includes(q)) tab.value = q;
     await load_canteens();
     await on_tab(tab.value);
+});
+watch(() => route.query.tab, (query) => {
+    if (route.path !== '/admin/content') return;
+    const name = TABS.includes(query) ? query : 'canteens';
+    if (name === tab.value) return;
+    tab.value = name;
+    on_tab(name);
 });
 </script>
 
@@ -1223,6 +1271,7 @@ onMounted(async () => {
 .search { width: 260px; }
 .mono { font-size: var(--text-xs); color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .muted { font-size: var(--text-xs); color: var(--ink-2); }
+.pager { margin-top: var(--sp-4); }
 .empty { text-align: center; padding: var(--sp-7) 0; font-size: var(--text-sm); color: var(--ink-2); }
 .coord { display: flex; gap: var(--sp-2); width: 100%; }
 .dlg-tip { margin: 0 0 var(--sp-3); font-size: var(--text-xs); color: var(--ink-2); line-height: var(--leading-xs); }

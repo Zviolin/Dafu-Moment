@@ -45,7 +45,11 @@ async function privacy_allowed(userId, type) {
  */
 async function create(userId, type, title, content, refType = null, refId = null) {
     if (!(await privacy_allowed(userId, type))) return;
-    await query(
+    await insert(userId, type, title, content, refType, refId);
+}
+
+async function insert(userId, type, title, content, refType, refId, write = query) {
+    await write(
         'INSERT INTO notification (user_id, type, title, content, ref_type, ref_id) VALUES (?, ?, ?, ?, ?, ?)',
         [userId, type, title, content, refType, refId]
     );
@@ -103,4 +107,4 @@ async function mark_read_one(userId, id) {
     );
 }
 
-module.exports = { create, list_mine, mark_read, mark_read_one };
+module.exports = { create, insert, privacy_allowed, list_mine, mark_read, mark_read_one };

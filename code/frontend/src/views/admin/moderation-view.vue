@@ -9,14 +9,17 @@
                 </p>
             </div>
             <div class="head-ops">
-                <el-button size="small" :loading="busy.audit" @click="reload_all">全部刷新</el-button>
+                <el-button size="small" :loading="busy[tab]" @click="reload_all">刷新当前页签</el-button>
             </div>
         </div>
 
         <el-tabs v-model="tab" class="tabs" @tab-change="on_tab">
             <!-- ==================== 1. 待审评价 ==================== -->
             <el-tab-pane :label="`待审评价 ${audit_total}`" name="audit">
-                <p v-if="!busy.audit && !audit_list.length" class="empty">当前没有待审评价</p>
+                <p v-if="audit_error && !busy.audit" class="empty" role="alert">
+                    待审评价加载失败。<el-button link type="primary" @click="load_audit">重试</el-button>
+                </p>
+                <p v-else-if="!busy.audit && !audit_list.length" class="empty">当前没有待审评价</p>
 
                 <div v-loading="busy.audit" class="cards">
                     <article v-for="r in audit_list" :key="r.id" class="card review-card">
@@ -73,7 +76,7 @@
             <!-- ==================== 2. 举报处理 ==================== -->
             <el-tab-pane :label="`举报 ${open_reports}`" name="reports">
                 <div class="bar">
-                    <el-radio-group v-model="report_status" size="small" @change="load_reports">
+                    <el-radio-group v-model="report_status" size="small" @change="turn_reports(1)">
                         <el-radio-button value="open">待处理</el-radio-button>
                         <el-radio-button value="resolved">已处理</el-radio-button>
                         <el-radio-button value="rejected">已驳回</el-radio-button>
@@ -83,9 +86,12 @@
                     </div>
                 </div>
 
-                <p v-if="!busy.reports && !reports.length" class="empty">该状态下没有举报记录</p>
+                <p v-if="report_error && !busy.reports" class="empty" role="alert">
+                    举报列表加载失败。<el-button link type="primary" @click="load_reports">重试</el-button>
+                </p>
+                <p v-else-if="!busy.reports && !reports.length" class="empty">该状态下没有举报记录</p>
 
-                <div class="cards">
+                <div class="cards" v-loading="busy.reports">
                     <article v-for="r in reports" :key="r.id" class="card">
                         <header class="card-head">
                             <div class="ch-left">
@@ -109,6 +115,12 @@
                         </footer>
                     </article>
                 </div>
+                <el-pagination
+                    v-if="!report_error && report_total > REPORT_SIZE"
+                    class="pager" layout="prev, pager, next, total"
+                    :current-page="report_page" :page-size="REPORT_SIZE" :total="report_total"
+                    @current-change="turn_reports"
+                />
             </el-tab-pane>
 
             <!-- ==================== 3. 内容管理 ==================== -->
@@ -145,7 +157,7 @@
                     </el-table-column>
                     <el-table-column v-if="content_kind === 'reviews'" label="对象" min-width="150" show-overflow-tooltip>
                         <template #default="{ row }">
-                            <span class="chip">{{ subject_text(row.subject_type) }}</span>{{ row.subject_name || ('#' + row.subject_id) }}
+                            <span class="chip">{{ subject_tag(row.subject_type).text }}</span>{{ row.subject_name || ('#' + row.subject_id) }}
                         </template>
                     </el-table-column>
                     <el-table-column v-if="content_kind === 'reviews'" label="评分" width="66">
@@ -400,7 +412,7 @@
  * 旧地址 /admin/audit、/admin/community、/admin/governance 在路由里 redirect 到本页并带标签。
  */
 import { ref, reactive, computed, onMounted, watch } from 'vue';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import { api_admin } from '../../api/admin';
 import { img_url, fmt_score } from '../../utils/format';
@@ -440,7 +452,13 @@ const audit_size = ref(20);
 
 /* 举报 */
 const reports = ref([]);
+const audit_error = ref(false);
+const report_error = ref(false);
 const report_status = ref('open');
+const report_page = ref(1);
+const report_total = ref(0);
+const REPORT_SIZE = 20;
+let report_request = 0;
 const open_reports = ref(0);
 
 /* 内容管理（动态 / 点评 / 打卡共用一个表格） */
@@ -586,30 +604,46 @@ function images_of(r) {
 /** 待审评价 */
 async function load_audit() {
     busy.audit = true;
+    audit_error.value = false;
     try {
         const d = await api_admin.audit_list(audit_page.value);
         audit_list.value = d.list || [];
         audit_total.value = Number(d.total) || 0;
         audit_size.value = Number(d.pageSize) || 20;
         // 末页被清空时回退一页
-        if (!audit_list.value.length && audit_page.value > 1 && audit_total.value > 0) {
-            audit_page.value = Math.max(1, Math.ceil(audit_total.value / audit_size.value));
+        if (!audit_list.value.length && audit_page.value > 1) {
+            audit_page.value = Math.max(1, Math.min(audit_page.value - 1, Math.ceil(audit_total.value / audit_size.value)));
             await load_audit();
         }
-    } catch (e) { /* 拦截器已提示 */ } finally { busy.audit = false; }
+    } catch { audit_error.value = true; } finally { busy.audit = false; }
 }
 
 /** 举报：顺带刷新「待处理」角标 */
 async function load_reports() {
+    const request = ++report_request;
+    const status = report_status.value;
     busy.reports = true;
+    report_error.value = false;
+    reports.value = [];
     try {
-        reports.value = (await api_admin.reports(report_status.value)) || [];
-        if (report_status.value === 'open') open_reports.value = reports.value.length;
-        else {
-            const open = (await api_admin.reports('open')) || [];
-            open_reports.value = open.length;
+        const { list, total } = await api_admin.reports(status, report_page.value, REPORT_SIZE);
+        if (request !== report_request) return;
+        report_total.value = total;
+        if (!list.length && report_page.value > 1) {
+            const last_page = Math.ceil(total / REPORT_SIZE);
+            return await turn_reports(Math.max(1, Math.min(report_page.value - 1, last_page)));
         }
-    } catch (e) { /* 已提示 */ } finally { busy.reports = false; }
+        reports.value = list;
+        if (status === 'open') open_reports.value = total;
+        else {
+            const open = await api_admin.reports('open', 1, 1);
+            if (request === report_request) open_reports.value = open.total;
+        }
+    } catch {
+        if (request === report_request) report_error.value = true;
+    } finally {
+        if (request === report_request) busy.reports = false;
+    }
 }
 
 /** 内容管理：按当前类型调对应接口 */
@@ -638,7 +672,7 @@ async function load_words() {
     try { words.value = (await api_admin.words()) || []; } catch (e) { /* 已提示 */ } finally { busy.words = false; }
 }
 
-/** 刷新当前标签（顶部「全部刷新」按需拉，避免一次打五个接口） */
+/** 刷新当前标签（顶部「刷新当前页签」按需拉，避免一次打五个接口） */
 async function reload_all() {
     if (tab.value === 'audit') await load_audit();
     else if (tab.value === 'reports') await load_reports();
@@ -652,6 +686,12 @@ async function reload_all() {
  * @param {string} name 标签名
  */
 function on_tab(name) {
+    if (route.query.tab !== name) router.replace({ query: { ...route.query, tab: name } });
+    load_tab(name);
+}
+
+function load_tab(name) {
+    if (busy[name]) return;
     if (name === 'audit' && !audit_list.value.length) load_audit();
     if (name === 'reports' && !reports.value.length) load_reports();
     if (name === 'content' && !content_rows.value.length) load_content();
@@ -662,6 +702,10 @@ function on_tab(name) {
 /* ---------------- 分页 ---------------- */
 
 function turn_audit(p) { audit_page.value = p; load_audit(); }
+function turn_reports(page) {
+    report_page.value = page;
+    return load_reports();
+}
 function turn_content(p) { content_page.value = p; load_content(); }
 function reset_content() { content_page.value = 1; load_content(); }
 
@@ -850,6 +894,7 @@ const content_kw_ph = computed(() => CONTENT_KW_PH[content_kind.value]);
 
 /* 旧地址带 ?tab= 跳进来时，落到对应标签（/admin/audit → audit，/admin/governance → reports） */
 const route = useRoute();
+const router = useRouter();
 const TABS = ['audit', 'reports', 'content', 'users', 'words'];
 
 onMounted(async () => {
@@ -865,13 +910,12 @@ onMounted(async () => {
 });
 
 // 同页内再次带 tab 跳转（例如从别处点 /admin/moderation?tab=reports）也要跟随
-watch(() => route.query.tab, async (q) => {
-    const t = String(q || '');
-    if (!TABS.includes(t) || t === tab.value) return;
-    tab.value = t;
-    if (t === 'content' && !content_rows.value.length) await load_content();
-    if (t === 'users' && !users.value.length) await load_users();
-    if (t === 'words' && !words.value.length) await load_words();
+watch(() => route.query.tab, (query) => {
+    if (route.path !== '/admin/moderation') return;
+    const name = TABS.includes(query) ? query : 'audit';
+    if (name === tab.value) return;
+    tab.value = name;
+    load_tab(name);
 });
 </script>
 
